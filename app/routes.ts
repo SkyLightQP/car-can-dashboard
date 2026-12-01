@@ -10,6 +10,7 @@ export default [
     route('vehicle', 'routes/vehicle.tsx'),
     route('trips', 'routes/trips.tsx'),
     route('trips/replay', 'routes/trips.replay.ts'),
+    route('trips/daily', 'routes/trips.daily.ts'),
     route('maintenance', 'routes/maintenance.tsx'),
     route('settings', 'routes/settings.tsx'),
   ]),

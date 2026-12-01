@@ -36,7 +36,8 @@ export async function loader({ context }: Route.LoaderArgs) {
 
   return {
     today: comparisonRange.to,
-    dailyTrips: dailyTripPoints.slice(-RECENT_DAYS),
+    recentTrips: dailyTripPoints.slice(-RECENT_DAYS),
+    dailyTrips: dailyTripPoints,
     weeklySummary: summarizeRecentWeek(dailyTripPoints),
     weeklyTrend: toWeeklyPoints(weeklyTrips),
   };
@@ -47,14 +48,14 @@ export function ErrorBoundary() {
 }
 
 export default function Trips({ loaderData }: Route.ComponentProps) {
-  const { today, dailyTrips, weeklySummary, weeklyTrend } = loaderData;
+  const { today, recentTrips, dailyTrips, weeklySummary, weeklyTrend } = loaderData;
   const [replayDate, setReplayDate] = useState(today);
   const replaySectionRef = useRef<HTMLDivElement>(null);
-  const totalDistanceKm = dailyTrips.reduce((sum, trip) => sum + trip.distanceKm, 0);
-  const drivenDays = dailyTrips.filter((trip) => trip.distanceKm > 0).length;
-  const peakSpeedKph = dailyTrips.length ? Math.max(...dailyTrips.map((trip) => trip.maxSpeedKph)) : 0;
+  const totalDistanceKm = recentTrips.reduce((sum, trip) => sum + trip.distanceKm, 0);
+  const drivenDays = recentTrips.filter((trip) => trip.distanceKm > 0).length;
+  const peakSpeedKph = recentTrips.length ? Math.max(...recentTrips.map((trip) => trip.maxSpeedKph)) : 0;
   const weeklyTotalKm = weeklyTrend.reduce((sum, point) => sum + point.distanceKm, 0);
-  const period = dailyTrips.length ? `${dailyTrips[0].label} – ${dailyTrips[dailyTrips.length - 1].label}` : '';
+  const period = recentTrips.length ? `${recentTrips[0].label} – ${recentTrips[recentTrips.length - 1].label}` : '';
   const isReplayingToday = replayDate === today;
 
   const replayDay = (date: string) => {
