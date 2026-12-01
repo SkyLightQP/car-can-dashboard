@@ -58,7 +58,7 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
           onChange={(warningKm) => setDraft((previous) => ({ ...previous, warningKm }))}
           value={draft.warningKm}
         >
-          <Label>주의 구간 (남은 km)</Label>
+          <Label>임박 구간 (남은 km)</Label>
           <NumberField.Group>
             <NumberField.Input className="col-span-full" />
           </NumberField.Group>

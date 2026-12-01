@@ -1,7 +1,7 @@
 import { Card, Chip } from '@heroui/react';
 
 import { AlertIcon } from '@/components/Icons';
-import { compareByStatus, statusChipColor, statusLabel } from '@/libs/status';
+import { compareByStatus, statusChipColor } from '@/libs/status';
 import { cn } from '@/libs/utils';
 import type { MaintenanceAlert, StatusLevel } from '@/types/dashboard';
 
@@ -14,6 +14,12 @@ const iconToneByStatus: Record<StatusLevel, string> = {
   critical: 'bg-[var(--danger-soft)] text-[var(--danger-soft-foreground)]',
   warning: 'bg-[var(--warning-soft)] text-[var(--warning-soft-foreground)]',
   normal: 'bg-[var(--foreground)]/[0.05] text-[var(--muted)]',
+};
+
+const maintenanceStatusLabel: Record<StatusLevel, string> = {
+  critical: '점검 필요',
+  warning: '임박',
+  normal: '정상',
 };
 
 export function MaintenanceAlertList({ alerts, limit }: MaintenanceAlertListProps) {
@@ -41,7 +47,7 @@ export function MaintenanceAlertList({ alerts, limit }: MaintenanceAlertListProp
               <span className="truncate text-xs text-[var(--muted)]">{alert.dueDescription}</span>
             </div>
             <Chip color={alert.status ? statusChipColor(alert.status) : 'default'} size="sm" variant="soft">
-              <Chip.Label>{alert.status ? statusLabel(alert.status) : '미수신'}</Chip.Label>
+              <Chip.Label>{alert.status ? maintenanceStatusLabel[alert.status] : '미수신'}</Chip.Label>
             </Chip>
           </Card>
         </li>
