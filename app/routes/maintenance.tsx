@@ -7,7 +7,7 @@ import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { PageHeader } from '@/components/PageHeader';
 import { Section } from '@/components/Section';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatKm, type MaintenanceIntent, toMaintenanceAlerts } from '@/libs/maintenance';
+import { type MaintenanceIntent, toMaintenanceAlerts } from '@/libs/maintenance';
 import { runMaintenanceIntent } from '@/libs/maintenance-actions.server';
 
 import type { Route } from './+types/maintenance';
@@ -50,18 +50,11 @@ export default function Maintenance({ loaderData }: Route.ComponentProps) {
         title="정비"
       />
 
-      <Section
-        description={
-          currentOdometerKm === null
-            ? '현재 주행거리 미수신'
-            : `정비 이력과 현재 주행거리(${formatKm(currentOdometerKm)}) 기준`
-        }
-        title="정비 알림"
-      >
+      <Section title="정비 알림">
         <MaintenanceAlertList alerts={alerts} />
       </Section>
 
-      <Section description={records.length > 0 ? `${records.length}건` : undefined} title="정비 이력">
+      <Section count={records.length > 0 ? records.length : undefined} title="정비 이력">
         {records.length === 0 ? (
           <Card className="p-6 text-sm text-[var(--muted)]">아직 등록된 정비 이력이 없습니다.</Card>
         ) : (

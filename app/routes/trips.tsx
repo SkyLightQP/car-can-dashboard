@@ -78,7 +78,7 @@ export default function Trips({ loaderData }: Route.ComponentProps) {
 
       <DriveReplay />
 
-      <Section description="최신순" title="일별 기록">
+      <Section title="일별 기록">
         <Card className="p-3">
           <Table variant="secondary">
             <Table.ScrollContainer>

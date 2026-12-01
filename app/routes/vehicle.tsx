@@ -1,3 +1,5 @@
+import { Chip } from '@heroui/react';
+
 import { BatteryGauge } from '@/components/BatteryGauge';
 import { ChartCard } from '@/components/ChartCard';
 import { BatteryTrendChart } from '@/components/charts/BatteryTrendChart';
@@ -63,13 +65,19 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
       />
 
       <Section
-        description={tpmsWarnLamp ? 'TPMS 경고등이 켜져 있습니다' : '차량을 위에서 본 배치와 각 휠의 현재 공기압'}
+        action={
+          tpmsWarnLamp ? (
+            <Chip color="danger" size="sm" variant="soft">
+              <Chip.Label>TPMS 경고등 켜짐</Chip.Label>
+            </Chip>
+          ) : null
+        }
         title="타이어 공기압"
       >
         <TirePressureDiagram readings={tireReadings} />
       </Section>
 
-      <Section description="권장 공기압 대비 현재 값" title="타이어별 상세">
+      <Section title="타이어별 상세">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {tireReadings.map((tire) => (
             <StatCard
@@ -87,7 +95,7 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
         </div>
       </Section>
 
-      <Section description="최근 측정 전압과 최근 7일 시동 중 평균 전압" title="배터리">
+      <Section title="배터리">
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <BatteryGauge reading={batteryReading} />
           <ChartCard hint="최근 7일 평균" label="전압 추이" unit="V" value={averageVoltage}>

@@ -13,7 +13,7 @@ import { Section } from '@/components/Section';
 import { SectionLink } from '@/components/SectionLink';
 import { StatCard } from '@/components/StatCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatKstDate, formatKstDateTime, kstDateRangeEndingToday } from '@/libs/datetime';
+import { formatKstDate, kstDateRangeEndingToday } from '@/libs/datetime';
 import { toMaintenanceAlerts } from '@/libs/maintenance';
 import { summarizeRecentWeek, toDailyTripPoints } from '@/libs/trip-stats';
 import { toBatteryReading } from '@/libs/vehicle-readings';
@@ -120,7 +120,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <Section description={todayDrive ? '0시부터 지금까지' : '주행 기록 없음'} title="오늘 주행">
+        <Section title="오늘 주행">
           {todayDrive ? (
             <div className="grid grid-cols-2 gap-4">
               <StatCard label="주행거리" unit="km" value={todayDrive.distanceKm.toFixed(1)} />
@@ -133,10 +133,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
           )}
         </Section>
 
-        <Section
-          description={lastDrive ? formatKstDateTime(lastDrive.startedAt) : '주행 기록 없음'}
-          title="마지막 운전"
-        >
+        <Section title="마지막 운전">
           {lastDrive ? (
             <div className="grid grid-cols-2 gap-4">
               <StatCard label="주행거리" unit="km" value={lastDrive.distanceKm.toFixed(1)} />
@@ -150,11 +147,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         </Section>
       </div>
 
-      <Section
-        action={<SectionLink to="/maintenance">전체 보기</SectionLink>}
-        description="예정된 정비 항목"
-        title="정비 알림"
-      >
+      <Section action={<SectionLink to="/maintenance">전체 보기</SectionLink>} title="정비 알림">
         <MaintenanceAlertList alerts={maintenanceAlerts} limit={3} />
       </Section>
     </div>
