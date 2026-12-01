@@ -21,7 +21,6 @@ export function TirePressureDiagram({ readings }: { readings: TireReading[] }) {
           return <TireBadge key={position} reading={reading} />;
         })}
       </div>
-      <p className="mt-6 text-center text-xs text-[var(--muted)]">차량을 위에서 본 배치입니다</p>
     </Card>
   );
 }

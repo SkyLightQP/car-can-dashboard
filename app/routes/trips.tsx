@@ -67,7 +67,7 @@ export default function Trips({ loaderData }: Route.ComponentProps) {
     <div className="flex flex-col gap-6">
       <PageHeader
         actions={<HeaderPill icon={<CalendarIcon className="size-4" />}>{period}</HeaderPill>}
-        eyebrow="최근 7일 일별 기록"
+        eyebrow="주행 요약과 일별 기록"
         title="주행 기록"
       />
 

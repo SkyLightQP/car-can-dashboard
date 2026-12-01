@@ -13,7 +13,7 @@ import { Section } from '@/components/Section';
 import { SectionLink } from '@/components/SectionLink';
 import { StatCard } from '@/components/StatCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatKstDate, kstDateRangeEndingToday } from '@/libs/datetime';
+import { formatKstDate, formatKstDateTime, kstDateRangeEndingToday } from '@/libs/datetime';
 import { toMaintenanceAlerts } from '@/libs/maintenance';
 import { summarizeRecentWeek, toDailyTripPoints } from '@/libs/trip-stats';
 import { toBatteryReading } from '@/libs/vehicle-readings';
@@ -139,7 +139,12 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
               <StatCard label="주행거리" unit="km" value={lastDrive.distanceKm.toFixed(1)} />
               <StatCard label="최고 속도" unit="km/h" value={String(lastDrive.maxSpeedKph)} />
               <StatCard label="평균 속도" unit="km/h" value={String(lastDrive.avgSpeedKph)} />
-              <StatCard label="주행 시간" unit="분" value={String(lastDrive.durationMinutes)} />
+              <StatCard
+                hint={`${formatKstDateTime(lastDrive.startedAt)} 출발`}
+                label="주행 시간"
+                unit="분"
+                value={String(lastDrive.durationMinutes)}
+              />
             </div>
           ) : (
             <Card className="p-6 text-sm text-[var(--muted)]">아직 기록된 주행이 없습니다.</Card>
