@@ -1,6 +1,8 @@
 const KST_OFFSET_MINUTES = 9 * 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+export const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
 export function kstDateRangeEndingToday(days: number): { from: string; to: string } {
   const todayKst = new Date(Date.now() + KST_OFFSET_MINUTES * 60_000);
   const firstDayKst = new Date(todayKst.getTime() - (days - 1) * DAY_MS);

@@ -1,7 +1,5 @@
 import type { DriveReplay, DriveReplayPoint, DriveReplaySession } from '@/types/collector';
 
-export type ReplayRange = 'last' | 'today';
-
 export const REPLAY_SPEEDS = [1, 4, 16] as const;
 
 export type ReplaySpeed = (typeof REPLAY_SPEEDS)[number];
