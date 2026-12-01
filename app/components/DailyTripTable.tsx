@@ -68,12 +68,10 @@ export function DailyTripTable({ trips, replayDate, onReplay }: DailyTripTablePr
         </Table.ScrollContainer>
       </Table>
       {!hasMore ? (
-        <p className="border-t border-[var(--separator)] pt-3 pb-1 text-center text-xs text-[var(--muted)]">
-          최근 1년 기록을 모두 불러왔습니다
-        </p>
+        <p className="pb-1 text-center text-xs text-[var(--muted)]">최근 1년 기록을 모두 불러왔습니다</p>
       ) : null}
       {hasMore && oldestShownDate ? (
-        <div className="flex flex-col gap-2 border-t border-[var(--separator)] pt-3">
+        <div className="flex flex-col gap-2">
           {loadFailed ? (
             <p className="text-center text-xs text-[var(--danger)]">기록을 불러오지 못했습니다. 다시 시도해 주세요.</p>
           ) : null}
@@ -84,7 +82,7 @@ export function DailyTripTable({ trips, replayDate, onReplay }: DailyTripTablePr
             variant="ghost"
           >
             {isLoadingMore ? <Spinner color="current" size="sm" /> : <ChevronDownIcon className="size-4" />}
-            이전 2주 더보기
+            더보기
           </Button>
         </div>
       ) : null}
