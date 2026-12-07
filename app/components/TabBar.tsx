@@ -7,7 +7,7 @@ export function TabBar({ alertedPath }: { alertedPath: string | null }) {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="fixed inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-30 grid h-16 grid-cols-5 gap-0.5 rounded-full border border-[var(--tab-bar-border)] bg-[var(--tab-bar-surface)] p-1 shadow-[var(--tab-bar-shadow)] backdrop-blur-[24px] backdrop-saturate-[1.8] lg:hidden"
+      className="fixed right-[calc(16px+env(safe-area-inset-right))] bottom-[calc(24px+env(safe-area-inset-bottom))] left-[calc(16px+env(safe-area-inset-left))] z-30 grid h-16 grid-cols-5 gap-0.5 rounded-full border border-[var(--tab-bar-border)] bg-[var(--tab-bar-surface)] p-1 shadow-[var(--tab-bar-shadow)] backdrop-blur-[24px] backdrop-saturate-[1.8] lg:hidden"
     >
       {navItems.map(({ to, tabLabel, Icon }) => (
         <NavLink

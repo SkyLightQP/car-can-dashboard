@@ -19,7 +19,7 @@ export function loader({ context }: Route.LoaderArgs) {
     vehicleProfile: readVehicleProfile(),
     hasCriticalMaintenance: context
       .get(collectorContext)
-      .maintenance.alerts.query()
+      .maintenance.alerts.query(undefined, { context: { skipBatch: true } })
       .then(({ alerts }) => alerts.some((alert) => alert.status === 'critical'))
       .catch(() => false),
   };
@@ -48,7 +48,7 @@ export default function DashboardLayout({ loaderData }: Route.ComponentProps) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-end justify-between gap-3 px-5 pt-6 pb-3 lg:hidden">
+        <header className="flex items-end justify-between gap-3 pt-6 pr-[calc(20px+env(safe-area-inset-right))] pb-3 pl-[calc(20px+env(safe-area-inset-left))] lg:hidden">
           <div className="flex min-w-0 flex-col">
             <span className="text-xs text-[var(--muted)]">{vehicleProfile.model}</span>
             <h1 className="truncate text-[22px] font-bold tracking-tight">{navItemFor(pathname)?.label}</h1>
@@ -56,7 +56,7 @@ export default function DashboardLayout({ loaderData }: Route.ComponentProps) {
           <span className="shrink-0 pb-1 text-xs font-semibold text-[var(--muted)]">{vehicleProfile.plateNumber}</span>
         </header>
 
-        <main className="min-w-0 flex-1 px-4 pt-1 pb-[calc(120px+env(safe-area-inset-bottom))] lg:p-0">
+        <main className="min-w-0 flex-1 pt-1 pr-[calc(16px+env(safe-area-inset-right))] pb-[calc(120px+env(safe-area-inset-bottom))] pl-[calc(16px+env(safe-area-inset-left))] lg:p-0">
           <Outlet />
         </main>
       </div>
