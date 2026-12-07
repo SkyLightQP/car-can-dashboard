@@ -63,9 +63,9 @@ export default function OAuthLogin() {
   };
 
   return (
-    <div className="app-canvas relative flex min-h-dvh items-center justify-center px-4 py-10">
+    <div className="relative flex min-h-dvh items-center justify-center px-4 py-10">
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
-        <ThemeToggle />
+        <ThemeToggle variant="icon" />
       </div>
       <Card className="w-full max-w-sm p-6 sm:p-8">
         <Card.Header className="mb-6 flex flex-col gap-1">

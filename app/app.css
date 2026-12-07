@@ -57,7 +57,6 @@
   --overlay-shadow: 0 2px 8px 0 rgba(11, 13, 18, 0.06), 0 24px 48px -16px rgba(11, 13, 18, 0.24);
   --backdrop: rgba(11, 13, 18, 0.4);
 
-  --rail-surface: var(--surface);
   --chart-bar: #dce0e6;
   --chart-grid: color-mix(in oklab, var(--foreground) 8%, transparent);
   --car-outline: #c3c8d0;
@@ -137,6 +136,9 @@ body {
   color: var(--foreground);
 }
 
-.app-canvas {
-  background-color: var(--background);
+@layer base {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
 }

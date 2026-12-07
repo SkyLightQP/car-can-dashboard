@@ -49,10 +49,13 @@ export function WrenchIcon(props: IconProps) {
   );
 }
 
-export function MenuIcon(props: IconProps) {
+export function GridIcon(props: IconProps) {
   return (
     <svg {...iconBase} {...props}>
-      <path d="M4 7h16M4 12h16M4 17h16" />
+      <rect height="7" rx="2" width="7" x="3.5" y="3.5" />
+      <rect height="7" rx="2" width="7" x="13.5" y="3.5" />
+      <rect height="7" rx="2" width="7" x="3.5" y="13.5" />
+      <rect height="7" rx="2" width="7" x="13.5" y="13.5" />
     </svg>
   );
 }

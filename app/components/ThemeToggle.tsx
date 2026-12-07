@@ -3,24 +3,50 @@ import { Button, useIsHydrated, useTheme } from '@heroui/react';
 import { MoonIcon, SunIcon } from '@/components/Icons';
 import { cn } from '@/libs/utils';
 
-export function ThemeToggle({ className }: { className?: string }) {
+const switchClassByVariant = {
+  nav: 'min-h-10 rounded-xl px-3.5 text-[13px] text-[var(--muted)] hover:bg-[var(--default)]',
+  row: 'min-h-[52px] px-4 text-[15px]',
+};
+
+interface ThemeToggleProps {
+  variant: 'icon' | keyof typeof switchClassByVariant;
+}
+
+export function ThemeToggle({ variant }: ThemeToggleProps) {
   const isHydrated = useIsHydrated();
   const { resolvedTheme, setTheme } = useTheme('light');
+  const isDark = isHydrated && resolvedTheme === 'dark';
+  const toggle = () => setTheme(isDark ? 'light' : 'dark');
 
-  const showDark = isHydrated && resolvedTheme === 'dark';
+  if (variant === 'icon') {
+    return (
+      <Button
+        aria-label={isDark ? '라이트 모드로 전환' : '다크 모드로 전환'}
+        className="size-11 rounded-full bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--foreground)]"
+        isIconOnly
+        onPress={toggle}
+        variant="tertiary"
+      >
+        {isDark ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
+      </Button>
+    );
+  }
 
   return (
-    <Button
-      aria-label={showDark ? '라이트 모드로 전환' : '다크 모드로 전환'}
+    <button
+      aria-checked={isDark}
       className={cn(
-        'size-11 rounded-full bg-[var(--rail-surface)] text-[var(--muted)] shadow-[var(--surface-shadow)] hover:text-[var(--foreground)]',
-        className
+        'flex w-full items-center justify-between gap-3 text-left font-medium transition-colors',
+        switchClassByVariant[variant]
       )}
-      isIconOnly
-      onPress={() => setTheme(showDark ? 'light' : 'dark')}
-      variant="tertiary"
+      onClick={toggle}
+      role="switch"
+      type="button"
     >
-      {showDark ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
-    </Button>
+      다크모드
+      <span className={cn('text-[13px] font-normal text-[var(--muted)]', !isHydrated && 'invisible')}>
+        {isDark ? '켜짐' : '꺼짐'}
+      </span>
+    </button>
   );
 }

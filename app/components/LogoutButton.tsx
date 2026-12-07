@@ -1,32 +1,19 @@
-import { Button } from '@heroui/react';
 import { Form } from 'react-router';
 
-import { LogoutIcon } from '@/components/Icons';
+import { cn } from '@/libs/utils';
 
-export function LogoutButton({ variant }: { variant: 'rail' | 'list' }) {
-  if (variant === 'rail') {
-    return (
-      <Form action="/logout" method="post">
-        <Button
-          aria-label="로그아웃"
-          className="size-11 rounded-full bg-[var(--rail-surface)] text-[var(--muted)] shadow-[var(--surface-shadow)] hover:text-[var(--foreground)]"
-          isIconOnly
-          type="submit"
-          variant="tertiary"
-        >
-          <LogoutIcon className="size-5" />
-        </Button>
-      </Form>
-    );
-  }
+const classByVariant = {
+  nav: 'min-h-10 rounded-xl px-3.5 text-[13px] text-[var(--muted)] hover:bg-[var(--default)] hover:text-[var(--foreground)]',
+  row: 'min-h-[52px] px-4 text-[15px] text-[var(--danger)]',
+};
 
+export function LogoutButton({ variant }: { variant: keyof typeof classByVariant }) {
   return (
     <Form action="/logout" method="post">
       <button
-        className="flex w-full items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+        className={cn('flex w-full items-center text-left font-medium transition-colors', classByVariant[variant])}
         type="submit"
       >
-        <LogoutIcon className="size-5 shrink-0" />
         로그아웃
       </button>
     </Form>
