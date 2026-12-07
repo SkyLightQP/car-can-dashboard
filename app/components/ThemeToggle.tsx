@@ -1,6 +1,7 @@
 import { Button, useIsHydrated, useTheme } from '@heroui/react';
 
 import { MoonIcon, SunIcon } from '@/components/Icons';
+import { themeColorByTheme } from '@/libs/theme-color';
 import { cn } from '@/libs/utils';
 
 const switchClassByVariant = {
@@ -16,7 +17,11 @@ export function ThemeToggle({ variant }: ThemeToggleProps) {
   const isHydrated = useIsHydrated();
   const { resolvedTheme, setTheme } = useTheme('light');
   const isDark = isHydrated && resolvedTheme === 'dark';
-  const toggle = () => setTheme(isDark ? 'light' : 'dark');
+  const toggle = () => {
+    const nextTheme = isDark ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColorByTheme[nextTheme]);
+  };
 
   if (variant === 'icon') {
     return (
