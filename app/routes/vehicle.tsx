@@ -1,5 +1,3 @@
-import { Chip } from '@heroui/react';
-
 import { BatteryGauge } from '@/components/BatteryGauge';
 import { ChartCard } from '@/components/ChartCard';
 import { BatteryTrendChart } from '@/components/charts/BatteryTrendChart';
@@ -33,7 +31,6 @@ export async function loader({ context }: Route.LoaderArgs) {
 
   return {
     measuredAt: status?.measuredAt ?? null,
-    tpmsWarnLamp: status?.tpmsWarnLamp ?? false,
     tireReadings: toTireReadings(status, readRecommendedTirePsi()),
     batteryReading: toBatteryReading(status),
     batteryHistory: toBatteryHistoryPoints(batteryHistory),
@@ -45,7 +42,7 @@ export function ErrorBoundary() {
 }
 
 export default function Vehicle({ loaderData }: Route.ComponentProps) {
-  const { measuredAt, tpmsWarnLamp, tireReadings, batteryReading, batteryHistory } = loaderData;
+  const { measuredAt, tireReadings, batteryReading, batteryHistory } = loaderData;
   const vehicleProfile = useVehicleProfile();
   const receivedVoltages = batteryHistory.flatMap((point) => (point.voltage === null ? [] : [point.voltage]));
   const averageVoltage = receivedVoltages.length
@@ -64,16 +61,7 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
         title="차량 상태"
       />
 
-      <Section
-        action={
-          tpmsWarnLamp ? (
-            <Chip color="danger" size="sm" variant="soft">
-              <Chip.Label>TPMS 경고등 켜짐</Chip.Label>
-            </Chip>
-          ) : null
-        }
-        title="타이어 공기압"
-      >
+      <Section title="타이어 공기압">
         <TirePressureDiagram readings={tireReadings} />
       </Section>
 
