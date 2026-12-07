@@ -69,7 +69,7 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {tireReadings.map((tire) => (
             <StatCard
-              hint={
+              note={
                 tire.pressurePsi === null
                   ? `권장 ${tire.recommendedPsi} psi · 센서 미수신`
                   : `권장 ${tire.recommendedPsi} psi · 편차 ${(tire.pressurePsi - tire.recommendedPsi).toFixed(1)}`
@@ -86,7 +86,7 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
       <Section title="배터리">
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <BatteryGauge reading={batteryReading} />
-          <ChartCard hint="최근 7일 평균" label="전압 추이" unit="V" value={averageVoltage}>
+          <ChartCard caption="최근 7일 평균" title="전압 추이" unit="V" value={averageVoltage}>
             <BatteryTrendChart data={batteryHistory} />
           </ChartCard>
         </div>

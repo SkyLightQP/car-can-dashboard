@@ -1,21 +1,23 @@
 import { Skeleton, useIsHydrated } from '@heroui/react';
 import type { ReactNode } from 'react';
 
+import { cn } from '@/libs/utils';
+
 interface ChartFrameProps {
-  height: number;
+  label: string;
+  className: string;
   children: ReactNode;
-  label?: string;
 }
 
-export function ChartFrame({ height, children, label }: ChartFrameProps) {
+export function ChartFrame({ label, className, children }: ChartFrameProps) {
   const isHydrated = useIsHydrated();
 
   if (!isHydrated) {
-    return <Skeleton className="w-full rounded-2xl" style={{ height }} />;
+    return <Skeleton className={cn('w-full rounded-xl', className)} />;
   }
 
   return (
-    <div aria-label={label} role={label ? 'img' : undefined} style={{ height }}>
+    <div aria-label={label} className={className} role="img">
       {children}
     </div>
   );

@@ -63,5 +63,7 @@ export interface MaintenanceAlert {
   id: string;
   item: string;
   dueDescription: string;
+  lastServiceDescription: string;
+  usedShare: number | null;
   status: StatusLevel | null;
 }

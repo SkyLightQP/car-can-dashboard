@@ -1,7 +1,7 @@
-import { Card } from '@heroui/react';
+import { Button, Card } from '@heroui/react';
 
 import { DataLoadError } from '@/components/DataLoadError';
-import { MaintenanceAlertList } from '@/components/MaintenanceAlertList';
+import { MaintenanceAlertCards } from '@/components/MaintenanceAlertList';
 import { MaintenanceRecordList } from '@/components/MaintenanceRecordList';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { PageHeader } from '@/components/PageHeader';
@@ -45,13 +45,22 @@ export default function Maintenance({ loaderData }: Route.ComponentProps) {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        actions={<MaintenanceRecordModal defaultOdometerKm={currentOdometerKm} />}
+        actions={
+          <MaintenanceRecordModal
+            defaultOdometerKm={currentOdometerKm}
+            trigger={
+              <Button className="h-11 px-[18px] max-lg:h-12 max-lg:w-full" variant="primary">
+                정비 기록 추가
+              </Button>
+            }
+          />
+        }
         eyebrow="예정 알림과 정비 이력"
         title="정비"
       />
 
       <Section title="정비 알림">
-        <MaintenanceAlertList alerts={alerts} />
+        <MaintenanceAlertCards alerts={alerts} />
       </Section>
 
       <Section count={records.length > 0 ? records.length : undefined} title="정비 이력">

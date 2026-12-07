@@ -192,6 +192,22 @@ export function PauseIcon(props: IconProps) {
   );
 }
 
+export function PencilIcon(props: IconProps) {
+  return (
+    <svg {...iconBase} {...props}>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+    </svg>
+  );
+}
+
+export function TrashIcon(props: IconProps) {
+  return (
+    <svg {...iconBase} {...props}>
+      <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" />
+    </svg>
+  );
+}
+
 export function SlidersIcon(props: IconProps) {
   return (
     <svg {...iconBase} {...props}>

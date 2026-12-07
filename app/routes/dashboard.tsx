@@ -1,32 +1,30 @@
 import { Card } from '@heroui/react';
+import { Link } from 'react-router';
 
+import { CardHeading } from '@/components/CardHeading';
 import { ChartCard } from '@/components/ChartCard';
-import { DailyDistanceChart } from '@/components/charts/DailyDistanceChart';
-import { DailySpeedChart } from '@/components/charts/DailySpeedChart';
+import { PeakBarChart } from '@/components/charts/PeakBarChart';
 import { DataLoadError } from '@/components/DataLoadError';
-import { HeaderPill } from '@/components/HeaderPill';
-import { BatteryIcon, CalendarIcon, RouteIcon } from '@/components/Icons';
-import { MaintenanceAlertList } from '@/components/MaintenanceAlertList';
-import { OdometerCard } from '@/components/OdometerCard';
-import { PageHeader } from '@/components/PageHeader';
-import { Section } from '@/components/Section';
-import { SectionLink } from '@/components/SectionLink';
+import { MaintenanceAlertRows } from '@/components/MaintenanceAlertList';
 import { StatCard } from '@/components/StatCard';
+import { VehicleSummaryCard } from '@/components/VehicleSummaryCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatKstDate, formatKstDateTime, kstDateRangeEndingToday } from '@/libs/datetime';
+import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@/libs/datetime';
 import { toMaintenanceAlerts } from '@/libs/maintenance';
-import { summarizeRecentWeek, toDailyTripPoints } from '@/libs/trip-stats';
-import { toBatteryReading } from '@/libs/vehicle-readings';
-import { useVehicleProfile } from '@/libs/vehicle-profile';
+import { compareByStatus } from '@/libs/status';
+import { formatDrivingMinutes, summarizeRecentWeek, toDailyTripPoints } from '@/libs/trip-stats';
+import { toBatteryReading, toTireReadings } from '@/libs/vehicle-readings';
+import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
 import type { BatteryReading } from '@/types/dashboard';
 
 import type { Route } from './+types/dashboard';
 
 const COMPARISON_DAYS = 14;
 const RECENT_DAYS = 7;
+const ALERT_PREVIEW_COUNT = 3;
 
 export function meta(_: Route.MetaArgs) {
-  return [{ title: '대시보드 | 차량 대시보드' }];
+  return [{ title: '개요 | 차량 대시보드' }];
 }
 
 export async function loader({ context }: Route.LoaderArgs) {
@@ -43,6 +41,8 @@ export async function loader({ context }: Route.LoaderArgs) {
   return {
     measuredAt: status?.measuredAt ?? null,
     odometerKm: status?.odometerKm ?? null,
+    engineOn: status?.engineOn ?? null,
+    tireReadings: toTireReadings(status, readRecommendedTirePsi()),
     battery: toBatteryReading(status),
     dailyTrips: dailyTripPoints.slice(-RECENT_DAYS),
     weeklySummary: summarizeRecentWeek(dailyTripPoints),
@@ -53,108 +53,134 @@ export async function loader({ context }: Route.LoaderArgs) {
 }
 
 export function ErrorBoundary() {
-  return <DataLoadError title="대시보드" />;
+  return <DataLoadError title="개요" />;
 }
 
-function batteryHint(battery: BatteryReading | null): string {
+function batteryNote(battery: BatteryReading | null): string {
   if (!battery) return '전압 미수신';
   return battery.engineOn ? '시동 중 충전 전압' : '12.2V 미만이면 점검 권장';
 }
 
 export default function Dashboard({ loaderData }: Route.ComponentProps) {
-  const { measuredAt, odometerKm, battery, dailyTrips, weeklySummary, todayDrive, lastDrive, maintenanceAlerts } =
-    loaderData;
-  const vehicleProfile = useVehicleProfile();
+  const {
+    measuredAt,
+    odometerKm,
+    engineOn,
+    tireReadings,
+    battery,
+    dailyTrips,
+    weeklySummary,
+    todayDrive,
+    lastDrive,
+    maintenanceAlerts,
+  } = loaderData;
   const recentDistanceKm = dailyTrips.reduce((sum, trip) => sum + trip.distanceKm, 0);
-  const peakSpeedKph = dailyTrips.length ? Math.max(...dailyTrips.map((trip) => trip.maxSpeedKph)) : 0;
+  const peakSpeedKph = Math.max(0, ...dailyTrips.map((trip) => trip.maxSpeedKph));
+  const urgentAlert =
+    [...maintenanceAlerts]
+      .sort(compareByStatus)
+      .find((alert) => alert.status === 'critical' || alert.status === 'warning') ?? null;
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        actions={
-          <HeaderPill icon={<CalendarIcon className="size-4" />}>
-            {measuredAt ? `${formatKstDate(measuredAt)} 기준` : '수신 기록 없음'}
-          </HeaderPill>
-        }
-        eyebrow={`${vehicleProfile.plateNumber} · ${vehicleProfile.name}`}
-        title="대시보드"
+    <div className="flex flex-col gap-3 lg:gap-5">
+      <h1 className="sr-only max-lg:hidden">개요</h1>
+
+      <VehicleSummaryCard
+        battery={battery}
+        engineOn={engineOn}
+        lastDriveDate={lastDrive ? kstDateOf(lastDrive.startedAt) : null}
+        measuredAt={measuredAt}
+        odometerKm={odometerKm}
+        tireReadings={tireReadings}
+        todayDrive={todayDrive}
+        urgentAlert={urgentAlert}
       />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <OdometerCard
-          className="md:col-span-2"
-          distanceChangePct={weeklySummary.distanceChangePct}
-          model={vehicleProfile.model}
-          odometerKm={odometerKm}
-        />
+      <div className="grid grid-cols-2 gap-2.5 lg:gap-3 xl:grid-cols-4">
         <StatCard
-          changePct={weeklySummary.distanceChangePct ?? undefined}
-          hint="직전 7일 대비"
-          icon={<RouteIcon className="size-4.5" />}
+          changePct={weeklySummary.distanceChangePct}
           label="주간 평균 주행거리"
+          note="직전 7일 대비"
           unit="km"
           value={weeklySummary.avgDistanceKm.toFixed(1)}
         />
         <StatCard
-          hint={batteryHint(battery)}
-          icon={<BatteryIcon className="size-4.5" />}
+          changePct={weeklySummary.speedChangePct}
+          label="일일 평균 속도"
+          note="직전 7일 대비"
+          unit="km/h"
+          value={weeklySummary.avgSpeedKph.toFixed(1)}
+        />
+        <StatCard
           label="배터리 전압"
+          note={batteryNote(battery)}
           unit="V"
           value={battery ? battery.voltage.toFixed(1) : '-'}
         />
+        <StatCard
+          label="마지막 운전"
+          note={
+            lastDrive ? (
+              <>
+                {`${formatKstShortDateTime(lastDrive.startedAt)} · ${formatDrivingMinutes(lastDrive.durationMinutes)}`}
+                <span className="max-sm:hidden">{` · 평균 ${lastDrive.avgSpeedKph} · 최고 ${lastDrive.maxSpeedKph} km/h`}</span>
+              </>
+            ) : (
+              '기록 없음'
+            )
+          }
+          unit={lastDrive ? 'km' : undefined}
+          value={lastDrive ? lastDrive.distanceKm.toFixed(1) : '-'}
+        />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <ChartCard hint="최근 7일 합계" label="일일 주행거리" unit="km" value={recentDistanceKm.toFixed(1)}>
-          <DailyDistanceChart data={dailyTrips} />
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+        <ChartCard caption="최근 7일 합계" title="일일 주행거리" unit="km" value={recentDistanceKm.toFixed(1)}>
+          <PeakBarChart
+            className="h-[140px] sm:h-[180px]"
+            label="최근 7일 일일 주행거리 차트"
+            rows={dailyTrips.map((trip) => ({
+              label: trip.label,
+              value: trip.distanceKm,
+              valueText: trip.distanceKm > 0 ? trip.distanceKm.toFixed(1) : '',
+              tooltipText: `${trip.distanceKm.toFixed(1)} km`,
+            }))}
+          />
         </ChartCard>
         <ChartCard
-          changePct={weeklySummary.speedChangePct ?? undefined}
-          hint={`최근 7일 최고 ${peakSpeedKph} km/h`}
-          label="일일 속도"
+          caption={`최근 7일 최고 ${peakSpeedKph} km/h`}
+          title="일일 평균 속도"
           unit="km/h"
           value={weeklySummary.avgSpeedKph.toFixed(1)}
         >
-          <DailySpeedChart data={dailyTrips} />
+          <PeakBarChart
+            className="h-[140px] sm:h-[180px]"
+            label="최근 7일 일일 평균 속도 차트"
+            rows={dailyTrips.map((trip) => ({
+              label: trip.label,
+              value: trip.avgSpeedKph,
+              valueText: trip.avgSpeedKph > 0 ? String(trip.avgSpeedKph) : '',
+              tooltipText: `평균 ${trip.avgSpeedKph} · 최고 ${trip.maxSpeedKph} km/h`,
+            }))}
+          />
         </ChartCard>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <Section title="오늘 주행">
-          {todayDrive ? (
-            <div className="grid grid-cols-2 gap-4">
-              <StatCard label="주행거리" unit="km" value={todayDrive.distanceKm.toFixed(1)} />
-              <StatCard label="최고 속도" unit="km/h" value={String(todayDrive.maxSpeedKph)} />
-              <StatCard label="평균 속도" unit="km/h" value={String(todayDrive.avgSpeedKph)} />
-              <StatCard label="주행 시간" unit="분" value={String(todayDrive.drivingMinutes)} />
-            </div>
-          ) : (
-            <Card className="p-6 text-sm text-[var(--muted)]">주행 기록이 없습니다.</Card>
-          )}
-        </Section>
-
-        <Section title="마지막 운전">
-          {lastDrive ? (
-            <div className="grid grid-cols-2 gap-4">
-              <StatCard label="주행거리" unit="km" value={lastDrive.distanceKm.toFixed(1)} />
-              <StatCard label="최고 속도" unit="km/h" value={String(lastDrive.maxSpeedKph)} />
-              <StatCard label="평균 속도" unit="km/h" value={String(lastDrive.avgSpeedKph)} />
-              <StatCard
-                hint={`${formatKstDateTime(lastDrive.startedAt)} 출발`}
-                label="주행 시간"
-                unit="분"
-                value={String(lastDrive.durationMinutes)}
-              />
-            </div>
-          ) : (
-            <Card className="p-6 text-sm text-[var(--muted)]">아직 기록된 주행이 없습니다.</Card>
-          )}
-        </Section>
-      </div>
-
-      <Section action={<SectionLink to="/maintenance">전체 보기</SectionLink>} title="정비 알림">
-        <MaintenanceAlertList alerts={maintenanceAlerts} limit={3} />
-      </Section>
+      <Card className="gap-0 px-4 py-1 sm:px-5 sm:py-2">
+        <CardHeading
+          aside={
+            <Link
+              className="flex min-h-11 items-center text-[13px] font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)]"
+              to="/maintenance"
+            >
+              전체 보기
+            </Link>
+          }
+          className="items-center"
+          title="정비 알림"
+        />
+        <MaintenanceAlertRows alerts={maintenanceAlerts} limit={ALERT_PREVIEW_COUNT} />
+      </Card>
     </div>
   );
 }

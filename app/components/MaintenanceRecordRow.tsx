@@ -1,6 +1,10 @@
+import { Button } from '@heroui/react';
+
+import { PencilIcon } from '@/components/Icons';
 import { MaintenanceRecordDeleteDialog } from '@/components/MaintenanceRecordDeleteDialog';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
-import { describeRecordDetails, formatMonthDay } from '@/libs/maintenance';
+import { formatMonthDay } from '@/libs/datetime';
+import { describeRecordDetails } from '@/libs/maintenance';
 import type { MaintenanceRecordView } from '@/types/collector';
 
 interface MaintenanceRecordRowProps {
@@ -30,7 +34,20 @@ export function MaintenanceRecordRow({ record, defaultOdometerKm }: MaintenanceR
         ) : null}
       </div>
       <div className="flex shrink-0 items-center">
-        <MaintenanceRecordModal defaultOdometerKm={defaultOdometerKm} record={record} />
+        <MaintenanceRecordModal
+          defaultOdometerKm={defaultOdometerKm}
+          record={record}
+          trigger={
+            <Button
+              aria-label={`${record.item} 수정`}
+              className="size-11 text-[var(--muted)]"
+              isIconOnly
+              variant="ghost"
+            >
+              <PencilIcon className="size-4" />
+            </Button>
+          }
+        />
         <MaintenanceRecordDeleteDialog record={record} />
       </div>
     </div>

@@ -12,7 +12,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { Section } from '@/components/Section';
 import { StatCard } from '@/components/StatCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { kstDateRangeEndingToday } from '@/libs/datetime';
+import { ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@/libs/datetime';
 import { summarizeRecentWeek, toDailyTripPoints, toWeeklyPoints } from '@/libs/trip-stats';
 
 import type { Route } from './+types/trips';
@@ -25,9 +25,10 @@ export function meta(_: Route.MetaArgs) {
   return [{ title: '주행 기록 | 차량 대시보드' }];
 }
 
-export async function loader({ context }: Route.LoaderArgs) {
+export async function loader({ request, context }: Route.LoaderArgs) {
   const collector = context.get(collectorContext);
   const comparisonRange = kstDateRangeEndingToday(COMPARISON_DAYS);
+  const requestedReplayDate = new URL(request.url).searchParams.get('replay');
   const [dailyTrips, weeklyTrips] = await Promise.all([
     collector.trips.daily.query(comparisonRange),
     collector.trips.weekly.query({ weeks: RECENT_WEEKS }),
@@ -36,6 +37,8 @@ export async function loader({ context }: Route.LoaderArgs) {
 
   return {
     today: comparisonRange.to,
+    initialReplayDate:
+      requestedReplayDate && ISO_DATE_PATTERN.test(requestedReplayDate) ? requestedReplayDate : comparisonRange.to,
     recentTrips: dailyTripPoints.slice(-RECENT_DAYS),
     dailyTrips: dailyTripPoints,
     weeklySummary: summarizeRecentWeek(dailyTripPoints),
@@ -48,8 +51,8 @@ export function ErrorBoundary() {
 }
 
 export default function Trips({ loaderData }: Route.ComponentProps) {
-  const { today, recentTrips, dailyTrips, weeklySummary, weeklyTrend } = loaderData;
-  const [replayDate, setReplayDate] = useState(today);
+  const { today, initialReplayDate, recentTrips, dailyTrips, weeklySummary, weeklyTrend } = loaderData;
+  const [replayDate, setReplayDate] = useState(initialReplayDate);
   const replaySectionRef = useRef<HTMLDivElement>(null);
   const totalDistanceKm = recentTrips.reduce((sum, trip) => sum + trip.distanceKm, 0);
   const drivenDays = recentTrips.filter((trip) => trip.distanceKm > 0).length;
@@ -72,19 +75,19 @@ export default function Trips({ loaderData }: Route.ComponentProps) {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard hint="7일 합계" label="7일 주행거리" unit="km" value={totalDistanceKm.toFixed(1)} />
-        <StatCard hint="7일 중" label="주행한 날" unit="일" value={String(drivenDays)} />
-        <StatCard hint="7일 최고" label="최고 속도" unit="km/h" value={String(peakSpeedKph)} />
+        <StatCard note="7일 합계" label="7일 주행거리" unit="km" value={totalDistanceKm.toFixed(1)} />
+        <StatCard note="7일 중" label="주행한 날" unit="일" value={String(drivenDays)} />
+        <StatCard note="7일 최고" label="최고 속도" unit="km/h" value={String(peakSpeedKph)} />
         <StatCard
-          changePct={weeklySummary.distanceChangePct ?? undefined}
-          hint="직전 7일 대비"
+          changePct={weeklySummary.distanceChangePct}
+          note="직전 7일 대비"
           label="주간 평균 주행거리"
           unit="km"
           value={weeklySummary.avgDistanceKm.toFixed(1)}
         />
       </div>
 
-      <ChartCard hint="최근 6주 합계" label="주간 추이" unit="km" value={weeklyTotalKm.toFixed(0)}>
+      <ChartCard caption="최근 6주 합계" title="주간 추이" unit="km" value={weeklyTotalKm.toFixed(0)}>
         <WeeklyTrendChart data={weeklyTrend} />
       </ChartCard>
 

@@ -1,29 +1,21 @@
-import { Button, Modal, useOverlayState } from '@heroui/react';
+import { Modal, useOverlayState } from '@heroui/react';
+import type { ReactNode } from 'react';
 
-import { PlusIcon } from '@/components/Icons';
 import { MaintenanceRecordForm } from '@/components/MaintenanceRecordForm';
 import type { MaintenanceRecordView } from '@/types/collector';
 
 interface MaintenanceRecordModalProps {
+  trigger: ReactNode;
   record?: MaintenanceRecordView;
   defaultOdometerKm: number | null;
 }
 
-export function MaintenanceRecordModal({ record, defaultOdometerKm }: MaintenanceRecordModalProps) {
+export function MaintenanceRecordModal({ trigger, record, defaultOdometerKm }: MaintenanceRecordModalProps) {
   const state = useOverlayState();
 
   return (
     <Modal state={state}>
-      {record ? (
-        <Button className="h-8 min-w-0 px-2.5 text-xs text-[var(--muted)]" size="sm" variant="ghost">
-          수정
-        </Button>
-      ) : (
-        <Button variant="primary">
-          <PlusIcon className="size-4" />
-          기록 추가
-        </Button>
-      )}
+      {trigger}
       <Modal.Backdrop>
         <Modal.Container size="md">
           <Modal.Dialog>
