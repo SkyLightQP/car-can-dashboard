@@ -60,5 +60,8 @@ export function toBatteryReading(status: VehicleStatus | null): BatteryReading |
 }
 
 export function toBatteryHistoryPoints(history: BatteryHistory): BatteryHistoryPoint[] {
-  return history.map(({ date, voltageV }) => ({ label: date.slice(5), voltage: voltageV }));
+  return history.map(({ date, voltageV }) => ({
+    label: `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`,
+    voltage: voltageV,
+  }));
 }

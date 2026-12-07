@@ -1,24 +1,33 @@
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { TooltipValueType } from 'recharts';
 
 import { ChartFrame } from '@/components/ChartFrame';
-import {
-  axisProps,
-  gridProps,
-  tooltipContentStyle,
-  tooltipItemStyle,
-  tooltipLabelStyle,
-} from '@/components/charts/chart-theme';
+import { axisProps, tooltipContentStyle, tooltipItemStyle, tooltipLabelStyle } from '@/components/charts/chart-theme';
 import type { BatteryHistoryPoint } from '@/types/dashboard';
+
+const CHECK_VOLTAGE = 12.2;
+const DOMAIN_PADDING_VOLTAGE = 0.3;
 
 export function BatteryTrendChart({ data }: { data: BatteryHistoryPoint[] }) {
   return (
-    <ChartFrame className="h-[180px]" label="최근 7일 배터리 전압 추이 차트">
+    <ChartFrame className="h-[150px] sm:h-[180px]" label="최근 7일 배터리 전압 추이 차트">
       <ResponsiveContainer height="100%" width="100%">
-        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid {...gridProps} />
-          <XAxis {...axisProps} dataKey="label" />
-          <YAxis {...axisProps} domain={[11.5, 15]} unit="V" width={56} />
+        <LineChart data={data} margin={{ top: 12, right: 8, bottom: 0, left: 8 }}>
+          <XAxis {...axisProps} dataKey="label" interval={0} padding={{ left: 16, right: 16 }} />
+          <YAxis
+            domain={[
+              (dataMin: number) => Math.min(dataMin, CHECK_VOLTAGE) - DOMAIN_PADDING_VOLTAGE,
+              (dataMax: number) => dataMax + DOMAIN_PADDING_VOLTAGE,
+            ]}
+            hide
+          />
+          <ReferenceLine
+            label={{ value: `${CHECK_VOLTAGE}V`, position: 'insideTopRight', fill: 'var(--danger)', fontSize: 11 }}
+            stroke="var(--danger)"
+            strokeDasharray="4 4"
+            strokeOpacity={0.6}
+            y={CHECK_VOLTAGE}
+          />
           <Tooltip
             contentStyle={tooltipContentStyle}
             cursor={{ stroke: 'var(--chart-grid)', strokeDasharray: '4 4' }}
@@ -27,11 +36,12 @@ export function BatteryTrendChart({ data }: { data: BatteryHistoryPoint[] }) {
             labelStyle={tooltipLabelStyle}
           />
           <Line
-            activeDot={{ r: 4, strokeWidth: 0 }}
+            activeDot={{ r: 5, strokeWidth: 0 }}
             dataKey="voltage"
-            dot={{ r: 2.5, strokeWidth: 0 }}
-            stroke="var(--success)"
-            strokeWidth={2.5}
+            dot={{ r: 3, strokeWidth: 0, fill: 'var(--accent)' }}
+            stroke="var(--accent)"
+            strokeLinecap="round"
+            strokeWidth={3}
             type="monotone"
           />
         </LineChart>

@@ -1,52 +1,77 @@
-import { Card, Chip, Meter } from '@heroui/react';
+import { Card, Chip } from '@heroui/react';
 
-import { MissingBatteryGauge } from '@/components/MissingBatteryGauge';
-import { formatKstDateTime } from '@/libs/datetime';
+import { CardHeading } from '@/components/CardHeading';
 import { statusChipColor, statusLabel } from '@/libs/status';
 import type { BatteryReading } from '@/types/dashboard';
 
-const MIN_VOLTAGE = 11.5;
-const MAX_VOLTAGE = 15;
+const SCALE_MIN_VOLTAGE = 11.5;
+const CHECK_VOLTAGE = 12.2;
+const CHARGING_VOLTAGE = 13.2;
+const SCALE_MAX_VOLTAGE = 14.8;
+
+function shareOfScale(voltage: number): number {
+  const share = (voltage - SCALE_MIN_VOLTAGE) / (SCALE_MAX_VOLTAGE - SCALE_MIN_VOLTAGE);
+  return Math.min(Math.max(share, 0), 1) * 100;
+}
+
+const lowZoneWidth = `${shareOfScale(CHECK_VOLTAGE)}%`;
+const normalZoneWidth = `${shareOfScale(CHARGING_VOLTAGE) - shareOfScale(CHECK_VOLTAGE)}%`;
 
 export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
-  if (!reading) return <MissingBatteryGauge />;
-
-  const measuredAt = formatKstDateTime(reading.measuredAt);
-  const tone = statusChipColor(reading.status);
+  const voltageText = reading ? reading.voltage.toFixed(1) : '-';
 
   return (
-    <Card className="flex flex-col gap-6 p-6">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-col gap-1.5">
-          <span className="text-[13px] text-[var(--muted)]">
-            {reading.engineOn ? '현재 전압 (시동 중)' : '현재 전압'}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-4xl font-semibold tracking-tight tabular-nums">{reading.voltage.toFixed(1)}</span>
-            <span className="text-base text-[var(--muted)]">V</span>
-          </div>
-        </div>
-        <Chip color={tone} size="md" variant="soft">
-          <Chip.Label>{statusLabel(reading.status)}</Chip.Label>
+    <Card className="gap-3.5 p-4 sm:gap-4 sm:p-5">
+      <CardHeading
+        aside={
+          reading ? (
+            <span className="text-xs text-[var(--muted)]">{reading.engineOn ? '시동 중 기준' : '시동 꺼짐 기준'}</span>
+          ) : null
+        }
+        title="배터리"
+      />
+      <div className="flex items-baseline gap-1.5">
+        <span className="text-[40px] leading-none font-semibold tracking-[-0.03em] tabular-nums sm:text-5xl">
+          {voltageText}
+        </span>
+        <span className="text-[15px] text-[var(--muted)] sm:text-base">V</span>
+        <Chip
+          className="ml-2 self-center"
+          color={reading ? statusChipColor(reading.status) : 'default'}
+          size="sm"
+          variant="soft"
+        >
+          <Chip.Label>{reading ? statusLabel(reading.status) : '미수신'}</Chip.Label>
         </Chip>
       </div>
-
-      <Meter
-        aria-label="배터리 전압"
-        color={tone}
-        maxValue={MAX_VOLTAGE}
-        minValue={MIN_VOLTAGE}
-        value={reading.voltage}
-      >
-        <Meter.Track>
-          <Meter.Fill />
-        </Meter.Track>
-      </Meter>
-
-      <div className="flex justify-between text-xs text-[var(--muted)]">
-        <span className="tabular-nums">{MIN_VOLTAGE.toFixed(1)}V</span>
-        <span>측정 {measuredAt}</span>
-        <span className="tabular-nums">{MAX_VOLTAGE.toFixed(1)}V</span>
+      <div className="flex flex-col gap-1.5">
+        <div
+          aria-label="배터리 전압"
+          aria-valuemax={SCALE_MAX_VOLTAGE}
+          aria-valuemin={SCALE_MIN_VOLTAGE}
+          aria-valuenow={reading?.voltage}
+          aria-valuetext={reading ? `${voltageText} V` : '미수신'}
+          className="relative flex h-2.5"
+          role="meter"
+        >
+          <span className="rounded-l-full bg-[var(--zone-low)]" style={{ width: lowZoneWidth }} />
+          <span className="bg-[var(--zone-normal)]" style={{ width: normalZoneWidth }} />
+          <span className="flex-1 rounded-r-full bg-[var(--zone-charging)]" />
+          {reading ? (
+            <span
+              className="absolute -top-1 h-[18px] w-1 -translate-x-1/2 rounded-[2px] bg-[var(--foreground)]"
+              style={{ left: `${shareOfScale(reading.voltage)}%` }}
+            />
+          ) : null}
+        </div>
+        <div aria-hidden className="flex text-[11px] text-[var(--muted)] tabular-nums">
+          <span style={{ width: lowZoneWidth }}>{SCALE_MIN_VOLTAGE}V</span>
+          <span style={{ width: normalZoneWidth }}>{CHECK_VOLTAGE}V 점검</span>
+          <span className="flex flex-1 justify-between gap-1">
+            <span>{CHARGING_VOLTAGE}V 충전</span>
+            <span>{SCALE_MAX_VOLTAGE}V</span>
+          </span>
+        </div>
       </div>
     </Card>
   );

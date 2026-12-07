@@ -7,7 +7,7 @@ const tireOrigin: Record<TirePosition, { x: number; y: number }> = {
   rearRight: { x: 96, y: 172 },
 };
 
-const tireFillByStatus: Record<StatusLevel, string> = {
+export const tireFillByStatus: Record<StatusLevel, string> = {
   normal: 'var(--accent)',
   warning: 'var(--warning)',
   critical: 'var(--danger)',

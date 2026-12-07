@@ -5,12 +5,6 @@ export const axisProps = {
   tickMargin: 8,
 } as const;
 
-export const gridProps = {
-  stroke: 'var(--chart-grid)',
-  strokeDasharray: '2 6',
-  vertical: false,
-} as const;
-
 export const tooltipContentStyle = {
   background: 'var(--overlay)',
   border: 'none',
