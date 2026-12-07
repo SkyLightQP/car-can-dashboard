@@ -1,3 +1,4 @@
+import { statusLabel } from '@/libs/status';
 import type { StatusLevel, TirePosition, TireReading } from '@/types/dashboard';
 
 const tireOrigin: Record<TirePosition, { x: number; y: number }> = {
@@ -13,10 +14,26 @@ export const tireFillByStatus: Record<StatusLevel, string> = {
   critical: 'var(--danger)',
 };
 
+const tireStatusTextClass: Record<StatusLevel, string | null> = {
+  normal: null,
+  warning: 'text-[var(--warning)]',
+  critical: 'text-[var(--danger)]',
+};
+
+export function TireStatusText({ status }: { status: StatusLevel | null }) {
+  const textClass = status ? tireStatusTextClass[status] : null;
+  if (!status || !textClass) return null;
+
+  return <span className={`font-semibold ${textClass}`}>{` · ${statusLabel(status)}`}</span>;
+}
+
 function TireValue({ reading }: { reading: TireReading }) {
   return (
     <div className="flex flex-col">
-      <span className="text-[11px] text-[var(--muted)] sm:text-xs">{reading.label}</span>
+      <span className="text-[11px] text-[var(--muted)] sm:text-xs">
+        {reading.label}
+        <TireStatusText status={reading.status} />
+      </span>
       <span className="text-xl font-semibold tabular-nums sm:text-[26px]">
         {reading.pressurePsi === null ? '-' : reading.pressurePsi.toFixed(1)}
         <span className="text-[11px] font-normal text-[var(--muted)] sm:text-xs"> psi</span>

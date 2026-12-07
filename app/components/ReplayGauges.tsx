@@ -14,7 +14,7 @@ interface GaugeBarProps {
 }
 
 function GaugeBar({ label, value, max, valueText, fillClass }: GaugeBarProps) {
-  const ratio = Math.min(Math.max(value / max, 0), 1);
+  const meterValue = Math.min(Math.max(value, 0), max);
 
   return (
     <div className="flex flex-col gap-[5px] sm:gap-1.5">
@@ -26,12 +26,12 @@ function GaugeBar({ label, value, max, valueText, fillClass }: GaugeBarProps) {
         aria-label={label}
         aria-valuemax={max}
         aria-valuemin={0}
-        aria-valuenow={value}
+        aria-valuenow={meterValue}
         aria-valuetext={valueText}
         className="h-2 overflow-hidden rounded-full bg-[var(--separator)] sm:h-2.5"
         role="meter"
       >
-        <div className={cn('h-full rounded-full', fillClass)} style={{ width: `${ratio * 100}%` }} />
+        <div className={cn('h-full rounded-full', fillClass)} style={{ width: `${(meterValue / max) * 100}%` }} />
       </div>
     </div>
   );

@@ -71,7 +71,7 @@ export function MaintenanceAlertRows({ alerts, limit }: { alerts: MaintenanceAle
           <span className={cn('truncate text-right text-[13px] tabular-nums', toneOf(alert.status).dueClass)}>
             {alert.dueDescription}
           </span>
-          <span className="hidden justify-end sm:flex">
+          <span className="max-sm:sr-only sm:flex sm:justify-end">
             <AlertChip status={alert.status} />
           </span>
         </li>

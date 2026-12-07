@@ -1,6 +1,6 @@
 import { Card } from '@heroui/react';
 
-import { tireFillByStatus } from '@/components/TirePressureDiagram';
+import { TireStatusText, tireFillByStatus } from '@/components/TirePressureDiagram';
 import type { TireReading } from '@/types/dashboard';
 
 const MARKER_PERCENT_PER_PSI = 10;
@@ -16,7 +16,10 @@ export function TireDeviationCard({ tire }: { tire: TireReading }) {
 
   return (
     <Card className="gap-2 p-4 sm:gap-2.5 sm:p-5">
-      <span className="text-xs text-[var(--muted)] sm:text-[13px]">{tire.label}</span>
+      <span className="text-xs text-[var(--muted)] sm:text-[13px]">
+        {tire.label}
+        <TireStatusText status={tire.status} />
+      </span>
       <span className="text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] tabular-nums sm:text-4xl">
         {tire.pressurePsi === null ? '-' : tire.pressurePsi.toFixed(1)}
         <span className="text-xs font-normal tracking-normal text-[var(--muted)] sm:text-[13px]"> psi</span>

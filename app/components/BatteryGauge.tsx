@@ -19,6 +19,16 @@ const normalZoneWidth = `${shareOfScale(CHARGING_VOLTAGE) - shareOfScale(CHECK_V
 
 export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
   const voltageText = reading ? reading.voltage.toFixed(1) : '-';
+  const meterProps = reading
+    ? ({
+        role: 'meter',
+        'aria-label': '배터리 전압',
+        'aria-valuemin': SCALE_MIN_VOLTAGE,
+        'aria-valuemax': SCALE_MAX_VOLTAGE,
+        'aria-valuenow': Math.min(Math.max(reading.voltage, SCALE_MIN_VOLTAGE), SCALE_MAX_VOLTAGE),
+        'aria-valuetext': `${voltageText} V`,
+      } as const)
+    : ({ 'aria-hidden': true } as const);
 
   return (
     <Card className="gap-3.5 p-4 sm:gap-4 sm:p-5">
@@ -45,15 +55,7 @@ export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
         </Chip>
       </div>
       <div className="flex flex-col gap-1.5">
-        <div
-          aria-label="배터리 전압"
-          aria-valuemax={SCALE_MAX_VOLTAGE}
-          aria-valuemin={SCALE_MIN_VOLTAGE}
-          aria-valuenow={reading?.voltage}
-          aria-valuetext={reading ? `${voltageText} V` : '미수신'}
-          className="relative flex h-2.5"
-          role="meter"
-        >
+        <div className="relative flex h-2.5" {...meterProps}>
           <span className="rounded-l-full bg-[var(--zone-low)]" style={{ width: lowZoneWidth }} />
           <span className="bg-[var(--zone-normal)]" style={{ width: normalZoneWidth }} />
           <span className="flex-1 rounded-r-full bg-[var(--zone-charging)]" />
