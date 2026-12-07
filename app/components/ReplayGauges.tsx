@@ -1,78 +1,91 @@
-import { PedalBar } from '@/components/PedalBar';
+import { cn } from '@/libs/utils';
 import type { DriveReplayPoint } from '@/types/collector';
 
 const SPEED_MAX_KPH = 160;
 const ACCEL_MAX_PCT = 100;
 const BRAKE_MAX_BAR = 80;
 
-export function ReplayGauges({ point }: { point: DriveReplayPoint }) {
+interface GaugeBarProps {
+  label: string;
+  value: number;
+  max: number;
+  valueText: string;
+  fillClass: string;
+}
+
+function GaugeBar({ label, value, max, valueText, fillClass }: GaugeBarProps) {
+  const ratio = Math.min(Math.max(value / max, 0), 1);
+
+  return (
+    <div className="flex flex-col gap-[5px] sm:gap-1.5">
+      <div className="flex justify-between text-xs text-[var(--muted)] sm:text-[13px]">
+        <span>{label}</span>
+        <span className="font-semibold text-[var(--foreground)] tabular-nums">{valueText}</span>
+      </div>
+      <div
+        aria-label={label}
+        aria-valuemax={max}
+        aria-valuemin={0}
+        aria-valuenow={value}
+        aria-valuetext={valueText}
+        className="h-2 overflow-hidden rounded-full bg-[var(--separator)] sm:h-2.5"
+        role="meter"
+      >
+        <div className={cn('h-full rounded-full', fillClass)} style={{ width: `${ratio * 100}%` }} />
+      </div>
+    </div>
+  );
+}
+
+export function ReplayGauges({ point, clock }: { point: DriveReplayPoint; clock: string }) {
   const speed = Math.round(point.speedKph);
-  const speedRatio = Math.min(Math.max(point.speedKph / SPEED_MAX_KPH, 0), 1);
   const steering = point.steeringDeg.toFixed(0);
 
   return (
-    <div className="grid grid-cols-2 items-end justify-items-center gap-6 sm:grid-cols-4">
-      <div className="flex w-full flex-col items-center gap-2">
-        <svg aria-label={`속도 ${speed} km/h`} className="h-auto w-full max-w-40" role="img" viewBox="0 0 100 62">
-          <path
-            d="M10 56 A40 40 0 0 1 90 56"
-            fill="none"
-            stroke="var(--default)"
-            strokeLinecap="round"
-            strokeWidth="8"
-          />
-          <path
-            d="M10 56 A40 40 0 0 1 90 56"
-            fill="none"
-            pathLength={1}
-            stroke="var(--accent)"
-            strokeDasharray="1"
-            strokeDashoffset={1 - speedRatio}
-            strokeOpacity={speedRatio > 0 ? 1 : 0}
-            strokeLinecap="round"
-            strokeWidth="8"
-          />
-          <text fill="var(--foreground)" fontSize="20" fontWeight="600" textAnchor="middle" x="50" y="54">
-            {speed}
-          </text>
-        </svg>
-        <div className="flex flex-col items-center">
-          <span className="text-[13px] text-[var(--muted)]">속도</span>
-          <span className="text-xs text-[var(--muted)]">km/h</span>
-        </div>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3.5 px-4 pt-5 pb-2 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] lg:gap-8 lg:py-7">
+      <div className="flex flex-col">
+        <span className="text-xs tracking-[0.08em] text-[var(--muted)] tabular-nums sm:text-[13px]">{clock}</span>
+        <span className="text-[76px] leading-none font-semibold tracking-[-0.05em] tabular-nums lg:text-[96px]">
+          {speed}
+        </span>
+        <span className="text-xs text-[var(--muted)] sm:text-[13px]">km/h</span>
       </div>
 
-      <PedalBar
-        display={point.accelPct.toFixed(0)}
-        fill="var(--success)"
-        label="악셀"
-        max={ACCEL_MAX_PCT}
-        unit="%"
-        value={point.accelPct}
-      />
+      <div className="order-last col-span-2 flex flex-col gap-3.5 lg:order-none lg:col-span-1 lg:gap-[18px]">
+        <GaugeBar
+          fillClass="bg-[var(--success)]"
+          label="악셀"
+          max={ACCEL_MAX_PCT}
+          value={point.accelPct}
+          valueText={`${point.accelPct.toFixed(0)}%`}
+        />
+        <GaugeBar
+          fillClass="bg-[var(--danger)]"
+          label="브레이크"
+          max={BRAKE_MAX_BAR}
+          value={point.brakeBar}
+          valueText={`${point.brakeBar.toFixed(1)} bar`}
+        />
+        <GaugeBar
+          fillClass="bg-[var(--accent)]"
+          label={`속도 (최대 ${SPEED_MAX_KPH})`}
+          max={SPEED_MAX_KPH}
+          value={point.speedKph}
+          valueText={`${speed} km/h`}
+        />
+      </div>
 
-      <PedalBar
-        display={point.brakeBar.toFixed(1)}
-        fill="var(--danger)"
-        label="브레이크"
-        max={BRAKE_MAX_BAR}
-        unit="bar"
-        value={point.brakeBar}
-      />
-
-      <div className="flex flex-col items-center gap-2">
-        <svg aria-label={`조향 ${steering}°`} className="size-28" role="img" viewBox="0 0 64 64">
+      <div className="flex flex-col items-center gap-1 lg:gap-1.5">
+        <svg aria-label={`조향 ${steering}°`} className="size-[84px] lg:size-[104px]" role="img" viewBox="0 0 64 64">
           <g stroke="var(--foreground)" strokeLinecap="round" transform={`rotate(${point.steeringDeg} 32 32)`}>
             <circle cx="32" cy="32" fill="none" r="26" strokeWidth="5" />
-            <circle cx="32" cy="32" fill="var(--foreground)" r="5" stroke="none" />
             <path d="M6 32h21M37 32h21M32 37v21" strokeWidth="4.5" />
             <circle cx="32" cy="6" fill="var(--accent)" r="3" stroke="none" />
           </g>
         </svg>
-        <div className="flex flex-col items-center">
-          <span className="text-[13px] text-[var(--muted)]">조향</span>
-          <span className="text-lg font-semibold tabular-nums">{steering}°</span>
-        </div>
+        <span aria-hidden className="text-xs text-[var(--muted)] tabular-nums">
+          조향 {steering}°
+        </span>
       </div>
     </div>
   );

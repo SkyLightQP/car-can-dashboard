@@ -1,18 +1,14 @@
-import { Button } from '@heroui/react';
 import { useRef, useState } from 'react';
 
 import { ChartCard } from '@/components/ChartCard';
-import { WeeklyTrendChart } from '@/components/charts/WeeklyTrendChart';
-import { DailyTripTable } from '@/components/DailyTripTable';
+import { PeakBarChart } from '@/components/charts/PeakBarChart';
+import { DailyTripRecords } from '@/components/DailyTripRecords';
 import { DataLoadError } from '@/components/DataLoadError';
 import { DriveReplay } from '@/components/DriveReplay';
-import { CalendarIcon } from '@/components/Icons';
-import { HeaderPill } from '@/components/HeaderPill';
 import { PageHeader } from '@/components/PageHeader';
-import { Section } from '@/components/Section';
 import { StatCard } from '@/components/StatCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@/libs/datetime';
+import { formatMonthDay, ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@/libs/datetime';
 import { summarizeRecentWeek, toDailyTripPoints, toWeeklyPoints } from '@/libs/trip-stats';
 
 import type { Route } from './+types/trips';
@@ -50,16 +46,21 @@ export function ErrorBoundary() {
   return <DataLoadError title="주행 기록" />;
 }
 
+function formatOneDecimal(value: number): string {
+  return value.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
 export default function Trips({ loaderData }: Route.ComponentProps) {
   const { today, initialReplayDate, recentTrips, dailyTrips, weeklySummary, weeklyTrend } = loaderData;
   const [replayDate, setReplayDate] = useState(initialReplayDate);
   const replaySectionRef = useRef<HTMLDivElement>(null);
   const totalDistanceKm = recentTrips.reduce((sum, trip) => sum + trip.distanceKm, 0);
   const drivenDays = recentTrips.filter((trip) => trip.distanceKm > 0).length;
-  const peakSpeedKph = recentTrips.length ? Math.max(...recentTrips.map((trip) => trip.maxSpeedKph)) : 0;
+  const peakSpeedKph = Math.max(0, ...recentTrips.map((trip) => trip.maxSpeedKph));
   const weeklyTotalKm = weeklyTrend.reduce((sum, point) => sum + point.distanceKm, 0);
-  const period = recentTrips.length ? `${recentTrips[0].label} – ${recentTrips[recentTrips.length - 1].label}` : '';
-  const isReplayingToday = replayDate === today;
+  const firstDay = recentTrips.at(0);
+  const lastDay = recentTrips.at(-1);
+  const period = firstDay && lastDay ? `${formatMonthDay(firstDay.date)} – ${formatMonthDay(lastDay.date)}` : undefined;
 
   const replayDay = (date: string) => {
     setReplayDate(date);
@@ -67,48 +68,50 @@ export default function Trips({ loaderData }: Route.ComponentProps) {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        actions={<HeaderPill icon={<CalendarIcon className="size-4" />}>{period}</HeaderPill>}
-        eyebrow="주행 요약과 일별 기록"
-        title="주행 기록"
-      />
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard note="7일 합계" label="7일 주행거리" unit="km" value={totalDistanceKm.toFixed(1)} />
-        <StatCard note="7일 중" label="주행한 날" unit="일" value={String(drivenDays)} />
-        <StatCard note="7일 최고" label="최고 속도" unit="km/h" value={String(peakSpeedKph)} />
-        <StatCard
-          changePct={weeklySummary.distanceChangePct}
-          note="직전 7일 대비"
-          label="주간 평균 주행거리"
-          unit="km"
-          value={weeklySummary.avgDistanceKm.toFixed(1)}
-        />
-      </div>
-
-      <ChartCard caption="최근 6주 합계" title="주간 추이" unit="km" value={weeklyTotalKm.toFixed(0)}>
-        <WeeklyTrendChart data={weeklyTrend} />
-      </ChartCard>
+    <div className="flex flex-col gap-3 lg:gap-5">
+      <PageHeader eyebrow={period} title="주행 기록" />
 
       <div className="scroll-mt-6" ref={replaySectionRef}>
         <DriveReplay
-          action={
-            isReplayingToday ? null : (
-              <Button onPress={() => setReplayDate(today)} size="sm" variant="tertiary">
-                오늘 주행
-              </Button>
-            )
-          }
           date={replayDate}
-          isToday={isReplayingToday}
+          isToday={replayDate === today}
           key={replayDate}
+          onShowToday={() => setReplayDate(today)}
         />
       </div>
 
-      <Section title="일별 기록">
-        <DailyTripTable onReplay={replayDay} replayDate={replayDate} trips={dailyTrips} />
-      </Section>
+      <div className="grid grid-cols-2 gap-2.5 lg:gap-3 xl:grid-cols-4">
+        <StatCard label="7일 주행거리" unit="km" value={formatOneDecimal(totalDistanceKm)} />
+        <StatCard label="주행한 날" unit={`/ ${RECENT_DAYS}일`} value={String(drivenDays)} />
+        <StatCard label="최고 속도" unit="km/h" value={String(peakSpeedKph)} />
+        <StatCard
+          changePct={weeklySummary.distanceChangePct}
+          label="주간 평균 주행거리"
+          unit="km"
+          value={formatOneDecimal(weeklySummary.avgDistanceKm)}
+        />
+      </div>
+
+      <ChartCard
+        caption={`최근 ${RECENT_WEEKS}주 합계`}
+        title="주간 추이"
+        unit="km"
+        value={Math.round(weeklyTotalKm).toLocaleString('ko-KR')}
+      >
+        <PeakBarChart
+          className="h-[150px] sm:h-[180px]"
+          label={`최근 ${RECENT_WEEKS}주 주간 주행거리 차트`}
+          maxBarSize={56}
+          rows={weeklyTrend.map((week) => ({
+            label: week.weekLabel,
+            value: week.distanceKm,
+            valueText: week.distanceKm > 0 ? Math.round(week.distanceKm).toLocaleString('ko-KR') : '',
+            tooltipText: `${formatOneDecimal(week.distanceKm)} km · 평균 ${week.avgSpeedKph} km/h`,
+          }))}
+        />
+      </ChartCard>
+
+      <DailyTripRecords onReplay={replayDay} replayDate={replayDate} trips={dailyTrips} />
     </div>
   );
 }
