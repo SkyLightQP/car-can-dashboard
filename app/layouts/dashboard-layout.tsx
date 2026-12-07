@@ -1,4 +1,5 @@
-import { Outlet, useLocation } from 'react-router';
+import { Suspense } from 'react';
+import { Await, Outlet, type ShouldRevalidateFunctionArgs, useLocation } from 'react-router';
 
 import { LogoutButton } from '@/components/LogoutButton';
 import { navItemFor } from '@/components/nav-items';
@@ -13,16 +14,19 @@ import type { Route } from './+types/dashboard-layout';
 
 export const middleware: Route.MiddlewareFunction[] = [requireCollectorSession];
 
-export async function loader({ context }: Route.LoaderArgs) {
-  const maintenance = await context
-    .get(collectorContext)
-    .maintenance.alerts.query()
-    .catch(() => null);
-
+export function loader({ context }: Route.LoaderArgs) {
   return {
     vehicleProfile: readVehicleProfile(),
-    hasCriticalMaintenance: maintenance?.alerts.some((alert) => alert.status === 'critical') ?? false,
+    hasCriticalMaintenance: context
+      .get(collectorContext)
+      .maintenance.alerts.query()
+      .then(({ alerts }) => alerts.some((alert) => alert.status === 'critical'))
+      .catch(() => false),
   };
+}
+
+export function shouldRevalidate({ formMethod, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
+  return formMethod !== undefined && defaultShouldRevalidate;
 }
 
 export default function DashboardLayout({ loaderData }: Route.ComponentProps) {
@@ -57,7 +61,11 @@ export default function DashboardLayout({ loaderData }: Route.ComponentProps) {
         </main>
       </div>
 
-      <TabBar alertedPath={hasCriticalMaintenance ? '/maintenance' : null} />
+      <Suspense fallback={<TabBar alertedPath={null} />}>
+        <Await resolve={hasCriticalMaintenance}>
+          {(isCritical) => <TabBar alertedPath={isCritical ? '/maintenance' : null} />}
+        </Await>
+      </Suspense>
     </div>
   );
 }
