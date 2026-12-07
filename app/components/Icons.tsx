@@ -12,15 +12,6 @@ const iconBase = {
   viewBox: '0 0 24 24',
 } as const;
 
-export function GaugeIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M12 14l3.5-4" />
-      <path d="M20.5 16a9 9 0 1 0-17 0" />
-    </svg>
-  );
-}
-
 export function CarIcon(props: IconProps) {
   return (
     <svg {...iconBase} {...props}>
@@ -73,96 +64,6 @@ export function MoonIcon(props: IconProps) {
   return (
     <svg {...iconBase} {...props}>
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
-  );
-}
-
-export function PlusIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
-
-export function AlertIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
-      <path d="M12 9v4M12 17h.01" />
-    </svg>
-  );
-}
-
-export function BatteryIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <rect height="10" rx="2" width="16" x="2" y="7" />
-      <path d="M22 11v2" />
-      <path d="M6 11v2M10 11v2" />
-    </svg>
-  );
-}
-
-export function TrendUpIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M7 17L17 7" />
-      <path d="M9 7h8v8" />
-    </svg>
-  );
-}
-
-export function TrendDownIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M7 7l10 10" />
-      <path d="M17 9v8H9" />
-    </svg>
-  );
-}
-
-export function SearchIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="M20 20l-3.5-3.5" />
-    </svg>
-  );
-}
-
-export function CalendarIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <rect height="16" rx="3" width="18" x="3" y="5" />
-      <path d="M3 10h18M8 3v4M16 3v4" />
-    </svg>
-  );
-}
-
-export function SparkIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6z" />
-    </svg>
-  );
-}
-
-export function LogoutIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
-      <path d="M9 16l-4-4 4-4" />
-      <path d="M5 12h11" />
-    </svg>
-  );
-}
-
-export function ArrowRightIcon(props: IconProps) {
-  return (
-    <svg {...iconBase} {...props}>
-      <path d="M5 12h14" />
-      <path d="M13 6l6 6-6 6" />
     </svg>
   );
 }

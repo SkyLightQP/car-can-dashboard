@@ -1,14 +1,16 @@
-import { Button, Card, FieldError, Label, NumberField, Switch } from '@heroui/react';
+import { Button, FieldError, Label, NumberField, Switch } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
 import { type MaintenanceActionResult, type MaintenanceIntent, maintenanceTypeLabels } from '@/libs/maintenance';
+import { cn } from '@/libs/utils';
 import type { MaintenanceScheduleView } from '@/types/collector';
 
 export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceScheduleView }) {
   const fetcher = useFetcher<MaintenanceActionResult>();
   const [draft, setDraft] = useState(schedule);
   const result = fetcher.data;
+  const label = maintenanceTypeLabels[schedule.type];
 
   const isIntervalInvalid = Number.isNaN(draft.intervalKm) || draft.intervalKm < 1;
   const isWarningInvalid = Number.isNaN(draft.warningKm) || draft.warningKm < 0 || draft.warningKm > draft.intervalKm;
@@ -23,60 +25,61 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
   };
 
   return (
-    <Card className="flex flex-col gap-4 p-4 lg:flex-row lg:items-end">
-      <div className="flex min-w-40 flex-col gap-2 lg:self-center">
-        <span className="text-sm font-medium">{maintenanceTypeLabels[schedule.type]}</span>
+    <div className="flex flex-col gap-2.5 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:px-5">
+      <div className="flex min-h-11 items-center justify-between gap-3 sm:flex-[1_1_180px] sm:flex-row-reverse sm:justify-end sm:self-center">
+        <span className="font-semibold">{label}</span>
         <Switch
+          aria-label={`${label} 알림`}
           isSelected={draft.enabled}
           onChange={(enabled) => setDraft((previous) => ({ ...previous, enabled }))}
-          size="sm"
         >
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />
             </Switch.Control>
-            <span className="text-xs text-[var(--muted)]">알림 {draft.enabled ? '켜짐' : '꺼짐'}</span>
           </Switch.Content>
         </Switch>
       </div>
-      <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-2 sm:contents">
         <NumberField
+          className="min-w-0 sm:flex-[1_1_140px]"
           isInvalid={isIntervalInvalid}
           minValue={1}
           onChange={(intervalKm) => setDraft((previous) => ({ ...previous, intervalKm }))}
           value={draft.intervalKm}
         >
-          <Label>정비 주기 (km)</Label>
-          <NumberField.Group>
+          <Label className="text-xs text-[var(--muted)]">정비 주기 (km)</Label>
+          <NumberField.Group className="h-11 sm:h-10">
             <NumberField.Input className="col-span-full" />
           </NumberField.Group>
           <FieldError>1km 이상으로 입력해 주세요.</FieldError>
         </NumberField>
         <NumberField
+          className="min-w-0 sm:flex-[1_1_140px]"
           isInvalid={isWarningInvalid}
           minValue={0}
           onChange={(warningKm) => setDraft((previous) => ({ ...previous, warningKm }))}
           value={draft.warningKm}
         >
-          <Label>임박 구간 (남은 km)</Label>
-          <NumberField.Group>
+          <Label className="text-xs text-[var(--muted)]">임박 구간 (남은 km)</Label>
+          <NumberField.Group className="h-11 sm:h-10">
             <NumberField.Input className="col-span-full" />
           </NumberField.Group>
           <FieldError>0 이상, 정비 주기 이하로 입력해 주세요.</FieldError>
         </NumberField>
       </div>
-      <div className="flex flex-col items-end gap-1">
+      <div className={cn('flex flex-col items-end gap-1', !isChanged && 'max-sm:hidden')}>
         <Button
+          className="min-h-11 px-4 sm:min-h-10"
           isDisabled={!isChanged || isIntervalInvalid || isWarningInvalid}
           isPending={fetcher.state !== 'idle'}
           onPress={handleSave}
-          size="sm"
-          variant="primary"
+          variant="outline"
         >
           저장
         </Button>
         {result && !result.ok ? <p className="text-xs text-[var(--danger)]">{result.error}</p> : null}
       </div>
-    </Card>
+    </div>
   );
 }

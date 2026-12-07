@@ -9,9 +9,8 @@ export function OAuthConnectionRevokeDialog({ connection }: { connection: OAuthC
   return (
     <>
       <Button
-        className="h-8 min-w-0 px-2.5 text-xs text-[var(--muted)] hover:text-[var(--danger)]"
+        className="h-11 min-w-0 px-3 text-[13px] font-semibold text-[var(--danger)] hover:bg-[var(--danger-soft)]"
         onPress={state.open}
-        size="sm"
         variant="ghost"
       >
         권한 취소

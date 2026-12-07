@@ -1,10 +1,12 @@
-import { ApiKeyCreateModal } from '@/components/ApiKeyCreateModal';
+import { Card } from '@heroui/react';
+
 import { ApiKeySettings } from '@/components/ApiKeySettings';
 import { DataLoadError } from '@/components/DataLoadError';
+import { LogoutButton } from '@/components/LogoutButton';
 import { MaintenanceScheduleSettings } from '@/components/MaintenanceScheduleSettings';
 import { OAuthConnectionSettings } from '@/components/OAuthConnectionSettings';
 import { PageHeader } from '@/components/PageHeader';
-import { Section } from '@/components/Section';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { type ApiKeyIntent, isApiKeyIntent } from '@/libs/api-key';
 import { runApiKeyIntent } from '@/libs/api-key-actions.server';
 import { collectorContext } from '@/libs/collector-client.server';
@@ -43,20 +45,20 @@ export function ErrorBoundary() {
 
 export default function Settings({ loaderData }: Route.ComponentProps) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-3 lg:gap-5">
       <PageHeader title="설정" />
 
-      <Section title="정비 주기">
-        <MaintenanceScheduleSettings schedules={loaderData.schedules} />
-      </Section>
+      <MaintenanceScheduleSettings schedules={loaderData.schedules} />
 
-      <Section action={<ApiKeyCreateModal />} title="API 키">
+      <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
         <ApiKeySettings apiKeys={loaderData.apiKeys} />
-      </Section>
-
-      <Section title="연결된 앱">
         <OAuthConnectionSettings connections={loaderData.oauthConnections} />
-      </Section>
+      </div>
+
+      <Card className="gap-0 divide-y divide-[var(--separator)] p-0 lg:hidden">
+        <ThemeToggle variant="row" />
+        <LogoutButton variant="row" />
+      </Card>
     </div>
   );
 }
