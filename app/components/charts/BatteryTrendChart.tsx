@@ -17,7 +17,7 @@ export function BatteryTrendChart({ data }: { data: BatteryHistoryPoint[] }) {
           <YAxis
             domain={[
               (dataMin: number) => Math.min(dataMin, CHECK_VOLTAGE) - DOMAIN_PADDING_VOLTAGE,
-              (dataMax: number) => dataMax + DOMAIN_PADDING_VOLTAGE,
+              (dataMax: number) => Math.max(dataMax, CHECK_VOLTAGE) + DOMAIN_PADDING_VOLTAGE,
             ]}
             hide
           />
