@@ -1,6 +1,10 @@
+import { Button } from '@heroui/react';
+
+import { PencilIcon } from '@/components/Icons';
 import { MaintenanceRecordDeleteDialog } from '@/components/MaintenanceRecordDeleteDialog';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
-import { describeRecordDetails, formatMonthDay } from '@/libs/maintenance';
+import { formatMonthDay } from '@/libs/datetime';
+import { describeRecordDetails } from '@/libs/maintenance';
 import type { MaintenanceRecordView } from '@/types/collector';
 
 interface MaintenanceRecordRowProps {
@@ -12,25 +16,38 @@ export function MaintenanceRecordRow({ record, defaultOdometerKm }: MaintenanceR
   const details = describeRecordDetails(record);
 
   return (
-    <div className="flex h-16 items-center gap-4 pr-2 pl-4 sm:pl-5">
+    <div className="flex min-h-[60px] items-center gap-3 py-1.5 pr-1 pl-4 sm:gap-4 sm:pr-2 sm:pl-5">
       <time
-        className="w-[4.75rem] shrink-0 text-sm font-semibold whitespace-nowrap tabular-nums"
+        className="w-14 shrink-0 text-xs whitespace-nowrap text-[var(--muted)] tabular-nums sm:text-[13px]"
         dateTime={record.performedOn}
       >
         {formatMonthDay(record.performedOn)}
       </time>
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-sm font-medium" title={record.item}>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate font-medium" title={record.item}>
           {record.item}
         </span>
         {details ? (
-          <span className="truncate text-xs text-[var(--muted)]" title={details}>
+          <span className="truncate text-xs text-[var(--muted)] tabular-nums" title={details}>
             {details}
           </span>
         ) : null}
       </div>
       <div className="flex shrink-0 items-center">
-        <MaintenanceRecordModal defaultOdometerKm={defaultOdometerKm} record={record} />
+        <MaintenanceRecordModal
+          defaultOdometerKm={defaultOdometerKm}
+          record={record}
+          trigger={
+            <Button
+              aria-label={`${record.item} 수정`}
+              className="size-11 text-[var(--muted)]"
+              isIconOnly
+              variant="ghost"
+            >
+              <PencilIcon className="size-4" />
+            </Button>
+          }
+        />
         <MaintenanceRecordDeleteDialog record={record} />
       </div>
     </div>

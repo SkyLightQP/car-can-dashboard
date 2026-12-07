@@ -2,9 +2,20 @@ import type { DailyTrips, WeeklyTrips } from '@/types/collector';
 import type { DailyTrip, WeeklyPoint, WeeklySummary } from '@/types/dashboard';
 
 const DAYS_PER_WEEK = 7;
+const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
+
+function shortDayLabel(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  return `${date.getUTCMonth() + 1}/${date.getUTCDate()} ${WEEKDAY_LABELS[date.getUTCDay()]}`;
+}
 
 export function toDailyTripPoints(trips: DailyTrips): DailyTrip[] {
-  return trips.map((trip) => ({ ...trip, label: trip.date.slice(5) }));
+  return trips.map((trip) => ({ ...trip, label: shortDayLabel(trip.date) }));
+}
+
+export function formatDrivingMinutes(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  return hours > 0 ? `${hours}시간 ${minutes % 60}분` : `${minutes}분`;
 }
 
 export function toWeeklyPoints(weeks: WeeklyTrips): WeeklyPoint[] {

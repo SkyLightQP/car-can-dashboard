@@ -1,33 +1,30 @@
 import { Card } from '@heroui/react';
 import type { ReactNode } from 'react';
 
-import { TrendNote } from '@/components/TrendNote';
-import { cn } from '@/libs/utils';
+import { CardHeading } from '@/components/CardHeading';
 
 interface ChartCardProps {
-  label: string;
-  value?: string;
+  title: string;
+  caption?: string;
+  value: string;
   unit?: string;
-  changePct?: number;
-  hint?: string;
   children: ReactNode;
-  className?: string;
 }
 
-export function ChartCard({ label, value, unit, changePct, hint, children, className }: ChartCardProps) {
+export function ChartCard({ title, caption, value, unit, children }: ChartCardProps) {
   return (
-    <Card className={cn('gap-0 p-5', className)}>
-      <div className="flex flex-col gap-2">
-        <span className="text-[13px] text-[var(--muted)]">{label}</span>
-        {value ? (
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-[1.75rem] font-semibold tracking-tight tabular-nums">{value}</span>
-            {unit ? <span className="text-sm text-[var(--muted)]">{unit}</span> : null}
-          </div>
-        ) : null}
-        <TrendNote changePct={changePct} note={hint} />
-      </div>
-      <div className="mt-4">{children}</div>
+    <Card className="gap-3 p-4 sm:gap-4 sm:p-5">
+      <CardHeading
+        aside={
+          <span className="shrink-0 text-lg font-semibold tabular-nums sm:text-[22px]">
+            {value}
+            {unit ? <span className="text-xs font-normal text-[var(--muted)] sm:text-sm"> {unit}</span> : null}
+          </span>
+        }
+        caption={caption}
+        title={title}
+      />
+      {children}
     </Card>
   );
 }

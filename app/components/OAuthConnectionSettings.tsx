@@ -1,26 +1,23 @@
-import { Card } from '@heroui/react';
-
 import { OAuthConnectionRow } from '@/components/OAuthConnectionRow';
+import { SettingsCard } from '@/components/SettingsCard';
 import type { OAuthConnectionView } from '@/types/collector';
 
 export function OAuthConnectionSettings({ connections }: { connections: OAuthConnectionView[] }) {
-  if (connections.length === 0) {
-    return (
-      <Card className="p-5">
-        <p className="text-sm text-[var(--muted)]">연결된 앱이 없습니다.</p>
-      </Card>
-    );
-  }
-
   return (
-    <Card className="p-0">
-      <ul className="divide-y divide-[var(--border)]">
-        {connections.map((connection) => (
-          <li key={connection.id}>
-            <OAuthConnectionRow connection={connection} />
-          </li>
-        ))}
-      </ul>
-    </Card>
+    <SettingsCard title="연결된 앱">
+      {connections.length === 0 ? (
+        <p className="border-t border-[var(--separator)] px-4 py-4 text-sm text-[var(--muted)] sm:px-5">
+          연결된 앱이 없습니다.
+        </p>
+      ) : (
+        <ul>
+          {connections.map((connection) => (
+            <li className="border-t border-[var(--separator)]" key={connection.id}>
+              <OAuthConnectionRow connection={connection} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </SettingsCard>
   );
 }

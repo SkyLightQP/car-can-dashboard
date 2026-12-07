@@ -34,7 +34,20 @@ export function formatKstDateTime(iso: string): string {
   return `${year}년 ${month}월 ${day}일 ${hour}:${minute}`;
 }
 
-/** 날짜만 필요한 자리(페이지 헤더의 기준일 등)에서 쓰는 짧은 형식. */
+export function formatKstShortDateTime(iso: string): string {
+  const formatted = formatKstDateTime(iso);
+  return formatted ? formatted.replace(/^\d{4}년 /, '') : '';
+}
+
+export function kstDateOf(iso: string): string {
+  return new Date(Date.parse(iso) + KST_OFFSET_MINUTES * 60_000).toISOString().slice(0, 10);
+}
+
+export function formatMonthDay(isoDate: string): string {
+  const [, month, day] = isoDate.split('-');
+  return `${Number(month)}월 ${Number(day)}일`;
+}
+
 export function formatKstDate(iso: string): string {
   const formatted = formatKstDateTime(iso);
   return formatted ? formatted.replace(/ \d{2}:\d{2}$/, '') : '';

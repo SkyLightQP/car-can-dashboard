@@ -1,45 +1,40 @@
 import { Card } from '@heroui/react';
 import type { ReactNode } from 'react';
 
-import { TrendNote } from '@/components/TrendNote';
 import { cn } from '@/libs/utils';
 
 interface StatCardProps {
   label: string;
   value: string;
   unit?: string;
-  hint?: string;
-  changePct?: number;
-  icon?: ReactNode;
-  size?: 'md' | 'lg';
-  className?: string;
+  changePct?: number | null;
+  note?: ReactNode;
 }
 
-export function StatCard({ label, value, unit, hint, changePct, icon, size = 'md', className }: StatCardProps) {
+export function StatCard({ label, value, unit, changePct, note }: StatCardProps) {
+  const hasChange = typeof changePct === 'number';
+  const isUp = hasChange && changePct >= 0;
+
   return (
-    <Card className={cn('gap-0 p-5', className)}>
-      <div className="flex items-start justify-between gap-3">
-        <span className="text-[13px] text-[var(--muted)]">{label}</span>
-        {icon ? (
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--foreground)]/[0.05] text-[var(--muted)]">
-            {icon}
-          </span>
+    <Card className="gap-0.5 p-4 sm:p-5">
+      <span className="text-xs text-[var(--muted)] sm:text-[13px]">{label}</span>
+      <span className="text-[22px] font-semibold tracking-[-0.02em] tabular-nums sm:text-[28px]">
+        {value}
+        {unit ? (
+          <span className="text-xs font-normal tracking-normal text-[var(--muted)] sm:text-[13px]"> {unit}</span>
         ) : null}
-      </div>
-
-      <div className="mt-2.5 flex items-baseline gap-1.5">
-        <span
-          className={cn(
-            'font-semibold tracking-tight tabular-nums',
-            size === 'lg' ? 'text-4xl sm:text-[2.75rem]' : 'text-[1.75rem]'
-          )}
-        >
-          {value}
+      </span>
+      {hasChange || note ? (
+        <span className="text-xs text-[var(--muted)] tabular-nums">
+          {hasChange ? (
+            <span className={cn('font-semibold', isUp ? 'text-[var(--success)]' : 'text-[var(--danger)]')}>
+              {`${isUp ? '▲' : '▼'} ${Math.abs(Math.round(changePct))}%`}
+            </span>
+          ) : null}
+          {hasChange && note ? ' ' : null}
+          {note}
         </span>
-        {unit ? <span className="text-sm text-[var(--muted)]">{unit}</span> : null}
-      </div>
-
-      <TrendNote changePct={changePct} className="mt-3" note={hint} />
+      ) : null}
     </Card>
   );
 }
