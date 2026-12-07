@@ -68,7 +68,7 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
           <FieldError>0 이상, 정비 주기 이하로 입력해 주세요.</FieldError>
         </NumberField>
       </div>
-      <div className={cn('flex flex-col items-end gap-1', !isChanged && 'max-sm:hidden')}>
+      <div className={cn('flex justify-end', !isChanged && 'max-sm:hidden')}>
         <Button
           className="min-h-11 px-4 sm:min-h-10"
           isDisabled={!isChanged || isIntervalInvalid || isWarningInvalid}
@@ -78,8 +78,10 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
         >
           저장
         </Button>
-        {result && !result.ok ? <p className="text-xs text-[var(--danger)]">{result.error}</p> : null}
       </div>
+      {result && !result.ok ? (
+        <p className="text-xs text-[var(--danger)] sm:basis-full sm:text-right">{result.error}</p>
+      ) : null}
     </div>
   );
 }
