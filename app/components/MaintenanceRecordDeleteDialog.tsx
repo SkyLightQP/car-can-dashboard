@@ -1,5 +1,6 @@
 import { AlertDialog, Button, useOverlayState } from '@heroui/react';
 
+import { TrashIcon } from '@/components/Icons';
 import { MaintenanceRecordDeleteConfirm } from '@/components/MaintenanceRecordDeleteConfirm';
 import type { MaintenanceRecordView } from '@/types/collector';
 
@@ -9,12 +10,13 @@ export function MaintenanceRecordDeleteDialog({ record }: { record: MaintenanceR
   return (
     <>
       <Button
-        className="h-8 min-w-0 px-2.5 text-xs text-[var(--muted)] hover:text-[var(--danger)]"
+        aria-label={`${record.item} 삭제`}
+        className="size-11 text-[var(--muted)] hover:text-[var(--danger)]"
+        isIconOnly
         onPress={state.open}
-        size="sm"
         variant="ghost"
       >
-        삭제
+        <TrashIcon className="size-4" />
       </Button>
       <AlertDialog.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
         <AlertDialog.Container>
