@@ -123,6 +123,11 @@ function WeeklyTrendCardSkeleton() {
 export default function Trips({ loaderData }: Route.ComponentProps) {
   const { today, initialReplayDate, period, dailyTrips, weeklyTrend } = loaderData;
   const [replayDate, setReplayDate] = useState(initialReplayDate);
+  const [syncedReplayDate, setSyncedReplayDate] = useState(initialReplayDate);
+  if (syncedReplayDate !== initialReplayDate) {
+    setSyncedReplayDate(initialReplayDate);
+    setReplayDate(initialReplayDate);
+  }
   const replaySectionRef = useRef<HTMLDivElement>(null);
 
   const replayDay = (date: string) => {
