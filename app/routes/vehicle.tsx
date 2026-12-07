@@ -5,7 +5,6 @@ import { DataLoadError } from '@/components/DataLoadError';
 import { PageHeader } from '@/components/PageHeader';
 import { TireDeviationCard } from '@/components/TireDeviationCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatKstShortDateTime } from '@/libs/datetime';
 import { toBatteryHistoryPoints, toBatteryReading, toTireReadings } from '@/libs/vehicle-readings';
 import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
 
@@ -25,7 +24,6 @@ export async function loader({ context }: Route.LoaderArgs) {
   ]);
 
   return {
-    measuredAt: status?.measuredAt ?? null,
     tireReadings: toTireReadings(status, readRecommendedTirePsi()),
     batteryReading: toBatteryReading(status),
     batteryHistory: toBatteryHistoryPoints(batteryHistory),
@@ -37,7 +35,7 @@ export function ErrorBoundary() {
 }
 
 export default function Vehicle({ loaderData }: Route.ComponentProps) {
-  const { measuredAt, tireReadings, batteryReading, batteryHistory } = loaderData;
+  const { tireReadings, batteryReading, batteryHistory } = loaderData;
   const receivedVoltages = batteryHistory.flatMap((point) => (point.voltage === null ? [] : [point.voltage]));
   const averageVoltage = receivedVoltages.length
     ? (receivedVoltages.reduce((sum, voltage) => sum + voltage, 0) / receivedVoltages.length).toFixed(2)
@@ -45,10 +43,7 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="flex flex-col gap-3 lg:gap-5">
-      <PageHeader
-        eyebrow={measuredAt ? `${formatKstShortDateTime(measuredAt)} 측정` : '수신 기록 없음'}
-        title="차량 상태"
-      />
+      <PageHeader title="차량 상태" />
 
       <div className="grid grid-cols-2 gap-2.5 lg:gap-3 xl:grid-cols-4">
         {tireReadings.map((tire) => (
