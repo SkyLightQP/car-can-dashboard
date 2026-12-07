@@ -7,6 +7,7 @@ import { PeakBarChart } from '@/components/charts/PeakBarChart';
 import { DataLoadError } from '@/components/DataLoadError';
 import { MaintenanceAlertRows } from '@/components/MaintenanceAlertList';
 import { StatCard } from '@/components/StatCard';
+import { TodayDriveCard } from '@/components/TodayDriveCard';
 import { VehicleSummaryCard } from '@/components/VehicleSummaryCard';
 import { collectorContext } from '@/libs/collector-client.server';
 import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@/libs/datetime';
@@ -39,7 +40,6 @@ export async function loader({ context }: Route.LoaderArgs) {
   const todayTrip = dailyTripPoints.at(-1);
 
   return {
-    measuredAt: status?.measuredAt ?? null,
     odometerKm: status?.odometerKm ?? null,
     engineOn: status?.engineOn ?? null,
     tireReadings: toTireReadings(status, readRecommendedTirePsi()),
@@ -63,7 +63,6 @@ function batteryNote(battery: BatteryReading | null): string {
 
 export default function Dashboard({ loaderData }: Route.ComponentProps) {
   const {
-    measuredAt,
     odometerKm,
     engineOn,
     tireReadings,
@@ -89,12 +88,12 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         battery={battery}
         engineOn={engineOn}
         lastDriveDate={lastDrive ? kstDateOf(lastDrive.startedAt) : null}
-        measuredAt={measuredAt}
         odometerKm={odometerKm}
         tireReadings={tireReadings}
-        todayDrive={todayDrive}
         urgentAlert={urgentAlert}
       />
+
+      <TodayDriveCard todayDrive={todayDrive} />
 
       <div className="grid grid-cols-2 gap-2.5 lg:gap-3 xl:grid-cols-4">
         <StatCard

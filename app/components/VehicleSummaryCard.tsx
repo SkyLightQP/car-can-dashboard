@@ -4,20 +4,16 @@ import { Link } from 'react-router';
 
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { TirePressureDiagram } from '@/components/TirePressureDiagram';
-import { formatKstShortDateTime } from '@/libs/datetime';
 import { statusChipColor, statusLabel } from '@/libs/status';
-import { formatDrivingMinutes } from '@/libs/trip-stats';
 import { cn } from '@/libs/utils';
-import type { BatteryReading, DailyTrip, MaintenanceAlert, TireReading } from '@/types/dashboard';
+import type { BatteryReading, MaintenanceAlert, TireReading } from '@/types/dashboard';
 
 interface VehicleSummaryCardProps {
   odometerKm: number | null;
-  measuredAt: string | null;
   engineOn: boolean | null;
   tireReadings: TireReading[];
   battery: BatteryReading | null;
   urgentAlert: MaintenanceAlert | null;
-  todayDrive: DailyTrip | null;
   lastDriveDate: string | null;
 }
 
@@ -37,12 +33,10 @@ function StatusRow({ term, children }: { term: string; children: ReactNode }) {
 
 export function VehicleSummaryCard({
   odometerKm,
-  measuredAt,
   engineOn,
   tireReadings,
   battery,
   urgentAlert,
-  todayDrive,
   lastDriveDate,
 }: VehicleSummaryCardProps) {
   const roundedOdometerKm = odometerKm === null ? null : Math.round(odometerKm);
@@ -62,9 +56,6 @@ export function VehicleSummaryCard({
             </span>
             <span className="text-base text-[var(--muted)] lg:text-lg">km</span>
           </div>
-          <span className="text-xs text-[var(--muted)] tabular-nums lg:text-[13px]">
-            {measuredAt ? `${formatKstShortDateTime(measuredAt)} 수신` : '수신 기록 없음'}
-          </span>
         </div>
         <div className="order-last grid grid-cols-2 gap-2 lg:order-none lg:flex lg:flex-wrap">
           <Link
@@ -110,11 +101,6 @@ export function VehicleSummaryCard({
           ) : (
             '정상'
           )}
-        </StatusRow>
-        <StatusRow term="오늘 주행">
-          {todayDrive
-            ? `${todayDrive.distanceKm.toFixed(1)} km · ${formatDrivingMinutes(todayDrive.drivingMinutes)}`
-            : '기록 없음'}
         </StatusRow>
       </dl>
     </Card>
