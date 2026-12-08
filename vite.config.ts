@@ -1,17 +1,11 @@
+import { cloudflare } from '@cloudflare/vite-plugin';
 import { reactRouter } from '@react-router/dev/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
-export default defineConfig(({ command }) => ({
-  plugins: [tailwindcss(), reactRouter()],
+export default defineConfig({
+  plugins: [cloudflare({ viteEnvironment: { name: 'ssr' } }), tailwindcss(), reactRouter()],
   resolve: {
     tsconfigPaths: true,
   },
-  ssr:
-    command === 'build'
-      ? {
-          noExternal: true,
-          external: ['react', 'react-dom', 'react-router', '@react-router/node'],
-        }
-      : undefined,
-}));
+});
