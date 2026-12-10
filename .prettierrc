@@ -6,6 +6,6 @@
   "printWidth": 120,
   "trailingComma": "es5",
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./app/app.css",
+  "tailwindStylesheet": "./apps/web/app/app.css",
   "tailwindFunctions": ["cn"]
 }
