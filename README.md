@@ -29,7 +29,6 @@ Turborepo로 관리하는 pnpm 모노레포입니다. 모든 명령은 저장소
 | `VEHICLE_MODEL`                | 화면에 표시할 차량 모델명                                                                                                          |
 | `VEHICLE_PLATE_NUMBER`         | 화면에 표시할 번호판                                                                                                               |
 | `VEHICLE_RECOMMENDED_TIRE_PSI` | 타이어 권장 공기압(psi). 기본값: 35                                                                                                |
-| `PORT`                         | 선택                                                                                                                               |
 
 `DASHBOARD_ORIGIN`은 collector `.env`의 `DASHBOARD_URL`과 같은 origin이어야 하고, collector `TRUSTED_ORIGINS`에도 들어 있어야 MCP OAuth 로그인/동의 페이지가 동작합니다.
 
@@ -41,13 +40,13 @@ pnpm run dev             # 개발 모드, http://localhost:5173
 ```
 
 ```bash
-pnpm run build
-pnpm run start           # apps/web/build/ 결과물 실행
+pnpm run start           # 빌드 결과물 실행, http://localhost:4173
 ```
 
-- `pnpm run dev`는 `apps/web/.env`를 자동으로 읽지만 `pnpm run start`는 읽지 않습니다. 운영 환경에서는 환경 변수를 셸이나 실행 환경에서 직접 지정하세요.
-- collector도 기본 포트가 3000이므로, 같은 서버에서 띄울 때는 `PORT`를 다른 값으로 지정하세요.
-- `NODE_ENV=production`이면 로그인 쿠키에 `Secure`가 붙어 HTTPS에서만 로그인이 유지됩니다.
+- `pnpm run start`는 먼저 빌드하고, 빌드 결과물을 Cloudflare Workers 런타임에서 실행합니다.
+- `pnpm run dev`와 `pnpm run start`는 둘 다 `apps/web/.env`를 씁니다. `start`는 빌드할 때 `apps/web/build/server/.dev.vars`로 복사된 값을 읽습니다. 셸에서 지정한 환경 변수는 앱에 전달되지 않습니다.
+- 배포된 Worker는 `.env`를 읽지 않습니다. Cloudflare 대시보드의 변수와 시크릿에 값을 지정하세요.
+- 빌드 결과물(`start`, 배포)에서는 로그인 쿠키에 항상 `Secure`가 붙습니다. 배포 환경에서는 HTTPS로 접속해야 로그인이 유지됩니다. `dev`에서는 `Secure`가 붙지 않습니다.
 
 ## collector 타입 동기화
 
