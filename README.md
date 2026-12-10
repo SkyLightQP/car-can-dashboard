@@ -36,11 +36,11 @@ Turborepo로 관리하는 pnpm 모노레포입니다. 모든 명령은 저장소
 
 ```bash
 pnpm install
-pnpm run dev             # 개발 모드, http://localhost:5173
+pnpm run dev             # 개발 모드
 ```
 
 ```bash
-pnpm run start           # 빌드 결과물 실행, http://localhost:4173
+pnpm run start           # 빌드 결과물 실행
 ```
 
 - `pnpm run start`는 먼저 빌드하고, 빌드 결과물을 Cloudflare Workers 런타임에서 실행합니다.
