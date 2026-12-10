@@ -1,7 +1,7 @@
 import { AlertDialog, Button, useOverlayState } from '@heroui/react';
 
 import { OAuthConnectionRevokeConfirm } from '@/components/OAuthConnectionRevokeConfirm';
-import type { OAuthConnectionView } from '@/types/collector';
+import type { OAuthConnectionView } from '@car-can-collector/trpc';
 
 export function OAuthConnectionRevokeDialog({ connection }: { connection: OAuthConnectionView }) {
   const state = useOverlayState();

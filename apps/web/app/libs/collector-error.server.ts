@@ -1,6 +1,6 @@
 import { TRPCClientError } from '@trpc/client';
 
-import type { AppRouter } from '@/types/collector';
+import type { AppRouter } from '@car-can-collector/trpc';
 
 const errorMessageByCode: Record<string, string> = {
   BAD_REQUEST: '입력값을 확인해 주세요.',

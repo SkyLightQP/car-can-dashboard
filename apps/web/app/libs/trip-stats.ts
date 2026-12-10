@@ -1,4 +1,4 @@
-import type { DailyTrips, WeeklyTrips } from '@/types/collector';
+import type { DailyTrips, WeeklyTrips } from '@car-can-collector/trpc';
 import type { DailyTrip, WeeklyPoint, WeeklySummary } from '@/types/dashboard';
 
 const DAYS_PER_WEEK = 7;

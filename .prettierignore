@@ -5,6 +5,6 @@ node_modules
 .agents
 .idea
 pnpm-lock.yaml
-apps/web/app/types/collector
+packages/trpc/src
 .wrangler
 .turbo

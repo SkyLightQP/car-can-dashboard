@@ -5,7 +5,7 @@ import { MaintenanceRecordDeleteDialog } from '@/components/MaintenanceRecordDel
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { formatMonthDay } from '@/libs/datetime';
 import { describeRecordDetails } from '@/libs/maintenance';
-import type { MaintenanceRecordView } from '@/types/collector';
+import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 interface MaintenanceRecordRowProps {
   record: MaintenanceRecordView;

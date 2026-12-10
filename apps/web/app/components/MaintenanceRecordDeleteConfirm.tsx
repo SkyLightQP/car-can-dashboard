@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
 import type { MaintenanceActionResult, MaintenanceIntent } from '@/libs/maintenance';
-import type { MaintenanceRecordView } from '@/types/collector';
+import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 export function MaintenanceRecordDeleteConfirm({
   record,

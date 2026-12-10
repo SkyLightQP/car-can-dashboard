@@ -4,7 +4,7 @@ import { useFetcher } from 'react-router';
 
 import { type MaintenanceActionResult, type MaintenanceIntent, maintenanceTypeLabels } from '@/libs/maintenance';
 import { cn } from '@/libs/utils';
-import type { MaintenanceScheduleView } from '@/types/collector';
+import type { MaintenanceScheduleView } from '@car-can-collector/trpc';
 
 export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceScheduleView }) {
   const fetcher = useFetcher<MaintenanceActionResult>();

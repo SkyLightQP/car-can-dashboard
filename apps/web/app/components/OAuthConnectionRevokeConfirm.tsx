@@ -7,7 +7,7 @@ import {
   type OAuthConnectionActionResult,
   type OAuthConnectionIntent,
 } from '@/libs/oauth-connection';
-import type { OAuthConnectionView } from '@/types/collector';
+import type { OAuthConnectionView } from '@car-can-collector/trpc';
 
 export function OAuthConnectionRevokeConfirm({
   connection,

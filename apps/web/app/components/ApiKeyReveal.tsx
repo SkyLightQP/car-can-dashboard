@@ -1,7 +1,7 @@
 import { Button, Modal } from '@heroui/react';
 import { useState } from 'react';
 
-import type { CreatedApiKey } from '@/types/collector';
+import type { CreatedApiKey } from '@car-can-collector/trpc';
 
 export function ApiKeyReveal({ created, onDone }: { created: CreatedApiKey; onDone: () => void }) {
   const [copied, setCopied] = useState(false);

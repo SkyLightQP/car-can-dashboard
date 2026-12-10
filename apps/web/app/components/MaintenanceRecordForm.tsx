@@ -20,7 +20,7 @@ import {
   maintenanceTypeLabels,
   maintenanceTypes,
 } from '@/libs/maintenance';
-import type { MaintenanceRecordView, MaintenanceType } from '@/types/collector';
+import type { MaintenanceRecordView, MaintenanceType } from '@car-can-collector/trpc';
 
 interface MaintenanceRecordFormProps {
   record?: MaintenanceRecordView;

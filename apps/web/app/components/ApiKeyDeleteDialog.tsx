@@ -1,7 +1,7 @@
 import { AlertDialog, Button, useOverlayState } from '@heroui/react';
 
 import { ApiKeyDeleteConfirm } from '@/components/ApiKeyDeleteConfirm';
-import type { ApiKeyView } from '@/types/collector';
+import type { ApiKeyView } from '@car-can-collector/trpc';
 
 export function ApiKeyDeleteDialog({ apiKey }: { apiKey: ApiKeyView }) {
   const state = useOverlayState();

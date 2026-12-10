@@ -1,6 +1,6 @@
 import { ApiKeyDeleteDialog } from '@/components/ApiKeyDeleteDialog';
 import { formatKstDate } from '@/libs/datetime';
-import type { ApiKeyView } from '@/types/collector';
+import type { ApiKeyView } from '@car-can-collector/trpc';
 
 export function ApiKeyRow({ apiKey }: { apiKey: ApiKeyView }) {
   return (

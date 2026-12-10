@@ -2,7 +2,7 @@ import { Card } from '@heroui/react';
 
 import { MaintenanceRecordRow } from '@/components/MaintenanceRecordRow';
 import { groupRecordsByYear } from '@/libs/maintenance';
-import type { MaintenanceRecordView } from '@/types/collector';
+import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 interface MaintenanceRecordListProps {
   records: MaintenanceRecordView[];

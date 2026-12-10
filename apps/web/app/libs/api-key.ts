@@ -1,4 +1,4 @@
-import type { CreatedApiKey } from '@/types/collector';
+import type { CreatedApiKey } from '@car-can-collector/trpc';
 
 export type ApiKeyIntent = { intent: 'createApiKey'; name: string } | { intent: 'deleteApiKey'; id: string };
 

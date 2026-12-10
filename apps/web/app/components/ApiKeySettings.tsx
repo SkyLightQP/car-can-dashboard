@@ -1,7 +1,7 @@
 import { ApiKeyCreateModal } from '@/components/ApiKeyCreateModal';
 import { ApiKeyRow } from '@/components/ApiKeyRow';
 import { SettingsCard } from '@/components/SettingsCard';
-import type { ApiKeyView } from '@/types/collector';
+import type { ApiKeyView } from '@car-can-collector/trpc';
 
 export function ApiKeySettings({ apiKeys }: { apiKeys: ApiKeyView[] }) {
   return (

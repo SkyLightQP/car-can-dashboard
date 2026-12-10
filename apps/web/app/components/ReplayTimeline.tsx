@@ -11,7 +11,7 @@ import {
   SPEED_PATH_WIDTH,
   speedAreaPath,
 } from '@/libs/drive-replay';
-import type { DriveReplay } from '@/types/collector';
+import type { DriveReplay } from '@car-can-collector/trpc';
 
 const KEY_STEP_MS = 5000;
 

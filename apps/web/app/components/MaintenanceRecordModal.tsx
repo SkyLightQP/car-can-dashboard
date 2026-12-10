@@ -2,7 +2,7 @@ import { Modal, useOverlayState } from '@heroui/react';
 import type { ReactNode } from 'react';
 
 import { MaintenanceRecordForm } from '@/components/MaintenanceRecordForm';
-import type { MaintenanceRecordView } from '@/types/collector';
+import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 interface MaintenanceRecordModalProps {
   trigger: ReactNode;

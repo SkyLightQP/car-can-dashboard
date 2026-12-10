@@ -1,0 +1,14 @@
+{
+  "name": "@car-can-collector/trpc",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts"
+    }
+  },
+  "dependencies": {
+    "@trpc/server": "catalog:",
+    "zod": "^4.6.5"
+  }
+}

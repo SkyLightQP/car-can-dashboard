@@ -2,7 +2,7 @@ import { AlertDialog, Button, useOverlayState } from '@heroui/react';
 
 import { TrashIcon } from '@/components/Icons';
 import { MaintenanceRecordDeleteConfirm } from '@/components/MaintenanceRecordDeleteConfirm';
-import type { MaintenanceRecordView } from '@/types/collector';
+import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 export function MaintenanceRecordDeleteDialog({ record }: { record: MaintenanceRecordView }) {
   const state = useOverlayState();

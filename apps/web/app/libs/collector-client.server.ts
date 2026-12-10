@@ -1,7 +1,7 @@
 import { createTRPCClient, httpBatchLink, httpLink, splitLink } from '@trpc/client';
 import { createContext } from 'react-router';
 
-import type { AppRouter } from '@/types/collector';
+import type { AppRouter } from '@car-can-collector/trpc';
 
 const COLLECTOR_TRPC_URL = process.env.COLLECTOR_TRPC_URL ?? 'http://localhost:3000/trpc';
 

@@ -1,6 +1,6 @@
 import { OAuthConnectionRow } from '@/components/OAuthConnectionRow';
 import { SettingsCard } from '@/components/SettingsCard';
-import type { OAuthConnectionView } from '@/types/collector';
+import type { OAuthConnectionView } from '@car-can-collector/trpc';
 
 export function OAuthConnectionSettings({ connections }: { connections: OAuthConnectionView[] }) {
   return (

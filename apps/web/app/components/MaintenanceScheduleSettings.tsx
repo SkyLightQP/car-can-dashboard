@@ -1,6 +1,6 @@
 import { MaintenanceScheduleRow } from '@/components/MaintenanceScheduleRow';
 import { SettingsCard } from '@/components/SettingsCard';
-import type { MaintenanceScheduleView } from '@/types/collector';
+import type { MaintenanceScheduleView } from '@car-can-collector/trpc';
 
 export function MaintenanceScheduleSettings({ schedules }: { schedules: MaintenanceScheduleView[] }) {
   return (

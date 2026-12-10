@@ -1,4 +1,4 @@
-import type { OAuthConnectionView } from '@/types/collector';
+import type { OAuthConnectionView } from '@car-can-collector/trpc';
 
 export type OAuthConnectionIntent = { intent: 'revokeOAuthConnection'; id: string };
 

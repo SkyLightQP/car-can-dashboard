@@ -1,4 +1,4 @@
-import type { BatteryHistory, VehicleStatus } from '@/types/collector';
+import type { BatteryHistory, VehicleStatus } from '@car-can-collector/trpc';
 import type { BatteryHistoryPoint, BatteryReading, StatusLevel, TirePosition, TireReading } from '@/types/dashboard';
 
 const tireLabels: Record<TirePosition, string> = {

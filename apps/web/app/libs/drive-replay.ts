@@ -1,4 +1,4 @@
-import type { DriveReplay, DriveReplayPoint, DriveReplaySession } from '@/types/collector';
+import type { DriveReplay, DriveReplayPoint, DriveReplaySession } from '@car-can-collector/trpc';
 
 export const REPLAY_SPEEDS = [1, 4, 16] as const;
 

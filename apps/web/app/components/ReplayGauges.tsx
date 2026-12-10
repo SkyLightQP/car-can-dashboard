@@ -1,5 +1,5 @@
 import { cn } from '@/libs/utils';
-import type { DriveReplayPoint } from '@/types/collector';
+import type { DriveReplayPoint } from '@car-can-collector/trpc';
 
 const SPEED_MAX_KPH = 160;
 const ACCEL_MAX_PCT = 100;

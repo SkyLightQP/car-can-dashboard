@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
 import type { ApiKeyActionResult, ApiKeyIntent } from '@/libs/api-key';
-import type { ApiKeyView } from '@/types/collector';
+import type { ApiKeyView } from '@car-can-collector/trpc';
 
 export function ApiKeyDeleteConfirm({ apiKey, onDone }: { apiKey: ApiKeyView; onDone: () => void }) {
   const fetcher = useFetcher<ApiKeyActionResult>();
