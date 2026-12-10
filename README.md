@@ -67,7 +67,9 @@ collector의 `sync:types`가 아직 예전 경로인 `app/types/collector/`로 �
 pnpm run deploy          # build 후 wrangler deploy
 ```
 
-`pnpm deploy`는 pnpm 내장 명령이라 이 스크립트를 실행하지 않습니다. 반드시 `pnpm run deploy`를 쓰세요. CI에서는 `CLOUDFLARE_API_TOKEN`과 `CLOUDFLARE_ACCOUNT_ID`를 환경 변수로 지정합니다. Turborepo는 등록하지 않은 환경 변수를 태스크에 넘기지 않습니다. 배포에 다른 변수가 필요하면 `turbo.json`의 `deploy.passThroughEnv`에 추가하세요.
+`pnpm deploy`는 pnpm 내장 명령이라 이 스크립트를 실행하지 않습니다. 반드시 `pnpm run deploy`를 쓰세요. CI에서는 `CLOUDFLARE_API_TOKEN`과 `CLOUDFLARE_ACCOUNT_ID`를 환경 변수로 지정합니다. Turborepo는 등록하지 않은 환경 변수를 태스크에 넘기지 않습니다. 지금은 `CLOUDFLARE_*`, `WRANGLER_*`, `WORKERS_CI*`만 넘깁니다. 배포에 다른 변수가 필요하면 `turbo.json`의 `deploy.passThroughEnv`에 추가하세요.
+
+Cloudflare Workers Builds(Git 연동 배포)를 쓴다면 대시보드에서 Root directory를 `apps/web`으로 지정하세요. Build command는 `pnpm run build`, Deploy command는 기본값 `npx wrangler deploy`를 그대로 씁니다.
 
 ## 개발
 

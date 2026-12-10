@@ -3,11 +3,12 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["build/**"]
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".dev.vars"],
+      "outputs": ["build/**", ".wrangler/deploy/**"]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"],
-      "outputs": []
+      "outputs": [".react-router/types/**"]
     },
     "lint": {
       "outputs": []
@@ -27,7 +28,7 @@
     "deploy": {
       "dependsOn": ["build"],
       "cache": false,
-      "passThroughEnv": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"]
+      "passThroughEnv": ["CLOUDFLARE_*", "WRANGLER_*", "WORKERS_CI*"]
     }
   }
 }
