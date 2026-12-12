@@ -1,5 +1,10 @@
 packages:
-  - '.'
+  - 'apps/*'
+  - 'packages/*'
+
+catalog:
+  '@trpc/client': ^11.19.0
+  '@trpc/server': ^11.19.0
 
 allowBuilds:
   esbuild: true
