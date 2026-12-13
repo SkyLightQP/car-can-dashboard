@@ -79,6 +79,9 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
             <th className={cn(headerCellClass, 'text-right')} scope="col">
               최고 속도
             </th>
+            <th className={cn(headerCellClass, 'text-right')} scope="col">
+              연비
+            </th>
             <th className={headerCellClass} scope="col">
               주행 시간
             </th>
@@ -103,6 +106,9 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
                 </td>
                 <td className={cn(bodyCellClass, 'text-right')}>{hasDrive ? `${trip.avgSpeedKph} km/h` : '-'}</td>
                 <td className={cn(bodyCellClass, 'text-right')}>{hasDrive ? `${trip.maxSpeedKph} km/h` : '-'}</td>
+                <td className={cn(bodyCellClass, 'text-right')}>
+                  {hasDrive && trip.fuelEconomyKmPerL !== undefined ? `${trip.fuelEconomyKmPerL.toFixed(1)} km/L` : '-'}
+                </td>
                 <td className={bodyCellClass}>{hasDrive ? formatDrivingMinutes(trip.drivingMinutes) : '주행 없음'}</td>
                 <td className="px-5 py-1.5 text-right">
                   {hasDrive ? (
@@ -141,7 +147,12 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
               </div>
               {hasDrive ? (
                 <>
-                  <span className="shrink-0 text-[15px] font-semibold tabular-nums">{`${trip.distanceKm.toFixed(1)} km`}</span>
+                  <div className="flex shrink-0 flex-col items-end">
+                    <span className="text-[15px] font-semibold tabular-nums">{`${trip.distanceKm.toFixed(1)} km`}</span>
+                    {trip.fuelEconomyKmPerL === undefined ? null : (
+                      <span className="text-xs text-[var(--muted)] tabular-nums">{`${trip.fuelEconomyKmPerL.toFixed(1)} km/L`}</span>
+                    )}
+                  </div>
                   <ReplayButton
                     className="size-11"
                     isSelected={trip.date === replayDate}
