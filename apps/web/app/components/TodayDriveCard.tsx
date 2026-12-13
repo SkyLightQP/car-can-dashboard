@@ -26,7 +26,7 @@ function todayMetricsOf(todayDrive: DailyTrip | null): TodayMetric[] {
     { term: '주행시간', value: formatDrivingMinutes(todayDrive.drivingMinutes) },
     { term: '최고 속도', value: String(todayDrive.maxSpeedKph), unit: 'km/h' },
     { term: '평균 속도', value: String(todayDrive.avgSpeedKph), unit: 'km/h' },
-    todayDrive.fuelEconomyKmPerL === null
+    todayDrive.fuelEconomyKmPerL === undefined
       ? { term: '연비', value: '-' }
       : { term: '연비', value: todayDrive.fuelEconomyKmPerL.toFixed(1), unit: 'km/L' },
   ];
