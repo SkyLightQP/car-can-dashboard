@@ -79,6 +79,9 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
             <th className={cn(headerCellClass, 'text-right')} scope="col">
               최고 속도
             </th>
+            <th className={cn(headerCellClass, 'text-right')} scope="col">
+              연비
+            </th>
             <th className={headerCellClass} scope="col">
               주행 시간
             </th>
@@ -103,6 +106,9 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
                 </td>
                 <td className={cn(bodyCellClass, 'text-right')}>{hasDrive ? `${trip.avgSpeedKph} km/h` : '-'}</td>
                 <td className={cn(bodyCellClass, 'text-right')}>{hasDrive ? `${trip.maxSpeedKph} km/h` : '-'}</td>
+                <td className={cn(bodyCellClass, 'text-right')}>
+                  {hasDrive && trip.fuelEconomyKmPerL !== null ? `${trip.fuelEconomyKmPerL.toFixed(1)} km/L` : '-'}
+                </td>
                 <td className={bodyCellClass}>{hasDrive ? formatDrivingMinutes(trip.drivingMinutes) : '주행 없음'}</td>
                 <td className="px-5 py-1.5 text-right">
                   {hasDrive ? (
@@ -137,6 +143,7 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
                   {hasDrive
                     ? `${formatDrivingMinutes(trip.drivingMinutes)} · 평균 ${trip.avgSpeedKph} · 최고 ${trip.maxSpeedKph} km/h`
                     : '주행 없음'}
+                  {hasDrive && trip.fuelEconomyKmPerL !== null ? ` · ${trip.fuelEconomyKmPerL.toFixed(1)} km/L` : null}
                 </span>
               </div>
               {hasDrive ? (

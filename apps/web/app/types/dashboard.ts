@@ -35,6 +35,8 @@ export interface DailyTrip {
   avgSpeedKph: number;
   maxSpeedKph: number;
   drivingMinutes: number;
+  fuelEconomyKmPerL: number | null;
+  fuelUsedL: number | null;
 }
 
 export interface LastDrive {
