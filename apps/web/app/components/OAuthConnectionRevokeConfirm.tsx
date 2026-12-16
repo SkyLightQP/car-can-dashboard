@@ -6,7 +6,7 @@ import {
   oauthConnectionName,
   type OAuthConnectionActionResult,
   type OAuthConnectionIntent,
-} from '@/libs/oauth-connection';
+} from '@car-can-collector/domain/oauth-connection';
 import type { OAuthConnectionView } from '@car-can-collector/trpc';
 
 export function OAuthConnectionRevokeConfirm({

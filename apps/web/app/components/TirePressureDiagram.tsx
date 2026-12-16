@@ -1,5 +1,5 @@
-import { statusLabel } from '@/libs/status';
-import type { StatusLevel, TirePosition, TireReading } from '@/types/dashboard';
+import { statusLabel } from '@car-can-collector/domain/status';
+import type { StatusLevel, TirePosition, TireReading } from '@car-can-collector/domain/types/dashboard';
 
 const tireOrigin: Record<TirePosition, { x: number; y: number }> = {
   frontLeft: { x: 8, y: 44 },

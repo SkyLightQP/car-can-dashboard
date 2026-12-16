@@ -2,7 +2,7 @@ import { AlertDialog, Button } from '@heroui/react';
 import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
-import type { MaintenanceActionResult, MaintenanceIntent } from '@/libs/maintenance';
+import type { MaintenanceActionResult, MaintenanceIntent } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 export function MaintenanceRecordDeleteConfirm({

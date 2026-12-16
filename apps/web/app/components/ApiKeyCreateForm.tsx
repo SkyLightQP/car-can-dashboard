@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
 import { ApiKeyReveal } from '@/components/ApiKeyReveal';
-import { API_KEY_NAME_MAX_LENGTH, type ApiKeyActionResult, type ApiKeyIntent } from '@/libs/api-key';
+import { API_KEY_NAME_MAX_LENGTH, type ApiKeyActionResult, type ApiKeyIntent } from '@car-can-collector/domain/api-key';
 
 export function ApiKeyCreateForm({ onDone }: { onDone: () => void }) {
   const fetcher = useFetcher<ApiKeyActionResult>();

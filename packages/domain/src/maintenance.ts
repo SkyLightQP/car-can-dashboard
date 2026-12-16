@@ -6,8 +6,8 @@ import type {
   UpdateMaintenanceRecordInput,
   UpdateMaintenanceScheduleInput,
 } from '@car-can-collector/trpc';
-import { formatMonthDay } from '@/libs/datetime';
-import type { MaintenanceAlert } from '@/types/dashboard';
+import { formatMonthDay } from './datetime';
+import type { MaintenanceAlert } from './types/dashboard';
 
 type CollectorMaintenanceAlert = MaintenanceAlerts['alerts'][number];
 

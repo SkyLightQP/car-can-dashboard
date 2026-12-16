@@ -3,7 +3,7 @@ import type { TooltipValueType } from 'recharts';
 
 import { ChartFrame } from '@/components/ChartFrame';
 import { axisProps, tooltipContentStyle, tooltipItemStyle, tooltipLabelStyle } from '@/components/charts/chart-theme';
-import type { BatteryHistoryPoint } from '@/types/dashboard';
+import type { BatteryHistoryPoint } from '@car-can-collector/domain/types/dashboard';
 
 const CHECK_VOLTAGE = 12.2;
 const DOMAIN_PADDING_VOLTAGE = 0.3;

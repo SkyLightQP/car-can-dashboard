@@ -1,8 +1,8 @@
 import { Card } from '@heroui/react';
 
 import { CardHeading } from '@/components/CardHeading';
-import { formatDrivingMinutes } from '@/libs/trip-stats';
-import type { DailyTrip } from '@/types/dashboard';
+import { formatDrivingMinutes } from '@car-can-collector/domain/trip-stats';
+import type { DailyTrip } from '@car-can-collector/domain/types/dashboard';
 
 interface TodayMetric {
   term: string;

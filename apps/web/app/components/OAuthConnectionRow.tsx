@@ -1,6 +1,6 @@
 import { OAuthConnectionRevokeDialog } from '@/components/OAuthConnectionRevokeDialog';
-import { formatKstDate, formatKstShortDateTime } from '@/libs/datetime';
-import { oauthConnectionName } from '@/libs/oauth-connection';
+import { formatKstDate, formatKstShortDateTime } from '@car-can-collector/domain/datetime';
+import { oauthConnectionName } from '@car-can-collector/domain/oauth-connection';
 import type { OAuthConnectionView } from '@car-can-collector/trpc';
 
 export function OAuthConnectionRow({ connection }: { connection: OAuthConnectionView }) {

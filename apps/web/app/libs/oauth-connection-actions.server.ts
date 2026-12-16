@@ -1,6 +1,6 @@
 import type { CollectorClient } from '@/libs/collector-client.server';
 import { toCollectorErrorMessage } from '@/libs/collector-error.server';
-import type { OAuthConnectionActionResult, OAuthConnectionIntent } from '@/libs/oauth-connection';
+import type { OAuthConnectionActionResult, OAuthConnectionIntent } from '@car-can-collector/domain/oauth-connection';
 
 export async function runOAuthConnectionIntent(
   collector: CollectorClient,

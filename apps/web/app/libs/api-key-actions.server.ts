@@ -1,4 +1,4 @@
-import type { ApiKeyActionResult, ApiKeyIntent } from '@/libs/api-key';
+import type { ApiKeyActionResult, ApiKeyIntent } from '@car-can-collector/domain/api-key';
 import type { CollectorClient } from '@/libs/collector-client.server';
 import { toCollectorErrorMessage } from '@/libs/collector-error.server';
 

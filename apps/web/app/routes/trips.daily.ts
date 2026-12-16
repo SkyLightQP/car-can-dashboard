@@ -1,9 +1,9 @@
 import { data } from 'react-router';
 
 import { collectorContext } from '@/libs/collector-client.server';
-import { ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@/libs/datetime';
-import { toDailyTripPoints } from '@/libs/trip-stats';
-import type { DailyTrip } from '@/types/dashboard';
+import { ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
+import { toDailyTripPoints } from '@car-can-collector/domain/trip-stats';
+import type { DailyTrip } from '@car-can-collector/domain/types/dashboard';
 
 import type { Route } from './+types/trips.daily';
 

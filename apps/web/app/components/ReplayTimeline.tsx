@@ -1,6 +1,6 @@
 import { Fragment, type KeyboardEvent, type PointerEvent, useId, useMemo, useState } from 'react';
 
-import { formatKstTime } from '@/libs/datetime';
+import { formatKstTime } from '@car-can-collector/domain/datetime';
 import {
   formatGapLabel,
   replayDurationMs,
@@ -10,7 +10,7 @@ import {
   SPEED_PATH_HEIGHT,
   SPEED_PATH_WIDTH,
   speedAreaPath,
-} from '@/libs/drive-replay';
+} from '@car-can-collector/domain/drive-replay';
 import type { DriveReplay } from '@car-can-collector/trpc';
 
 const KEY_STEP_MS = 5000;

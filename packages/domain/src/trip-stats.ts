@@ -1,5 +1,5 @@
 import type { DailyTrips, WeeklyTrips } from '@car-can-collector/trpc';
-import type { DailyTrip, WeeklyPoint, WeeklySummary } from '@/types/dashboard';
+import type { DailyTrip, WeeklyPoint, WeeklySummary } from './types/dashboard';
 
 const DAYS_PER_WEEK = 7;
 const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];

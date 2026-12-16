@@ -13,13 +13,13 @@ import {
 import { useEffect, useState } from 'react';
 import { useFetcher } from 'react-router';
 
-import { kstDateRangeEndingToday } from '@/libs/datetime';
+import { kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
 import {
   type MaintenanceActionResult,
   type MaintenanceIntent,
   maintenanceTypeLabels,
   maintenanceTypes,
-} from '@/libs/maintenance';
+} from '@car-can-collector/domain/maintenance';
 import type { MaintenanceRecordView, MaintenanceType } from '@car-can-collector/trpc';
 
 interface MaintenanceRecordFormProps {

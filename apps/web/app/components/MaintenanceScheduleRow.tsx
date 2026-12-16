@@ -2,7 +2,11 @@ import { Button, FieldError, Label, NumberField, Switch } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
-import { type MaintenanceActionResult, type MaintenanceIntent, maintenanceTypeLabels } from '@/libs/maintenance';
+import {
+  type MaintenanceActionResult,
+  type MaintenanceIntent,
+  maintenanceTypeLabels,
+} from '@car-can-collector/domain/maintenance';
 import { cn } from '@/libs/utils';
 import type { MaintenanceScheduleView } from '@car-can-collector/trpc';
 

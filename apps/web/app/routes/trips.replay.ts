@@ -1,5 +1,5 @@
 import { collectorContext } from '@/libs/collector-client.server';
-import { ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@/libs/datetime';
+import { ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
 
 import type { Route } from './+types/trips.replay';
 

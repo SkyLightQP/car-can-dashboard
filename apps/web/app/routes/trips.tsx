@@ -11,9 +11,9 @@ import { DriveReplay } from '@/components/DriveReplay';
 import { PageHeader } from '@/components/PageHeader';
 import { StatCard } from '@/components/StatCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatMonthDay, ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@/libs/datetime';
-import { summarizeRecentWeek, toDailyTripPoints, toWeeklyPoints } from '@/libs/trip-stats';
-import type { DailyTrip, WeeklyPoint } from '@/types/dashboard';
+import { formatMonthDay, ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
+import { summarizeRecentWeek, toDailyTripPoints, toWeeklyPoints } from '@car-can-collector/domain/trip-stats';
+import type { DailyTrip, WeeklyPoint } from '@car-can-collector/domain/types/dashboard';
 
 import type { Route } from './+types/trips';
 

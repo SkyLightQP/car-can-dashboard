@@ -10,13 +10,13 @@ import { StatCard } from '@/components/StatCard';
 import { TodayDriveCard } from '@/components/TodayDriveCard';
 import { VehicleSummaryCard } from '@/components/VehicleSummaryCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@/libs/datetime';
-import { toMaintenanceAlerts } from '@/libs/maintenance';
-import { compareByStatus } from '@/libs/status';
-import { formatDrivingMinutes, summarizeRecentWeek, toDailyTripPoints } from '@/libs/trip-stats';
-import { toBatteryReading, toTireReadings } from '@/libs/vehicle-readings';
+import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
+import { toMaintenanceAlerts } from '@car-can-collector/domain/maintenance';
+import { compareByStatus } from '@car-can-collector/domain/status';
+import { formatDrivingMinutes, summarizeRecentWeek, toDailyTripPoints } from '@car-can-collector/domain/trip-stats';
+import { toBatteryReading, toTireReadings } from '@car-can-collector/domain/vehicle-readings';
 import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
-import type { BatteryReading } from '@/types/dashboard';
+import type { BatteryReading } from '@car-can-collector/domain/types/dashboard';
 
 import type { Route } from './+types/dashboard';
 

@@ -1,7 +1,7 @@
 import { Card } from '@heroui/react';
 
 import { TireStatusText, tireFillByStatus } from '@/components/TirePressureDiagram';
-import type { TireReading } from '@/types/dashboard';
+import type { TireReading } from '@car-can-collector/domain/types/dashboard';
 
 const MARKER_PERCENT_PER_PSI = 10;
 

@@ -1,4 +1,4 @@
-import type { VehicleProfile } from '@/types/dashboard';
+import type { VehicleProfile } from '@car-can-collector/domain/types/dashboard';
 
 const DEFAULT_RECOMMENDED_TIRE_PSI = 35;
 

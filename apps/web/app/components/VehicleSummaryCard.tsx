@@ -4,9 +4,9 @@ import { Link } from 'react-router';
 
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { TirePressureDiagram } from '@/components/TirePressureDiagram';
-import { statusChipColor, statusLabel } from '@/libs/status';
+import { statusChipColor, statusLabel } from '@car-can-collector/domain/status';
 import { cn } from '@/libs/utils';
-import type { BatteryReading, MaintenanceAlert, TireReading } from '@/types/dashboard';
+import type { BatteryReading, MaintenanceAlert, TireReading } from '@car-can-collector/domain/types/dashboard';
 
 interface VehicleSummaryCardProps {
   odometerKm: number | null;

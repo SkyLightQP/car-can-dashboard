@@ -5,9 +5,9 @@ import { useFetcher } from 'react-router';
 import { ReplayGauges } from '@/components/ReplayGauges';
 import { ReplayHeader } from '@/components/ReplayHeader';
 import { ReplayTimeline } from '@/components/ReplayTimeline';
-import { formatKstTime, formatMonthDay } from '@/libs/datetime';
-import { type ReplaySpeed, replayTotalMs, sampleReplay } from '@/libs/drive-replay';
-import { formatDrivingMinutes } from '@/libs/trip-stats';
+import { formatKstTime, formatMonthDay } from '@car-can-collector/domain/datetime';
+import { type ReplaySpeed, replayTotalMs, sampleReplay } from '@car-can-collector/domain/drive-replay';
+import { formatDrivingMinutes } from '@car-can-collector/domain/trip-stats';
 import type { loader } from '@/routes/trips.replay';
 
 const MAX_FRAME_MS = 100;

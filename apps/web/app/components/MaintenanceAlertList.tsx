@@ -1,8 +1,8 @@
 import { Card, Chip } from '@heroui/react';
 
-import { compareByStatus } from '@/libs/status';
+import { compareByStatus } from '@car-can-collector/domain/status';
 import { cn } from '@/libs/utils';
-import type { MaintenanceAlert, StatusLevel } from '@/types/dashboard';
+import type { MaintenanceAlert, StatusLevel } from '@car-can-collector/domain/types/dashboard';
 
 interface AlertTone {
   chipColor: 'danger' | 'warning' | 'default';

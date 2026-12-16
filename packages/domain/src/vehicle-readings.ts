@@ -1,5 +1,5 @@
 import type { BatteryHistory, VehicleStatus } from '@car-can-collector/trpc';
-import type { BatteryHistoryPoint, BatteryReading, StatusLevel, TirePosition, TireReading } from '@/types/dashboard';
+import type { BatteryHistoryPoint, BatteryReading, StatusLevel, TirePosition, TireReading } from './types/dashboard';
 
 const tireLabels: Record<TirePosition, string> = {
   frontLeft: '앞 왼쪽',

@@ -1,8 +1,8 @@
 import { Card, Chip } from '@heroui/react';
 
 import { CardHeading } from '@/components/CardHeading';
-import { statusChipColor, statusLabel } from '@/libs/status';
-import type { BatteryReading } from '@/types/dashboard';
+import { statusChipColor, statusLabel } from '@car-can-collector/domain/status';
+import type { BatteryReading } from '@car-can-collector/domain/types/dashboard';
 
 const SCALE_MIN_VOLTAGE = 11.5;
 const CHECK_VOLTAGE = 12.2;

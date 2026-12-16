@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
 import { ChevronDownIcon, PlayIcon } from '@/components/Icons';
-import { formatDrivingMinutes } from '@/libs/trip-stats';
+import { formatDrivingMinutes } from '@car-can-collector/domain/trip-stats';
 import { cn } from '@/libs/utils';
 import type { loader } from '@/routes/trips.daily';
-import type { DailyTrip } from '@/types/dashboard';
+import type { DailyTrip } from '@car-can-collector/domain/types/dashboard';
 
 interface DailyTripRecordsProps {
   trips: DailyTrip[];

@@ -5,7 +5,7 @@ import { DataLoadError } from '@/components/DataLoadError';
 import { PageHeader } from '@/components/PageHeader';
 import { TireDeviationCard } from '@/components/TireDeviationCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { toBatteryHistoryPoints, toBatteryReading, toTireReadings } from '@/libs/vehicle-readings';
+import { toBatteryHistoryPoints, toBatteryReading, toTireReadings } from '@car-can-collector/domain/vehicle-readings';
 import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
 
 import type { Route } from './+types/vehicle';

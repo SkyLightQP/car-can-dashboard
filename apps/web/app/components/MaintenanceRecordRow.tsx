@@ -3,8 +3,8 @@ import { Button } from '@heroui/react';
 import { PencilIcon } from '@/components/Icons';
 import { MaintenanceRecordDeleteDialog } from '@/components/MaintenanceRecordDeleteDialog';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
-import { formatMonthDay } from '@/libs/datetime';
-import { describeRecordDetails } from '@/libs/maintenance';
+import { formatMonthDay } from '@car-can-collector/domain/datetime';
+import { describeRecordDetails } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 interface MaintenanceRecordRowProps {
