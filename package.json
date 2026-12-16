@@ -5,6 +5,8 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:mobile": "pnpm --filter @car-can-collector/mobile run metro",
+    "android": "pnpm --filter @car-can-collector/mobile run android",
     "start": "turbo run start",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",

@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "CCC",
+    "slug": "car-can-dashboard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "car-can-dashboard",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["android"],
+    "android": {
+      "package": "kr.skylightqp.carcandashboard",
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/WantedSans-Regular.ttf",
+            "./assets/fonts/WantedSans-Medium.ttf",
+            "./assets/fonts/WantedSans-SemiBold.ttf",
+            "./assets/fonts/WantedSans-Bold.ttf"
+          ]
+        }
+      ],
+      "./plugins/withCmakeObjectPathMax"
+    ]
+  }
+}

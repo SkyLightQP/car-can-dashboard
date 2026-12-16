@@ -6,10 +6,12 @@ A web dashboard that shows the vehicle data collected by [car-can-collector](htt
 
 This repository is a pnpm monorepo managed with Turborepo. Run every command from the repository root.
 
-| Path            | Package                   | Description                                         |
-| --------------- | ------------------------- | --------------------------------------------------- |
-| `apps/web`      | `@car-can-collector/web`  | The dashboard app. Deployed to Cloudflare Workers.  |
-| `packages/trpc` | `@car-can-collector/trpc` | The collector tRPC types. Type-only, with no build. |
+| Path              | Package                     | Description                                                         |
+| ----------------- | --------------------------- | ------------------------------------------------------------------- |
+| `apps/web`        | `@car-can-collector/web`    | The dashboard app. Deployed to Cloudflare Workers.                  |
+| `apps/mobile`     | `@car-can-collector/mobile` | The Android app, built with Expo. See [Android app](#android-app).  |
+| `packages/domain` | `@car-can-collector/domain` | Screen logic that the web and the Android app share. No build step. |
+| `packages/trpc`   | `@car-can-collector/trpc`   | The collector tRPC types. Type-only, with no build.                 |
 
 ## Environment variables
 
@@ -54,10 +56,26 @@ pnpm run sync:types
 
 If the collector `sync:types` script still copies to the old path `app/types/collector/`, change its target to `packages/trpc/src/` in the collector repository.
 
-## Development
+## Android app
+
+### Environment variables
+
+Copy `apps/mobile/.env.example` to `apps/mobile/.env`, then fill in the values. The values are built into the JavaScript bundle, so restart Metro after you change them.
+
+| Variable                                   | Description                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_COLLECTOR_TRPC_URL`           | The collector tRPC URL. Required                                                                        |
+| `EXPO_PUBLIC_COLLECTOR_AUTH_URL`           | The collector login API URL. Required                                                                   |
+| `EXPO_PUBLIC_APP_ORIGIN`                   | The origin the app sends with login requests. The collector `TRUSTED_ORIGINS` must include it. Required |
+| `EXPO_PUBLIC_VEHICLE_MODEL`                | The vehicle model name to show on screen                                                                |
+| `EXPO_PUBLIC_VEHICLE_PLATE_NUMBER`         | The license plate number to show on screen                                                              |
+| `EXPO_PUBLIC_VEHICLE_RECOMMENDED_TIRE_PSI` | The recommended tire pressure in psi. Default: 35. The app stops at startup if the value is not above 0 |
+
+### Build and run
 
 ```bash
-pnpm run typecheck       # generate route types and run tsc
-pnpm run lint            # eslint
-pnpm run format          # prettier
+pnpm run android         # build the debug app, install it on the connected device, and start Metro
+pnpm run dev:mobile      # start Metro only, when the app is already installed
 ```
+
+`pnpm run android` creates `apps/mobile/android` on the first run. The folder is generated and is not committed. It is not created again while it exists, so delete it and run `pnpm run android` again after you add a native package or change `apps/mobile/app.json`.

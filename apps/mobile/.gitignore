@@ -1,0 +1,10 @@
+.expo/
+expo-env.d.ts
+src/uniwind-types.d.ts
+.metro-health-check*
+
+/android
+/ios
+.kotlin/
+*.jks
+*.keystore
