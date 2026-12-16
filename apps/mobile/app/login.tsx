@@ -80,7 +80,7 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View className="absolute top-4 right-4">
-            <ThemeToggle />
+            <ThemeToggle variant="icon" />
           </View>
           <Card className="w-full max-w-sm gap-3 rounded-2xl p-6">
             <Card.Header className="mb-6 flex flex-col gap-1">
