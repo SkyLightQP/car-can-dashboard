@@ -8,14 +8,15 @@ interface StatCardProps {
   unit?: string;
   changePct?: number | null;
   note?: ReactNode;
+  className?: string;
 }
 
-export function StatCard({ label, value, unit, changePct, note }: StatCardProps) {
+export function StatCard({ label, value, unit, changePct, note, className }: StatCardProps) {
   const hasChange = typeof changePct === 'number';
   const isUp = hasChange && changePct >= 0;
 
   return (
-    <Card className="gap-0.5 rounded-2xl p-4">
+    <Card className={cn('gap-0.5 rounded-2xl p-4', className)}>
       <Text className="text-xs font-normal text-[var(--muted)]">{label}</Text>
       <Text className="text-[22px] leading-normal font-semibold tracking-[-0.44px] text-foreground tabular-nums">
         {value}

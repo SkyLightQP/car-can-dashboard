@@ -10,18 +10,11 @@ import { StatCard } from '@/components/StatCard';
 import { TodayDriveCard } from '@/components/TodayDriveCard';
 import { VehicleSummaryCard } from '@/components/VehicleSummaryCard';
 import { collectorContext } from '@/libs/collector-client.server';
+import { toDashboardOverview } from '@car-can-collector/domain/dashboard-overview';
 import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
-import { ALERT_PREVIEW_COUNT, toMaintenanceAlerts, urgentAlertOf } from '@car-can-collector/domain/maintenance';
-import {
-  COMPARISON_DAYS,
-  formatDrivingMinutes,
-  RECENT_DAYS,
-  summarizeRecentDays,
-  summarizeRecentWeek,
-  toDailyTripPoints,
-  todayDriveOf,
-} from '@car-can-collector/domain/trip-stats';
-import { batteryNote, toBatteryReading, toTireReadings } from '@car-can-collector/domain/vehicle-readings';
+import { ALERT_PREVIEW_COUNT, urgentAlertOf } from '@car-can-collector/domain/maintenance';
+import { COMPARISON_DAYS, formatDrivingMinutes, summarizeRecentDays } from '@car-can-collector/domain/trip-stats';
+import { batteryNote } from '@car-can-collector/domain/vehicle-readings';
 import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
 
 import type { Route } from './+types/dashboard';
@@ -38,19 +31,8 @@ export async function loader({ context }: Route.LoaderArgs) {
     collector.trips.last.query(),
     collector.maintenance.alerts.query(),
   ]);
-  const dailyTripPoints = toDailyTripPoints(dailyTrips);
 
-  return {
-    odometerKm: status?.odometerKm ?? null,
-    engineOn: status?.engineOn ?? null,
-    tireReadings: toTireReadings(status, readRecommendedTirePsi()),
-    battery: toBatteryReading(status),
-    dailyTrips: dailyTripPoints.slice(-RECENT_DAYS),
-    weeklySummary: summarizeRecentWeek(dailyTripPoints),
-    todayDrive: todayDriveOf(dailyTripPoints),
-    lastDrive,
-    maintenanceAlerts: toMaintenanceAlerts(maintenanceAlerts),
-  };
+  return toDashboardOverview({ status, dailyTrips, lastDrive, maintenanceAlerts }, readRecommendedTirePsi());
 }
 
 export function ErrorBoundary() {

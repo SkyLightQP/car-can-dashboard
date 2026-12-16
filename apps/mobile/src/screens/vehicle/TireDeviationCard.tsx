@@ -16,7 +16,7 @@ const tireStatusTextClass: Record<StatusLevel, string | null> = {
   critical: 'text-[var(--danger)]',
 };
 
-function TireStatusText({ status }: { status: StatusLevel | null }) {
+export function TireStatusText({ status }: { status: StatusLevel | null }) {
   const textClass = status ? tireStatusTextClass[status] : null;
   if (!status || !textClass) return null;
 
