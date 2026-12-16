@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
-import { TireStatusText } from '@/screens/vehicle/TireDeviationCard';
+import { TireStatusText } from '@/components/TireStatusText';
 
 const VIEWBOX_WIDTH = 120;
 const VIEWBOX_HEIGHT = 260;

@@ -14,7 +14,7 @@ import type { DailyTrip, WeeklyPoint } from '@car-can-collector/domain/types/das
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { Card, cn, Skeleton } from 'heroui-native';
-import { type ComponentRef, useRef, useState } from 'react';
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
 import { type ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,10 +24,10 @@ import { ChartCard } from '@/components/ChartCard';
 import { PeakBarChart } from '@/components/charts/PeakBarChart';
 import { DataLoadError } from '@/components/DataLoadError';
 import { PageHeader } from '@/components/PageHeader';
+import { StatCard } from '@/components/StatCard';
+import { TabScreen } from '@/components/TabScreen';
 import { DailyTripRecords, DailyTripRecordsSkeleton } from '@/screens/trips/DailyTripRecords';
 import { DriveReplay } from '@/screens/trips/DriveReplay';
-import { StatCard } from '@/screens/trips/StatCard';
-import { TripsTabScreen } from '@/screens/trips/TripsTabScreen';
 
 const STAT_LABELS = ['7일 주행거리', '주행한 날', '최고 속도', '주간 평균 주행거리'];
 const STAT_GRID_CELL_CLASS = 'grow basis-[40%]';
@@ -68,7 +68,7 @@ function RecentWeekStatsSkeleton() {
   return STAT_LABELS.map((label) => (
     <Card className={cn('gap-2 rounded-2xl p-4', STAT_GRID_CELL_CLASS)} key={label}>
       <Text className="text-xs font-normal text-[var(--muted)]">{label}</Text>
-      <Skeleton className="h-7 w-24 rounded-md bg-surface-tertiary opacity-70" />
+      <Skeleton className="h-7 w-24 rounded-md" />
     </Card>
   ));
 }
@@ -102,11 +102,11 @@ function WeeklyTrendCardSkeleton() {
   return (
     <Card className="gap-3 rounded-2xl p-4">
       <CardHeading
-        aside={<Skeleton className="h-6 w-20 rounded-md bg-surface-tertiary opacity-70" />}
+        aside={<Skeleton className="h-6 w-20 rounded-md" />}
         caption={`최근 ${RECENT_WEEKS}주 합계`}
         title="주간 추이"
       />
-      <Skeleton className={cn('w-full rounded-xl bg-surface-tertiary opacity-70', CHART_HEIGHT_CLASS)} />
+      <Skeleton className={cn('w-full rounded-xl', CHART_HEIGHT_CLASS)} />
     </Card>
   );
 }
@@ -123,6 +123,7 @@ export function TripsScreen() {
   const initialReplayDate = replay && ISO_DATE_PATTERN.test(replay) ? replay : today;
   const [replayDate, setReplayDate] = useState(initialReplayDate);
   const [syncedReplayDate, setSyncedReplayDate] = useState(initialReplayDate);
+  const scrolledReplayParam = useRef(initialReplayDate);
   const dailyTrips = useQuery(trpc.trips.daily.queryOptions(comparisonRange, { select: toDailyTripPoints }));
   const weeklyTrend = useQuery(trpc.trips.weekly.queryOptions({ weeks: RECENT_WEEKS }, { select: toWeeklyPoints }));
 
@@ -131,25 +132,35 @@ export function TripsScreen() {
     setReplayDate(initialReplayDate);
   }
 
-  if (dailyTrips.isError || weeklyTrend.isError) {
-    return (
-      <TripsTabScreen scrollRef={scrollRef}>
-        <DataLoadError />
-      </TripsTabScreen>
-    );
-  }
-
-  const replayDay = (date: string) => {
-    setReplayDate(date);
+  const scrollToReplay = useCallback(() => {
     const scrollContent = scrollRef.current?.getInnerViewRef();
     if (!scrollContent) return;
     replaySectionRef.current?.measureLayout(scrollContent, (_x, y) => {
       scrollRef.current?.scrollTo({ y: y - REPLAY_SCROLL_MARGIN - safeAreaInsets.top, animated: true });
     });
+  }, [safeAreaInsets.top]);
+
+  useEffect(() => {
+    if (scrolledReplayParam.current === initialReplayDate) return;
+    scrolledReplayParam.current = initialReplayDate;
+    scrollToReplay();
+  }, [initialReplayDate, scrollToReplay]);
+
+  if (dailyTrips.isError || weeklyTrend.isError) {
+    return (
+      <TabScreen scrollRef={scrollRef}>
+        <DataLoadError />
+      </TabScreen>
+    );
+  }
+
+  const replayDay = (date: string) => {
+    setReplayDate(date);
+    scrollToReplay();
   };
 
   return (
-    <TripsTabScreen scrollRef={scrollRef}>
+    <TabScreen scrollRef={scrollRef}>
       <View className="flex flex-col gap-3">
         <PageHeader eyebrow={`${formatMonthDay(recentRange.from)} – ${formatMonthDay(recentRange.to)}`} />
 
@@ -174,6 +185,6 @@ export function TripsScreen() {
           <DailyTripRecordsSkeleton />
         )}
       </View>
-    </TripsTabScreen>
+    </TabScreen>
   );
 }

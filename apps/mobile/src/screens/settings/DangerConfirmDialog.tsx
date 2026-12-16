@@ -2,13 +2,10 @@ import { useMutation } from '@tanstack/react-query';
 import { Button, Dialog } from 'heroui-native';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-import { withUniwind } from 'uniwind';
 
-import { mutationErrorMessage } from '@/screens/settings/mutation-error-message';
+import { toCollectorErrorMessage } from '@/api/collector-error';
+import { DangerIcon } from '@/components/Icons';
 import { SettingsDialog } from '@/screens/settings/SettingsDialog';
-
-const UniwindSvg = withUniwind(Svg);
 
 interface DangerConfirmDialogProps {
   actionLabel: string;
@@ -46,20 +43,7 @@ export function DangerConfirmDialog({
       <SettingsDialog isOpen={isOpen} onClose={close}>
         <View className="gap-3">
           <View className="size-10 items-center justify-center rounded-full bg-[var(--danger-soft)]">
-            <UniwindSvg
-              aria-hidden
-              className="size-5"
-              colorClassName="accent-[var(--danger-soft-foreground)]"
-              fill="none"
-              viewBox="0 0 16 16"
-            >
-              <Path
-                clipRule="evenodd"
-                d="M8 13.5a5.5 5.5 0 1 0 0-11a5.5 5.5 0 0 0 0 11M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14m1-4.5a1 1 0 1 1-2 0a1 1 0 0 1 2 0M8.75 5a.75.75 0 0 0-1.5 0v2.5a.75.75 0 0 0 1.5 0z"
-                fill="currentColor"
-                fillRule="evenodd"
-              />
-            </UniwindSvg>
+            <DangerIcon className="size-5" colorClassName="accent-[var(--danger-soft-foreground)]" />
           </View>
           <Dialog.Title className="text-base font-medium text-foreground">{heading}</Dialog.Title>
         </View>
@@ -67,7 +51,7 @@ export function DangerConfirmDialog({
           <Text className="text-sm font-normal text-[var(--muted)]">{message}</Text>
           {confirmation.error ? (
             <Text className="mt-2 text-sm font-normal text-[var(--danger)]">
-              {mutationErrorMessage(confirmation.error)}
+              {toCollectorErrorMessage(confirmation.error)}
             </Text>
           ) : null}
         </View>

@@ -1,16 +1,21 @@
 import { useRoute } from 'expo-router';
-import type { ReactNode } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 
 import { navItemFor } from '@/components/nav-items';
 import { env } from '@/env';
 
-export function TabScreen({ children }: { children: ReactNode }) {
+interface TabScreenProps {
+  scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
+  children: ReactNode;
+}
+
+export function TabScreen({ scrollRef, children }: TabScreenProps) {
   const route = useRoute();
   const { model, plateNumber } = env.vehicleProfile;
 
   return (
-    <ScrollView className="flex-1 bg-background" keyboardShouldPersistTaps="handled">
+    <ScrollView className="flex-1 bg-background" keyboardShouldPersistTaps="handled" ref={scrollRef}>
       <View className="flex-row items-end justify-between gap-3 pt-[calc(24px+env(safe-area-inset-top))] pr-[calc(20px+env(safe-area-inset-right))] pb-3 pl-[calc(20px+env(safe-area-inset-left))]">
         <View className="min-w-0 shrink flex-col">
           <Text className="text-xs font-normal text-[var(--muted)]">{model}</Text>

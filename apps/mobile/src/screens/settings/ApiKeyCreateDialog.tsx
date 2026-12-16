@@ -6,8 +6,8 @@ import { Button, cn, Dialog, FieldError, Input, TextField } from 'heroui-native'
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
+import { toCollectorErrorMessage } from '@/api/collector-error';
 import { useTRPC } from '@/api/collector-query';
-import { mutationErrorMessage } from '@/screens/settings/mutation-error-message';
 import { SettingsDialog } from '@/screens/settings/SettingsDialog';
 
 export function ApiKeyCreateDialog() {
@@ -86,7 +86,9 @@ function ApiKeyCreateForm({ error, onCancel, onSubmit }: ApiKeyCreateFormProps) 
             어느 장치에서 쓰는 키인지 이름을 입력해 주세요.
           </FieldError>
         </TextField>
-        {error ? <Text className="text-sm font-normal text-[var(--danger)]">{mutationErrorMessage(error)}</Text> : null}
+        {error ? (
+          <Text className="text-sm font-normal text-[var(--danger)]">{toCollectorErrorMessage(error)}</Text>
+        ) : null}
       </View>
       <View className="mt-5 flex-row items-center justify-end gap-2">
         <Button onPress={onCancel} variant="tertiary">

@@ -2,10 +2,11 @@ import { statusChipColor, statusLabel } from '@car-can-collector/domain/status';
 import type { BatteryReading, MaintenanceAlert, TireReading } from '@car-can-collector/domain/types/dashboard';
 import { engineStateText } from '@car-can-collector/domain/vehicle-readings';
 import { type Href, Link } from 'expo-router';
-import { Button, Card, Chip, cn } from 'heroui-native';
+import { Button, Card, cn } from 'heroui-native';
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
+import { StatusChip } from '@/components/StatusChip';
 import { MaintenanceRecordModal } from '@/screens/maintenance/MaintenanceRecordModal';
 import { TirePressureDiagram } from '@/screens/overview/TirePressureDiagram';
 
@@ -65,16 +66,7 @@ export function VehicleSummaryCard({
           {battery ? (
             <View className="shrink flex-row items-center gap-1.5">
               <Text className={statusValueClassName}>{`${battery.voltage.toFixed(1)} V`}</Text>
-              <Chip
-                className="h-5 self-center rounded-full px-1 py-0"
-                color={statusChipColor(battery.status)}
-                size="sm"
-                variant="soft"
-              >
-                <Chip.Label className="px-0.5 text-xs leading-5 font-semibold">
-                  {statusLabel(battery.status)}
-                </Chip.Label>
-              </Chip>
+              <StatusChip color={statusChipColor(battery.status)} label={statusLabel(battery.status)} />
             </View>
           ) : (
             <Text className={statusValueClassName}>미수신</Text>
@@ -104,7 +96,7 @@ export function VehicleSummaryCard({
           defaultOdometerKm={roundedOdometerKm}
           trigger={
             <Button className="h-12 flex-1 px-[18px]" variant="tertiary">
-              <Button.Label className="text-foreground">정비 기록 추가</Button.Label>
+              정비 기록 추가
             </Button>
           }
         />

@@ -5,8 +5,8 @@ import { Button, cn, FieldError, Input, Switch, TextField } from 'heroui-native'
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
+import { toCollectorErrorMessage } from '@/api/collector-error';
 import { useTRPC } from '@/api/collector-query';
-import { mutationErrorMessage } from '@/screens/settings/mutation-error-message';
 
 const KM_INPUT_PATTERN = /^[\d,]*$/;
 
@@ -69,7 +69,7 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
         </View>
       ) : null}
       {saveSchedule.error ? (
-        <Text className="text-xs font-normal text-[var(--danger)]">{mutationErrorMessage(saveSchedule.error)}</Text>
+        <Text className="text-xs font-normal text-[var(--danger)]">{toCollectorErrorMessage(saveSchedule.error)}</Text>
       ) : null}
     </View>
   );

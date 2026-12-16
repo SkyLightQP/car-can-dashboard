@@ -6,13 +6,8 @@ import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
 import { chartText } from '@/components/charts/chart-theme';
-import {
-  type BatteryTrendLayout,
-  type BatteryTrendPoint,
-  layoutBatteryTrend,
-  pointIndexAt,
-  tooltipStart,
-} from '@/screens/vehicle/battery-trend-layout';
+import { ChartTooltip } from '@/components/charts/ChartTooltip';
+import { layoutBatteryTrend, pointIndexAt } from '@/screens/vehicle/battery-trend-layout';
 
 interface Size {
   width: number;
@@ -133,36 +128,16 @@ function BatteryTrendPlot({ data, width, height }: BatteryTrendPlotProps) {
         ) : null}
       </Svg>
       {activePoint && active && active.voltage !== null ? (
-        <BatteryTrendTooltip key={activePoint.index} layout={layout} point={active} pointerY={activePoint.pointerY} />
+        <ChartTooltip
+          anchorX={active.x}
+          anchorY={activePoint.pointerY}
+          bounds={{ left: layout.plotLeft, right: layout.plotRight, top: layout.plotTop, bottom: layout.plotBottom }}
+          key={activePoint.index}
+        >
+          <Text className="mb-0.5 text-[11px] leading-normal font-normal text-[var(--muted)]">{active.label}</Text>
+          <Text className="text-[13px] leading-normal font-semibold text-foreground">{`전압 : ${active.voltage} V`}</Text>
+        </ChartTooltip>
       ) : null}
     </Pressable>
-  );
-}
-
-interface BatteryTrendTooltipProps {
-  point: BatteryTrendPoint;
-  pointerY: number;
-  layout: BatteryTrendLayout;
-}
-
-function BatteryTrendTooltip({ point, pointerY, layout }: BatteryTrendTooltipProps) {
-  const [tooltipSize, setTooltipSize] = useState<Size | null>(null);
-
-  const measureTooltip = ({ nativeEvent }: LayoutChangeEvent) => {
-    setTooltipSize({ width: nativeEvent.layout.width, height: nativeEvent.layout.height });
-  };
-
-  const translateX = tooltipSize ? tooltipStart(point.x, tooltipSize.width, layout.plotLeft, layout.plotRight) : 0;
-  const translateY = tooltipSize ? tooltipStart(pointerY, tooltipSize.height, layout.plotTop, layout.plotBottom) : 0;
-
-  return (
-    <View
-      className="pointer-events-none absolute top-0 left-0 flex-col rounded-xl bg-[var(--overlay)] px-3 py-2 shadow-[var(--overlay-shadow)]"
-      onLayout={measureTooltip}
-      style={{ opacity: tooltipSize ? 1 : 0, transform: [{ translateX }, { translateY }] }}
-    >
-      <Text className="mb-0.5 text-[11px] leading-normal font-normal text-[var(--muted)]">{point.label}</Text>
-      <Text className="text-[13px] leading-normal font-semibold text-foreground">{`전압 : ${point.voltage} V`}</Text>
-    </View>
   );
 }

@@ -9,3 +9,11 @@ export const xAxisLayout = {
   tickSize: 6,
   tickMargin: 8,
 } as const;
+
+const TOOLTIP_OFFSET = 10;
+
+export function tooltipStart(anchor: number, extent: number, boundsStart: number, boundsEnd: number): number {
+  const afterAnchor = anchor + TOOLTIP_OFFSET;
+  if (afterAnchor + extent > boundsEnd) return Math.max(anchor - TOOLTIP_OFFSET - extent, boundsStart);
+  return Math.max(afterAnchor, boundsStart);
+}

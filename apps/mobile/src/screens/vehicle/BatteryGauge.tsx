@@ -9,10 +9,11 @@ import {
   BATTERY_GAUGE_NORMAL_ZONE_PERCENT,
   batteryGaugePercent,
 } from '@car-can-collector/domain/vehicle-readings';
-import { Card, Chip } from 'heroui-native';
+import { Card } from 'heroui-native';
 import { Text, View } from 'react-native';
 
 import { CardHeading } from '@/components/CardHeading';
+import { StatusChip } from '@/components/StatusChip';
 
 const lowZoneWidth = `${BATTERY_GAUGE_LOW_ZONE_PERCENT}%` as const;
 const normalZoneWidth = `${BATTERY_GAUGE_NORMAL_ZONE_PERCENT}%` as const;
@@ -48,14 +49,11 @@ export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
           {voltageText}
         </Text>
         <Text className="text-[15px] leading-normal font-normal text-[var(--muted)]">V</Text>
-        <Chip
-          className="ml-2 self-center rounded-full px-1"
+        <StatusChip
+          className="ml-2"
           color={reading ? statusChipColor(reading.status) : 'default'}
-          size="sm"
-          variant="soft"
-        >
-          <Chip.Label className="px-0.5 font-semibold">{reading ? statusLabel(reading.status) : '미수신'}</Chip.Label>
-        </Chip>
+          label={reading ? statusLabel(reading.status) : '미수신'}
+        />
       </View>
       <View className="flex-col gap-1.5">
         <View className="relative h-2.5 flex-row" {...meterProps}>

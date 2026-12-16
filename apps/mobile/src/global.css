@@ -26,6 +26,14 @@
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
   }
+
+  .button__label--variant-tertiary {
+    color: var(--color-foreground);
+  }
+
+  .skeleton__root {
+    background-color: color-mix(in oklab, var(--color-surface-tertiary) 70%, transparent);
+  }
 }
 
 @theme inline static {

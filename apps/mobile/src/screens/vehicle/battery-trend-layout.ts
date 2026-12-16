@@ -8,7 +8,6 @@ const PLOT_MARGIN_X = 8;
 const X_AXIS_PADDING = 16;
 const DOMAIN_PADDING_VOLTAGE = 0.3;
 const REFERENCE_LABEL_OFFSET = 5;
-const TOOLTIP_OFFSET = 10;
 
 export interface BatteryTrendPoint {
   label: string;
@@ -75,12 +74,6 @@ export function pointIndexAt(layout: BatteryTrendLayout, x: number, y: number): 
   if (x < plotLeft || x > plotRight || y < plotTop || y > plotBottom) return null;
 
   return points.findIndex((point, index) => index === points.length - 1 || x <= (point.x + points[index + 1].x) / 2);
-}
-
-export function tooltipStart(anchor: number, extent: number, boundsStart: number, boundsEnd: number): number {
-  const afterAnchor = anchor + TOOLTIP_OFFSET;
-  if (afterAnchor + extent > boundsEnd) return Math.max(anchor - TOOLTIP_OFFSET - extent, boundsStart);
-  return Math.max(afterAnchor, boundsStart);
 }
 
 function categoryPositions(count: number, rangeStart: number, rangeEnd: number): number[] {

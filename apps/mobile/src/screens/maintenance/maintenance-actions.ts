@@ -1,7 +1,5 @@
-import { collectorErrorMessage } from '@car-can-collector/domain/collector-error';
 import type { MaintenanceIntent } from '@car-can-collector/domain/maintenance';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { TRPCClientError } from '@trpc/client';
 
 import type { createCollectorClient } from '@/api/collector-client';
 import { useTRPC, useTRPCClient } from '@/api/collector-query';
@@ -23,10 +21,6 @@ export async function sendMaintenanceIntent(collector: CollectorClient, payload:
       await collector.maintenance.schedules.update.mutate(payload.schedule);
       return;
   }
-}
-
-export function maintenanceErrorMessage(error: Error): string {
-  return collectorErrorMessage(error instanceof TRPCClientError ? error.data?.code : undefined);
 }
 
 export type MaintenanceIntentMutation = ReturnType<typeof useMaintenanceIntent>;

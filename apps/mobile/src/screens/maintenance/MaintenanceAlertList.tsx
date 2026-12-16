@@ -1,7 +1,9 @@
 import { maintenanceAlertChip, mostUrgentAlerts } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceAlert, StatusLevel } from '@car-can-collector/domain/types/dashboard';
-import { Card, Chip, cn } from 'heroui-native';
+import { Card, cn } from 'heroui-native';
 import { Text, View } from 'react-native';
+
+import { StatusChip } from '@/components/StatusChip';
 
 interface AlertTone {
   barClass: string;
@@ -18,15 +20,6 @@ const unknownTone: AlertTone = { barClass: 'bg-[var(--accent)]', dueClass: 'text
 
 function toneOf(status: StatusLevel | null): AlertTone {
   return status ? toneByStatus[status] : unknownTone;
-}
-
-function AlertChip({ status }: { status: StatusLevel | null }) {
-  const chip = maintenanceAlertChip(status);
-  return (
-    <Chip className="h-5 self-center rounded-full px-1 py-0" color={chip.color} size="sm" variant="soft">
-      <Chip.Label className="px-0.5 text-xs leading-5 font-semibold">{chip.label}</Chip.Label>
-    </Chip>
-  );
 }
 
 function AlertTrack({ alert }: { alert: MaintenanceAlert }) {
@@ -98,7 +91,7 @@ export function MaintenanceAlertCards({ alerts }: { alerts: MaintenanceAlert[] }
         <Card className="gap-2 rounded-2xl p-4" key={alert.id}>
           <View className="flex-row items-center justify-between gap-2">
             <Text className="shrink text-sm leading-normal font-semibold text-foreground">{alert.item}</Text>
-            <AlertChip status={alert.status} />
+            <StatusChip {...maintenanceAlertChip(alert.status)} />
           </View>
           <Text className={cn('text-2xl font-semibold tracking-[-0.48px] tabular-nums', toneOf(alert.status).dueClass)}>
             {alert.dueDescription}

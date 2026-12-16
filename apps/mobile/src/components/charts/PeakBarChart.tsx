@@ -4,6 +4,7 @@ import Svg, { Rect, Text as SvgText } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
 import { chartText } from '@/components/charts/chart-theme';
+import { ChartTooltip } from '@/components/charts/ChartTooltip';
 import { layoutPeakBars } from '@/components/charts/peak-bar-layout';
 
 export interface PeakBarRow {
@@ -32,7 +33,6 @@ interface ActiveBar {
 
 const CURSOR_RADIUS = 8;
 const CURSOR_OPACITY = 0.04;
-const TOOLTIP_OFFSET = 10;
 
 export function PeakBarChart({ rows, label, className, maxBarSize = 40 }: PeakBarChartProps) {
   const [chartSize, setChartSize] = useState<Size | null>(null);
@@ -134,53 +134,18 @@ function PeakBarPlot({ rows, width, height, maxBarSize }: PeakBarPlotProps) {
         ))}
       </Svg>
       {activeBar && activeGeometry ? (
-        <PeakBarTooltip
+        <ChartTooltip
           anchorX={activeGeometry.centerX}
-          chartWidth={width}
+          anchorY={activeBar.pointerY}
+          bounds={{ left: 0, right: width, top: plotTop, bottom: plotBottom }}
           key={activeBar.index}
-          plotBottom={plotBottom}
-          plotTop={plotTop}
-          pointerY={activeBar.pointerY}
-          row={activeGeometry.row}
-        />
+        >
+          <Text className="text-[11px] leading-normal font-normal text-[var(--muted)]">{activeGeometry.row.label}</Text>
+          <Text className="text-[13px] leading-normal font-semibold text-foreground tabular-nums">
+            {activeGeometry.row.tooltipText}
+          </Text>
+        </ChartTooltip>
       ) : null}
     </Pressable>
   );
-}
-
-interface PeakBarTooltipProps {
-  row: PeakBarRow;
-  anchorX: number;
-  pointerY: number;
-  chartWidth: number;
-  plotTop: number;
-  plotBottom: number;
-}
-
-function PeakBarTooltip({ row, anchorX, pointerY, chartWidth, plotTop, plotBottom }: PeakBarTooltipProps) {
-  const [tooltipSize, setTooltipSize] = useState<Size | null>(null);
-
-  const measureTooltip = ({ nativeEvent }: LayoutChangeEvent) => {
-    setTooltipSize({ width: nativeEvent.layout.width, height: nativeEvent.layout.height });
-  };
-
-  const translateX = tooltipSize ? tooltipStart(anchorX, tooltipSize.width, 0, chartWidth) : 0;
-  const translateY = tooltipSize ? tooltipStart(pointerY, tooltipSize.height, plotTop, plotBottom) : 0;
-
-  return (
-    <View
-      className="pointer-events-none absolute top-0 left-0 flex-col rounded-xl bg-[var(--overlay)] px-3 py-2 shadow-[var(--overlay-shadow)]"
-      onLayout={measureTooltip}
-      style={{ opacity: tooltipSize ? 1 : 0, transform: [{ translateX }, { translateY }] }}
-    >
-      <Text className="text-[11px] leading-normal font-normal text-[var(--muted)]">{row.label}</Text>
-      <Text className="text-[13px] leading-normal font-semibold text-foreground tabular-nums">{row.tooltipText}</Text>
-    </View>
-  );
-}
-
-function tooltipStart(anchor: number, extent: number, boundsStart: number, boundsEnd: number): number {
-  const afterAnchor = anchor + TOOLTIP_OFFSET;
-  if (afterAnchor + extent > boundsEnd) return Math.max(anchor - TOOLTIP_OFFSET - extent, boundsStart);
-  return Math.max(afterAnchor, boundsStart);
 }

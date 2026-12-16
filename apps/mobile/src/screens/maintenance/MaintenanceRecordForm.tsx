@@ -13,7 +13,8 @@ import { type ReactNode, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
-import { type MaintenanceIntentMutation, maintenanceErrorMessage } from '@/screens/maintenance/maintenance-actions';
+import { toCollectorErrorMessage } from '@/api/collector-error';
+import type { MaintenanceIntentMutation } from '@/screens/maintenance/maintenance-actions';
 
 interface MaintenanceRecordFormProps {
   record?: MaintenanceRecordView;
@@ -168,14 +169,14 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, saveRecord, o
           </FormField>
           {saveRecord.isError ? (
             <Text accessibilityLiveRegion="polite" className="text-sm font-normal text-[var(--danger)]" role="alert">
-              {maintenanceErrorMessage(saveRecord.error)}
+              {toCollectorErrorMessage(saveRecord.error)}
             </Text>
           ) : null}
         </View>
       </ScrollView>
       <View className="mt-5 flex-row justify-end gap-2">
         <Button onPress={onDone} variant="tertiary">
-          <Button.Label className="text-foreground">취소</Button.Label>
+          취소
         </Button>
         <Button onPress={handleSubmit} variant="primary">
           {record ? '저장' : '추가'}

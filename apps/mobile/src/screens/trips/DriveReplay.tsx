@@ -70,7 +70,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
         action={
           isToday ? null : (
             <Button className="h-9 px-3" onPress={onShowToday} size="sm" variant="tertiary">
-              <Button.Label className="text-foreground">오늘 주행</Button.Label>
+              오늘 주행
             </Button>
           )
         }
@@ -108,7 +108,7 @@ function ReplayBody({ status, sessions, point, positionMs, isToday, onSeek }: Re
   if (status === 'pending') {
     return (
       <View className="p-4">
-        <Skeleton className="h-[260px] w-full rounded-xl bg-surface-tertiary opacity-70" />
+        <Skeleton className="h-[260px] w-full rounded-xl" />
       </View>
     );
   }

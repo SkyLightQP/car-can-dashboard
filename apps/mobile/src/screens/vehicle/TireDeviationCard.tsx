@@ -1,27 +1,15 @@
-import { statusLabel } from '@car-can-collector/domain/status';
 import type { StatusLevel, TireReading } from '@car-can-collector/domain/types/dashboard';
 import { formatPsiDeviation, tireDeviationOf } from '@car-can-collector/domain/vehicle-readings';
 import { Card, cn } from 'heroui-native';
 import { Text, View } from 'react-native';
+
+import { TireStatusText } from '@/components/TireStatusText';
 
 const tireMarkerClassByStatus: Record<StatusLevel, string> = {
   normal: 'bg-[var(--accent)]',
   warning: 'bg-[var(--warning)]',
   critical: 'bg-[var(--danger)]',
 };
-
-const tireStatusTextClass: Record<StatusLevel, string | null> = {
-  normal: null,
-  warning: 'text-[var(--warning)]',
-  critical: 'text-[var(--danger)]',
-};
-
-export function TireStatusText({ status }: { status: StatusLevel | null }) {
-  const textClass = status ? tireStatusTextClass[status] : null;
-  if (!status || !textClass) return null;
-
-  return <Text className={cn('font-semibold', textClass)}>{` · ${statusLabel(status)}`}</Text>;
-}
 
 export function TireDeviationCard({ tire }: { tire: TireReading }) {
   const deviation = tireDeviationOf(tire);

@@ -146,9 +146,9 @@ export function DailyTripRecordsSkeleton() {
       <View accessibilityLabel="일별 주행 기록 불러오는 중" accessibilityState={{ busy: true }}>
         {Array.from({ length: SKELETON_ROWS }, (_, row) => (
           <View className="min-h-[52px] flex-row items-center gap-4 border-t border-[var(--separator)] px-4" key={row}>
-            <Skeleton className="h-4 w-20 rounded-md bg-surface-tertiary opacity-70" />
-            <Skeleton className="h-4 flex-1 rounded-md bg-surface-tertiary opacity-70" />
-            <Skeleton className="size-9 shrink-0 rounded-full bg-surface-tertiary opacity-70" />
+            <Skeleton className="h-4 w-20 rounded-md" />
+            <Skeleton className="h-4 flex-1 rounded-md" />
+            <Skeleton className="size-9 shrink-0 rounded-full" />
           </View>
         ))}
       </View>
