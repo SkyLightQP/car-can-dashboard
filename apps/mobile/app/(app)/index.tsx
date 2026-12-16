@@ -3,9 +3,11 @@ import { formatOneDecimal } from '@car-can-collector/domain/trip-stats';
 import { Button } from 'heroui-native';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Uniwind, useCSSVariable, useUniwind } from 'uniwind';
+import { useCSSVariable, useUniwind } from 'uniwind';
 
+import { useSession } from '@/auth/session';
 import { env } from '@/env';
+import { useThemeToggle } from '@/theme/theme-preference';
 
 const colorSwatches = [
   { token: '--background', className: 'bg-background' },
@@ -75,9 +77,10 @@ const numberFormats = [
 export default function TokenPreviewScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useUniwind();
+  const { isDark, toggleTheme } = useThemeToggle();
+  const { signOut } = useSession();
   const colorValues = useCSSVariable(colorSwatches.map((swatch) => swatch.token));
   const otherValues = useCSSVariable(otherTokens);
-  const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
   return (
     <ScrollView
@@ -87,9 +90,14 @@ export default function TokenPreviewScreen() {
     >
       <View className="flex-row items-center justify-between">
         <Text className="text-lg font-bold text-foreground">토큰 미리보기 ({theme})</Text>
-        <Button size="sm" onPress={() => Uniwind.setTheme(nextTheme)}>
-          {nextTheme === 'dark' ? '다크로 전환' : '라이트로 전환'}
-        </Button>
+        <View className="flex-row gap-2">
+          <Button size="sm" onPress={toggleTheme}>
+            {isDark ? '라이트로 전환' : '다크로 전환'}
+          </Button>
+          <Button size="sm" variant="secondary" onPress={() => void signOut()}>
+            로그아웃
+          </Button>
+        </View>
       </View>
 
       <Text className="text-sm font-normal text-muted">

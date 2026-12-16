@@ -71,6 +71,8 @@ Copy `apps/mobile/.env.example` to `apps/mobile/.env`, then fill in the values. 
 | `EXPO_PUBLIC_VEHICLE_PLATE_NUMBER`         | The license plate number to show on screen                                                              |
 | `EXPO_PUBLIC_VEHICLE_RECOMMENDED_TIRE_PSI` | The recommended tire pressure in psi. Default: 35. The app stops at startup if the value is not above 0 |
 
+To log in from the app, add `car-can-dashboard://` (the `EXPO_PUBLIC_APP_ORIGIN` value in `.env.example`) to `TRUSTED_ORIGINS` in the collector `.env`.
+
 ### Build and run
 
 ```bash

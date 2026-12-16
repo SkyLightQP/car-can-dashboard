@@ -10,6 +10,22 @@
   --font-medium: 'WantedSans-Medium';
   --font-semibold: 'WantedSans-SemiBold';
   --font-bold: 'WantedSans-Bold';
+  --field-radius: calc(var(--radius) * 1.5);
+}
+
+@layer components {
+  .button__root--size-md {
+    height: calc(var(--spacing) * 10);
+  }
+
+  .button__label {
+    @apply font-semibold;
+  }
+
+  .button__label--size-md {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
 }
 
 @theme inline static {
