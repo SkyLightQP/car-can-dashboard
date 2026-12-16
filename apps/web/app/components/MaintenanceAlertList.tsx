@@ -1,38 +1,31 @@
 import { Card, Chip } from '@heroui/react';
 
-import { compareByStatus } from '@car-can-collector/domain/status';
+import { maintenanceAlertChip, mostUrgentAlerts } from '@car-can-collector/domain/maintenance';
 import { cn } from '@/libs/utils';
 import type { MaintenanceAlert, StatusLevel } from '@car-can-collector/domain/types/dashboard';
 
 interface AlertTone {
-  chipColor: 'danger' | 'warning' | 'default';
-  label: string;
   barClass: string;
   dueClass: string;
 }
 
 const toneByStatus: Record<StatusLevel, AlertTone> = {
-  critical: {
-    chipColor: 'danger',
-    label: '점검 필요',
-    barClass: 'bg-[var(--danger)]',
-    dueClass: 'text-[var(--danger)]',
-  },
-  warning: { chipColor: 'warning', label: '임박', barClass: 'bg-[var(--warning)]', dueClass: 'text-[var(--warning)]' },
-  normal: { chipColor: 'default', label: '정상', barClass: 'bg-[var(--accent)]', dueClass: '' },
+  critical: { barClass: 'bg-[var(--danger)]', dueClass: 'text-[var(--danger)]' },
+  warning: { barClass: 'bg-[var(--warning)]', dueClass: 'text-[var(--warning)]' },
+  normal: { barClass: 'bg-[var(--accent)]', dueClass: '' },
 };
 
-const unknownTone: AlertTone = { chipColor: 'default', label: '미수신', barClass: 'bg-[var(--accent)]', dueClass: '' };
+const unknownTone: AlertTone = { barClass: 'bg-[var(--accent)]', dueClass: '' };
 
 function toneOf(status: StatusLevel | null): AlertTone {
   return status ? toneByStatus[status] : unknownTone;
 }
 
 function AlertChip({ status }: { status: StatusLevel | null }) {
-  const tone = toneOf(status);
+  const chip = maintenanceAlertChip(status);
   return (
-    <Chip color={tone.chipColor} size="sm" variant="soft">
-      <Chip.Label>{tone.label}</Chip.Label>
+    <Chip color={chip.color} size="sm" variant="soft">
+      <Chip.Label>{chip.label}</Chip.Label>
     </Chip>
   );
 }
@@ -51,7 +44,7 @@ function AlertTrack({ alert, className }: { alert: MaintenanceAlert; className?:
 const EMPTY_MESSAGE = '활성화된 정비 알림이 없습니다.';
 
 export function MaintenanceAlertRows({ alerts, limit }: { alerts: MaintenanceAlert[]; limit: number }) {
-  const mostUrgent = [...alerts].sort(compareByStatus).slice(0, limit);
+  const mostUrgent = mostUrgentAlerts(alerts, limit);
 
   if (mostUrgent.length === 0) {
     return <p className="border-t border-[var(--separator)] py-4 text-sm text-[var(--muted)]">{EMPTY_MESSAGE}</p>;

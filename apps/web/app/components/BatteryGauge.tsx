@@ -3,19 +3,18 @@ import { Card, Chip } from '@heroui/react';
 import { CardHeading } from '@/components/CardHeading';
 import { statusChipColor, statusLabel } from '@car-can-collector/domain/status';
 import type { BatteryReading } from '@car-can-collector/domain/types/dashboard';
+import {
+  BATTERY_CHECK_VOLTAGE,
+  BATTERY_GAUGE_CHARGING_VOLTAGE,
+  BATTERY_GAUGE_LOW_ZONE_PERCENT,
+  BATTERY_GAUGE_MAX_VOLTAGE,
+  BATTERY_GAUGE_MIN_VOLTAGE,
+  BATTERY_GAUGE_NORMAL_ZONE_PERCENT,
+  batteryGaugePercent,
+} from '@car-can-collector/domain/vehicle-readings';
 
-const SCALE_MIN_VOLTAGE = 11.5;
-const CHECK_VOLTAGE = 12.2;
-const CHARGING_VOLTAGE = 13.2;
-const SCALE_MAX_VOLTAGE = 14.8;
-
-function shareOfScale(voltage: number): number {
-  const share = (voltage - SCALE_MIN_VOLTAGE) / (SCALE_MAX_VOLTAGE - SCALE_MIN_VOLTAGE);
-  return Math.min(Math.max(share, 0), 1) * 100;
-}
-
-const lowZoneWidth = `${shareOfScale(CHECK_VOLTAGE)}%`;
-const normalZoneWidth = `${shareOfScale(CHARGING_VOLTAGE) - shareOfScale(CHECK_VOLTAGE)}%`;
+const lowZoneWidth = `${BATTERY_GAUGE_LOW_ZONE_PERCENT}%`;
+const normalZoneWidth = `${BATTERY_GAUGE_NORMAL_ZONE_PERCENT}%`;
 
 export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
   const voltageText = reading ? reading.voltage.toFixed(1) : '-';
@@ -23,9 +22,9 @@ export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
     ? ({
         role: 'meter',
         'aria-label': '배터리 전압',
-        'aria-valuemin': SCALE_MIN_VOLTAGE,
-        'aria-valuemax': SCALE_MAX_VOLTAGE,
-        'aria-valuenow': Math.min(Math.max(reading.voltage, SCALE_MIN_VOLTAGE), SCALE_MAX_VOLTAGE),
+        'aria-valuemin': BATTERY_GAUGE_MIN_VOLTAGE,
+        'aria-valuemax': BATTERY_GAUGE_MAX_VOLTAGE,
+        'aria-valuenow': Math.min(Math.max(reading.voltage, BATTERY_GAUGE_MIN_VOLTAGE), BATTERY_GAUGE_MAX_VOLTAGE),
         'aria-valuetext': `${voltageText} V`,
       } as const)
     : ({ 'aria-hidden': true } as const);
@@ -62,16 +61,16 @@ export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
           {reading ? (
             <span
               className="absolute -top-1 h-[18px] w-1 -translate-x-1/2 rounded-[2px] bg-[var(--foreground)]"
-              style={{ left: `${shareOfScale(reading.voltage)}%` }}
+              style={{ left: `${batteryGaugePercent(reading.voltage)}%` }}
             />
           ) : null}
         </div>
         <div aria-hidden className="flex text-[11px] text-[var(--muted)] tabular-nums">
-          <span style={{ width: lowZoneWidth }}>{SCALE_MIN_VOLTAGE}V</span>
-          <span style={{ width: normalZoneWidth }}>{CHECK_VOLTAGE}V 점검</span>
+          <span style={{ width: lowZoneWidth }}>{BATTERY_GAUGE_MIN_VOLTAGE}V</span>
+          <span style={{ width: normalZoneWidth }}>{BATTERY_CHECK_VOLTAGE}V 점검</span>
           <span className="flex flex-1 justify-between gap-1">
-            <span>{CHARGING_VOLTAGE}V 충전</span>
-            <span>{SCALE_MAX_VOLTAGE}V</span>
+            <span>{BATTERY_GAUGE_CHARGING_VOLTAGE}V 충전</span>
+            <span>{BATTERY_GAUGE_MAX_VOLTAGE}V</span>
           </span>
         </div>
       </div>

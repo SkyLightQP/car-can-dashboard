@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
 import { ChevronDownIcon, PlayIcon } from '@/components/Icons';
-import { formatDrivingMinutes } from '@car-can-collector/domain/trip-stats';
+import { formatDrivingMinutes, hasDrivingTime, uniqueNewestFirst } from '@car-can-collector/domain/trip-stats';
 import { cn } from '@/libs/utils';
 import type { loader } from '@/routes/trips.daily';
 import type { DailyTrip } from '@car-can-collector/domain/types/dashboard';
@@ -34,11 +34,6 @@ function ReplayButton({ trip, isSelected, className, onReplay }: ReplayButtonPro
       <PlayIcon className="size-3.5" fill="currentColor" />
     </Button>
   );
-}
-
-function uniqueNewestFirst(trips: DailyTrip[]): DailyTrip[] {
-  const tripByDate = new Map(trips.map((trip) => [trip.date, trip]));
-  return [...tripByDate.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 const headingClass = 'px-4 pt-4 pb-1 text-[15px] font-semibold md:px-5 md:pt-5 md:pb-2';
@@ -92,7 +87,7 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
         </thead>
         <tbody>
           {newestFirstTrips.map((trip) => {
-            const hasDrive = trip.drivingMinutes > 0;
+            const hasDrive = hasDrivingTime(trip);
             return (
               <tr
                 className={cn('border-t border-[var(--separator)]', !hasDrive && 'text-[var(--muted)]')}
@@ -128,7 +123,7 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
 
       <ul aria-label="일별 주행 기록" className="md:hidden">
         {newestFirstTrips.map((trip) => {
-          const hasDrive = trip.drivingMinutes > 0;
+          const hasDrive = hasDrivingTime(trip);
           return (
             <li
               className={cn(

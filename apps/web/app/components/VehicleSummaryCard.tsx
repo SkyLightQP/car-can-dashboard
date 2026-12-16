@@ -7,6 +7,7 @@ import { TirePressureDiagram } from '@/components/TirePressureDiagram';
 import { statusChipColor, statusLabel } from '@car-can-collector/domain/status';
 import { cn } from '@/libs/utils';
 import type { BatteryReading, MaintenanceAlert, TireReading } from '@car-can-collector/domain/types/dashboard';
+import { engineStateText } from '@car-can-collector/domain/vehicle-readings';
 
 interface VehicleSummaryCardProps {
   odometerKm: number | null;
@@ -15,11 +16,6 @@ interface VehicleSummaryCardProps {
   battery: BatteryReading | null;
   urgentAlert: MaintenanceAlert | null;
   lastDriveDate: string | null;
-}
-
-function engineStateText(engineOn: boolean | null): string {
-  if (engineOn === null) return '-';
-  return engineOn ? '켜짐' : '꺼짐';
 }
 
 function StatusRow({ term, children }: { term: string; children: ReactNode }) {

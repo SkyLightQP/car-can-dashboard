@@ -7,6 +7,10 @@ export type ReplaySpeed = (typeof REPLAY_SPEEDS)[number];
 const MIN_SESSION_MS = 1000;
 const MINUTE_MS = 60_000;
 
+export const SPEED_GAUGE_MAX_KPH = 160;
+export const ACCEL_GAUGE_MAX_PCT = 100;
+export const BRAKE_GAUGE_MAX_BAR = 80;
+
 export function replayDurationMs(session: DriveReplaySession): number {
   return Math.max(Date.parse(session.endedAt) - Date.parse(session.startedAt), MIN_SESSION_MS);
 }
@@ -89,4 +93,20 @@ export function speedAreaPath(session: DriveReplaySession, ceilingKph: number): 
   const lastX = session.points.length > 0 ? toX(session.points[session.points.length - 1].t) : '0';
 
   return `M${firstX},${SPEED_PATH_HEIGHT}${line}L${lastX},${SPEED_PATH_HEIGHT}Z`;
+}
+
+export function toReplaySegments(sessions: DriveReplay) {
+  const ceilingKph = replaySpeedCeilingKph(sessions);
+  const durations = sessions.map(replayDurationMs);
+
+  return sessions.map((session, index) => ({
+    session,
+    durationMs: durations[index],
+    offsetMs: durations.slice(0, index).reduce((sum, durationMs) => sum + durationMs, 0),
+    path: speedAreaPath(session, ceilingKph),
+  }));
+}
+
+export function playedRatioOf(segment: { offsetMs: number; durationMs: number }, positionMs: number): number {
+  return Math.min(Math.max((positionMs - segment.offsetMs) / segment.durationMs, 0), 1);
 }

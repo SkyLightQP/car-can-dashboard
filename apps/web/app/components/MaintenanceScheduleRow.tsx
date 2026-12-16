@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
 import {
+  checkMaintenanceScheduleDraft,
   type MaintenanceActionResult,
   type MaintenanceIntent,
   maintenanceTypeLabels,
@@ -16,12 +17,9 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
   const result = fetcher.data;
   const label = maintenanceTypeLabels[schedule.type];
 
-  const isIntervalInvalid = Number.isNaN(draft.intervalKm) || draft.intervalKm < 1;
-  const isWarningInvalid = Number.isNaN(draft.warningKm) || draft.warningKm < 0 || draft.warningKm > draft.intervalKm;
-  const isChanged =
-    draft.intervalKm !== schedule.intervalKm ||
-    draft.warningKm !== schedule.warningKm ||
-    draft.enabled !== schedule.enabled;
+  const { invalid, changed: isChanged } = checkMaintenanceScheduleDraft(draft, schedule);
+  const isIntervalInvalid = invalid.intervalKm;
+  const isWarningInvalid = invalid.warningKm;
 
   const handleSave = () => {
     const payload: MaintenanceIntent = { intent: 'updateSchedule', schedule: draft };

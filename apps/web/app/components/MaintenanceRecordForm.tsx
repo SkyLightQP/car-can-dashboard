@@ -15,10 +15,13 @@ import { useFetcher } from 'react-router';
 
 import { kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
 import {
+  checkMaintenanceRecordDraft,
   type MaintenanceActionResult,
   type MaintenanceIntent,
+  type MaintenanceRecordDraft,
   maintenanceTypeLabels,
   maintenanceTypes,
+  withRecordType,
 } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceRecordView, MaintenanceType } from '@car-can-collector/trpc';
 
@@ -28,16 +31,10 @@ interface MaintenanceRecordFormProps {
   onDone: () => void;
 }
 
-interface FormState {
-  type: MaintenanceType | null;
-  item: string;
-  performedOn: string;
-  odometerKm: number;
-  costKrw: number;
-  note: string;
-}
-
-function initialForm(record: MaintenanceRecordView | undefined, defaultOdometerKm: number | null): FormState {
+function initialForm(
+  record: MaintenanceRecordView | undefined,
+  defaultOdometerKm: number | null
+): MaintenanceRecordDraft {
   if (record) {
     return { ...record };
   }
@@ -52,13 +49,9 @@ function initialForm(record: MaintenanceRecordView | undefined, defaultOdometerK
   };
 }
 
-function defaultItemFor(type: MaintenanceType): string {
-  return type === 'other' ? '' : maintenanceTypeLabels[type];
-}
-
 export function MaintenanceRecordForm({ record, defaultOdometerKm, onDone }: MaintenanceRecordFormProps) {
   const fetcher = useFetcher<MaintenanceActionResult>();
-  const [form, setForm] = useState<FormState>(() => initialForm(record, defaultOdometerKm));
+  const [form, setForm] = useState<MaintenanceRecordDraft>(() => initialForm(record, defaultOdometerKm));
   const [submitted, setSubmitted] = useState(false);
   const result = fetcher.data;
   const isSubmitting = fetcher.state !== 'idle';
@@ -67,10 +60,11 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, onDone }: Mai
     if (result?.ok) onDone();
   }, [result, onDone]);
 
-  const isTypeInvalid = submitted && !form.type;
-  const isItemInvalid = submitted && !form.item.trim();
-  const isDateInvalid = submitted && !form.performedOn.trim();
-  const isOdometerInvalid = submitted && Number.isNaN(form.odometerKm);
+  const { invalid, fields } = checkMaintenanceRecordDraft(form);
+  const isTypeInvalid = submitted && invalid.type;
+  const isItemInvalid = submitted && invalid.item;
+  const isDateInvalid = submitted && invalid.performedOn;
+  const isOdometerInvalid = submitted && invalid.odometerKm;
 
   const update = (key: 'item' | 'performedOn' | 'note') => (value: string) => {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -82,24 +76,16 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, onDone }: Mai
 
   const updateType = (value: unknown) => {
     const type = value as MaintenanceType;
-    setForm((previous) => ({ ...previous, type, item: previous.item.trim() ? previous.item : defaultItemFor(type) }));
+    setForm((previous) => withRecordType(previous, type));
   };
 
   const handleSubmit = () => {
     setSubmitted(true);
 
-    if (!form.type || !form.item.trim() || !form.performedOn.trim() || Number.isNaN(form.odometerKm)) {
+    if (!fields) {
       return;
     }
 
-    const fields = {
-      type: form.type,
-      item: form.item.trim(),
-      performedOn: form.performedOn.trim(),
-      odometerKm: form.odometerKm,
-      costKrw: Number.isNaN(form.costKrw) ? 0 : form.costKrw,
-      note: form.note.trim(),
-    };
     const payload: MaintenanceIntent = record
       ? { intent: 'updateRecord', record: { id: record.id, ...fields } }
       : { intent: 'createRecord', record: fields };

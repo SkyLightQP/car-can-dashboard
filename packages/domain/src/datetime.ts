@@ -1,5 +1,5 @@
 const KST_OFFSET_MINUTES = 9 * 60;
-const DAY_MS = 24 * 60 * 60 * 1000;
+export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -60,4 +60,8 @@ export function formatKstTime(epochMs: number): string {
   const second = String(shifted.getUTCSeconds()).padStart(2, '0');
 
   return `${hour}:${minute}:${second}`;
+}
+
+export function formatKstHourMinute(iso: string): string {
+  return formatKstTime(Date.parse(iso)).slice(0, 5);
 }

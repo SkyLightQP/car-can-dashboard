@@ -4,8 +4,8 @@ import type { TooltipValueType } from 'recharts';
 import { ChartFrame } from '@/components/ChartFrame';
 import { axisProps, tooltipContentStyle, tooltipItemStyle, tooltipLabelStyle } from '@/components/charts/chart-theme';
 import type { BatteryHistoryPoint } from '@car-can-collector/domain/types/dashboard';
+import { BATTERY_CHECK_VOLTAGE } from '@car-can-collector/domain/vehicle-readings';
 
-const CHECK_VOLTAGE = 12.2;
 const DOMAIN_PADDING_VOLTAGE = 0.3;
 
 export function BatteryTrendChart({ data }: { data: BatteryHistoryPoint[] }) {
@@ -16,17 +16,22 @@ export function BatteryTrendChart({ data }: { data: BatteryHistoryPoint[] }) {
           <XAxis {...axisProps} dataKey="label" interval={0} padding={{ left: 16, right: 16 }} />
           <YAxis
             domain={[
-              (dataMin: number) => Math.min(dataMin, CHECK_VOLTAGE) - DOMAIN_PADDING_VOLTAGE,
-              (dataMax: number) => Math.max(dataMax, CHECK_VOLTAGE) + DOMAIN_PADDING_VOLTAGE,
+              (dataMin: number) => Math.min(dataMin, BATTERY_CHECK_VOLTAGE) - DOMAIN_PADDING_VOLTAGE,
+              (dataMax: number) => Math.max(dataMax, BATTERY_CHECK_VOLTAGE) + DOMAIN_PADDING_VOLTAGE,
             ]}
             hide
           />
           <ReferenceLine
-            label={{ value: `${CHECK_VOLTAGE}V`, position: 'insideTopRight', fill: 'var(--danger)', fontSize: 11 }}
+            label={{
+              value: `${BATTERY_CHECK_VOLTAGE}V`,
+              position: 'insideTopRight',
+              fill: 'var(--danger)',
+              fontSize: 11,
+            }}
             stroke="var(--danger)"
             strokeDasharray="4 4"
             strokeOpacity={0.6}
-            y={CHECK_VOLTAGE}
+            y={BATTERY_CHECK_VOLTAGE}
           />
           <Tooltip
             contentStyle={tooltipContentStyle}

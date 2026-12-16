@@ -5,7 +5,7 @@ import { useFetcher } from 'react-router';
 import { ReplayGauges } from '@/components/ReplayGauges';
 import { ReplayHeader } from '@/components/ReplayHeader';
 import { ReplayTimeline } from '@/components/ReplayTimeline';
-import { formatKstTime, formatMonthDay } from '@car-can-collector/domain/datetime';
+import { formatKstHourMinute, formatKstTime, formatMonthDay } from '@car-can-collector/domain/datetime';
 import { type ReplaySpeed, replayTotalMs, sampleReplay } from '@car-can-collector/domain/drive-replay';
 import { formatDrivingMinutes } from '@car-can-collector/domain/trip-stats';
 import type { loader } from '@/routes/trips.replay';
@@ -17,10 +17,6 @@ interface DriveReplayProps {
   date: string;
   isToday: boolean;
   onShowToday: () => void;
-}
-
-function clockOf(iso: string): string {
-  return formatKstTime(Date.parse(iso)).slice(0, 5);
 }
 
 export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
@@ -104,9 +100,9 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
           <div className="flex flex-col gap-1.5 px-4 pb-4 sm:gap-2 sm:px-6 sm:pb-5">
             <ReplayTimeline onSeek={seek} positionMs={positionMs} sessions={sessions} />
             <div className="flex justify-between gap-2 text-[11px] text-[var(--muted)] tabular-nums">
-              <span>{clockOf(sessions[0].startedAt)}</span>
+              <span>{formatKstHourMinute(sessions[0].startedAt)}</span>
               <span>{`${sessions.length}개 주행 · ${formatDrivingMinutes(Math.round(totalMs / MINUTE_MS))}`}</span>
-              <span>{clockOf(sessions[sessions.length - 1].endedAt)}</span>
+              <span>{formatKstHourMinute(sessions[sessions.length - 1].endedAt)}</span>
             </div>
           </div>
         </>

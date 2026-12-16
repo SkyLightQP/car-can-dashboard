@@ -9,6 +9,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { requireCollectorSession } from '@/libs/auth.server';
 import { collectorContext } from '@/libs/collector-client.server';
 import { readVehicleProfile } from '@/libs/vehicle-profile.server';
+import { hasCriticalMaintenance } from '@car-can-collector/domain/maintenance';
 
 import type { Route } from './+types/dashboard-layout';
 
@@ -20,7 +21,7 @@ export function loader({ context }: Route.LoaderArgs) {
     hasCriticalMaintenance: context
       .get(collectorContext)
       .maintenance.alerts.query(undefined, { context: { skipBatch: true } })
-      .then(({ alerts }) => alerts.some((alert) => alert.status === 'critical'))
+      .then(hasCriticalMaintenance)
       .catch(() => false),
   };
 }
