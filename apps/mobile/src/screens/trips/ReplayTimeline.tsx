@@ -9,7 +9,7 @@ import {
   toReplaySegments,
 } from '@car-can-collector/domain/drive-replay';
 import type { DriveReplay, DriveReplayPoint } from '@car-can-collector/trpc';
-import { Fragment, useMemo, useRef, useState } from 'react';
+import { Fragment, memo, useMemo, useRef, useState } from 'react';
 import {
   type AccessibilityActionEvent,
   type GestureResponderEvent,
@@ -17,15 +17,19 @@ import {
   Text,
   View,
 } from 'react-native';
+import Animated, { type SharedValue, useAnimatedProps, useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { ClipPath, Defs, Path, Rect } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
 const ACCESSIBILITY_STEP_MS = 5000;
 const PLAYED_CLIP_ID = 'played';
 
+const AnimatedRect = Animated.createAnimatedComponent(Rect);
+
 interface ReplayTimelineProps {
   sessions: DriveReplay;
   positionMs: number;
+  playheadMs: SharedValue<number>;
   onSeek: (positionMs: number) => void;
 }
 
@@ -39,7 +43,7 @@ interface TouchStart {
   pageX: number;
 }
 
-export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineProps) {
+export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: ReplayTimelineProps) {
   const [scrub, setScrub] = useState<ScrubState | null>(null);
   const [segmentFrames, setSegmentFrames] = useState<LayoutRectangle[]>([]);
   const touchStart = useRef<TouchStart>({ locationX: 0, pageX: 0 });
@@ -103,7 +107,6 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
       onAccessibilityAction={stepPosition}
     >
       {segments.map(({ session, durationMs, offsetMs, path }, index) => {
-        const playedRatio = playedRatioOf({ offsetMs, durationMs }, positionMs);
         const scrubRatio = scrub?.segmentIndex === index ? scrub.ratio : null;
 
         return (
@@ -127,25 +130,14 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
               onStartShouldSetResponder={() => true}
               style={{ flexGrow: durationMs, flexBasis: 0 }}
             >
-              <View className="pointer-events-none absolute inset-0 overflow-hidden rounded-md">
-                <Svg
-                  height="100%"
-                  preserveAspectRatio="none"
-                  viewBox={`0 0 ${SPEED_PATH_WIDTH} ${SPEED_PATH_HEIGHT}`}
-                  width="100%"
-                >
-                  <Defs>
-                    <ClipPath id={PLAYED_CLIP_ID}>
-                      <Rect height={SPEED_PATH_HEIGHT} width={playedRatio * SPEED_PATH_WIDTH} />
-                    </ClipPath>
-                  </Defs>
-                  <Path d={path} fill={chartBar} />
-                  <Path clipPath={`url(#${PLAYED_CLIP_ID})`} d={path} fill={accent} />
-                </Svg>
-                <View className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--default)]">
-                  <View className="h-full bg-[var(--accent)]" style={{ width: `${playedRatio * 100}%` }} />
-                </View>
-              </View>
+              <PlayedSpeedArea
+                accent={accent}
+                chartBar={chartBar}
+                durationMs={durationMs}
+                offsetMs={offsetMs}
+                path={path}
+                playheadMs={playheadMs}
+              />
               {scrubRatio === null ? null : (
                 <View
                   className="pointer-events-none absolute inset-y-0 w-px bg-[var(--foreground)] opacity-40"
@@ -162,6 +154,53 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
     </View>
   );
 }
+
+interface PlayedSpeedAreaProps {
+  path: string;
+  offsetMs: number;
+  durationMs: number;
+  playheadMs: SharedValue<number>;
+  chartBar: string;
+  accent: string;
+}
+
+const PlayedSpeedArea = memo(function PlayedSpeedArea({
+  path,
+  offsetMs,
+  durationMs,
+  playheadMs,
+  chartBar,
+  accent,
+}: PlayedSpeedAreaProps) {
+  const clipProps = useAnimatedProps(() => ({
+    width: playedRatioOf({ offsetMs, durationMs }, playheadMs.get()) * SPEED_PATH_WIDTH,
+  }));
+  const progressStyle = useAnimatedStyle(() => ({
+    width: `${playedRatioOf({ offsetMs, durationMs }, playheadMs.get()) * 100}%`,
+  }));
+
+  return (
+    <View className="pointer-events-none absolute inset-0 overflow-hidden rounded-md">
+      <Svg
+        height="100%"
+        preserveAspectRatio="none"
+        viewBox={`0 0 ${SPEED_PATH_WIDTH} ${SPEED_PATH_HEIGHT}`}
+        width="100%"
+      >
+        <Defs>
+          <ClipPath id={PLAYED_CLIP_ID}>
+            <AnimatedRect animatedProps={clipProps} height={SPEED_PATH_HEIGHT} />
+          </ClipPath>
+        </Defs>
+        <Path d={path} fill={chartBar} />
+        <Path clipPath={`url(#${PLAYED_CLIP_ID})`} d={path} fill={accent} />
+      </Svg>
+      <View className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--default)]">
+        <Animated.View className="h-full bg-[var(--accent)]" style={progressStyle} />
+      </View>
+    </View>
+  );
+});
 
 interface ScrubTooltipProps {
   point: DriveReplayPoint;

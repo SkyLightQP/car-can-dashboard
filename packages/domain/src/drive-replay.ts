@@ -12,10 +12,12 @@ export const ACCEL_GAUGE_MAX_PCT = 100;
 export const BRAKE_GAUGE_MAX_BAR = 80;
 
 export function replayDurationMs(session: DriveReplaySession): number {
+  'worklet';
   return Math.max(Date.parse(session.endedAt) - Date.parse(session.startedAt), MIN_SESSION_MS);
 }
 
 export function replayTotalMs(sessions: DriveReplay): number {
+  'worklet';
   return sessions.reduce((sum, session) => sum + replayDurationMs(session), 0);
 }
 
@@ -23,6 +25,7 @@ export function sampleReplay(
   sessions: DriveReplay,
   positionMs: number
 ): { sessionIndex: number; point: DriveReplayPoint } {
+  'worklet';
   let remainingMs = Math.min(Math.max(positionMs, 0), replayTotalMs(sessions));
   let sessionIndex = 0;
 
@@ -108,5 +111,6 @@ export function toReplaySegments(sessions: DriveReplay) {
 }
 
 export function playedRatioOf(segment: { offsetMs: number; durationMs: number }, positionMs: number): number {
+  'worklet';
   return Math.min(Math.max((positionMs - segment.offsetMs) / segment.durationMs, 0), 1);
 }

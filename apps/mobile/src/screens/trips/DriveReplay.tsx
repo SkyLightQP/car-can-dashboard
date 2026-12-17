@@ -4,16 +4,31 @@ import { formatDrivingMinutes } from '@car-can-collector/domain/trip-stats';
 import type { DriveReplay as DriveReplaySessions, DriveReplayPoint } from '@car-can-collector/trpc';
 import { type QueryStatus, useQuery } from '@tanstack/react-query';
 import { Button, Skeleton } from 'heroui-native';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
+import {
+  type FrameInfo,
+  type SharedValue,
+  useAnimatedReaction,
+  useFrameCallback,
+  useSharedValue,
+} from 'react-native-reanimated';
+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
 
 import { useTRPC } from '@/api/collector-query';
-import { ReplayGauges } from '@/screens/trips/ReplayGauges';
+import { gaugeReadingsOf, ReplayGauges } from '@/screens/trips/ReplayGauges';
 import { ReplayHeader } from '@/screens/trips/ReplayHeader';
 import { ReplayTimeline } from '@/screens/trips/ReplayTimeline';
 
 const MAX_FRAME_MS = 100;
 const MINUTE_MS = 60_000;
+
+function readoutKeyOf(sessions: DriveReplaySessions, positionMs: number, totalMs: number): string {
+  'worklet';
+  const { sessionIndex, point } = sampleReplay(sessions, positionMs);
+  const readings = gaugeReadingsOf(point);
+  return [sessionIndex, Math.floor(point.t / 1000), ...Object.values(readings), positionMs >= totalMs].join('|');
+}
 
 interface DriveReplayProps {
   date: string;
@@ -27,31 +42,42 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
   const [speed, setSpeed] = useState<ReplaySpeed>(1);
   const [playing, setPlaying] = useState(false);
   const [positionMs, setPositionMs] = useState(0);
+  const playheadMs = useSharedValue(0);
 
   const sessions = replay.data ?? [];
   const totalMs = replayTotalMs(sessions);
   const isPlaying = playing && positionMs < totalMs;
   const frame = sessions.length > 0 ? sampleReplay(sessions, positionMs) : null;
 
+  const advancePlayhead = useCallback(
+    ({ timeSincePreviousFrame }: FrameInfo) => {
+      'worklet';
+      const elapsedMs = Math.min(Math.max(timeSincePreviousFrame ?? 0, 0), MAX_FRAME_MS);
+      playheadMs.set(Math.min(playheadMs.get() + elapsedMs * speed, totalMs));
+    },
+    [playheadMs, speed, totalMs]
+  );
+  const playback = useFrameCallback(advancePlayhead, false);
+
   useEffect(() => {
-    if (!isPlaying) return;
+    playback.setActive(isPlaying);
+    if (isPlaying) return;
+    scheduleOnUI(() => {
+      scheduleOnRN(setPositionMs, playheadMs.get());
+    });
+  }, [playback, isPlaying, playheadMs]);
 
-    let frameId = 0;
-    let previous = performance.now();
-    const tick = () => {
-      const now = performance.now();
-      const elapsedMs = Math.min(Math.max(now - previous, 0), MAX_FRAME_MS);
-      previous = now;
-      setPositionMs((current) => Math.min(current + elapsedMs * speed, totalMs));
-      frameId = requestAnimationFrame(tick);
-    };
-    frameId = requestAnimationFrame(tick);
-
-    return () => cancelAnimationFrame(frameId);
-  }, [isPlaying, speed, totalMs]);
+  useAnimatedReaction(
+    () => (sessions.length > 0 ? readoutKeyOf(sessions, playheadMs.get(), totalMs) : ''),
+    (readoutKey, previousReadoutKey) => {
+      if (previousReadoutKey === null || readoutKey === previousReadoutKey) return;
+      scheduleOnRN(setPositionMs, playheadMs.get());
+    }
+  );
 
   const togglePlay = () => {
     if (positionMs >= totalMs) {
+      playheadMs.set(0);
       setPositionMs(0);
       setPlaying(true);
       return;
@@ -61,6 +87,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
 
   const seek = (nextMs: number) => {
     if (positionMs >= totalMs) setPlaying(false);
+    playheadMs.set(nextMs);
     setPositionMs(nextMs);
   };
 
@@ -86,6 +113,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
       <ReplayBody
         isToday={isToday}
         onSeek={seek}
+        playheadMs={playheadMs}
         point={frame?.point ?? null}
         positionMs={positionMs}
         sessions={sessions}
@@ -100,11 +128,12 @@ interface ReplayBodyProps {
   sessions: DriveReplaySessions;
   point: DriveReplayPoint | null;
   positionMs: number;
+  playheadMs: SharedValue<number>;
   isToday: boolean;
   onSeek: (positionMs: number) => void;
 }
 
-function ReplayBody({ status, sessions, point, positionMs, isToday, onSeek }: ReplayBodyProps) {
+function ReplayBody({ status, sessions, point, positionMs, playheadMs, isToday, onSeek }: ReplayBodyProps) {
   if (status === 'pending') {
     return (
       <View className="p-4">
@@ -129,9 +158,9 @@ function ReplayBody({ status, sessions, point, positionMs, isToday, onSeek }: Re
 
   return (
     <>
-      <ReplayGauges clock={formatKstTime(point.t)} point={point} />
+      <ReplayGauges clock={formatKstTime(point.t)} playheadMs={playheadMs} point={point} sessions={sessions} />
       <View className="flex-col gap-1.5 px-4 pb-4">
-        <ReplayTimeline onSeek={onSeek} positionMs={positionMs} sessions={sessions} />
+        <ReplayTimeline onSeek={onSeek} playheadMs={playheadMs} positionMs={positionMs} sessions={sessions} />
         <View className="flex-row justify-between gap-2">
           <Text className="text-[11px] leading-normal font-normal text-[var(--muted)] tabular-nums">
             {formatKstHourMinute(sessions[0].startedAt)}
