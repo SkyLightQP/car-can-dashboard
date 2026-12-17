@@ -14,7 +14,7 @@ export function SettingsDialog({ isOpen, onClose, children }: SettingsDialogProp
   };
 
   return (
-    <Dialog isOpen={isOpen} onOpenChange={closeWhenDismissed}>
+    <Dialog className="contents" isOpen={isOpen} onOpenChange={closeWhenDismissed}>
       <Dialog.Portal className="justify-end px-4 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
         <Dialog.Overlay isCloseOnPress={false} />
         <KeyboardAvoidingView behavior="padding">

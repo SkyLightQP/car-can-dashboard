@@ -45,7 +45,7 @@ export function BatteryGauge({ reading }: { reading: BatteryReading | null }) {
         title="배터리"
       />
       <View className="flex-row items-baseline gap-1.5">
-        <Text className="text-[40px] leading-none font-semibold tracking-[-1.2px] text-foreground tabular-nums">
+        <Text className="android:-mr-[1.2px] text-[40px] leading-none font-semibold tracking-[-1.2px] text-foreground tabular-nums">
           {voltageText}
         </Text>
         <Text className="text-[15px] leading-normal font-normal text-[var(--muted)]">V</Text>

@@ -49,7 +49,7 @@ export function VehicleSummaryCard({
       <View className="flex-col gap-0.5">
         <Text className="text-xs font-normal tracking-[0.96px] text-[var(--muted)]">총 주행거리</Text>
         <View className="flex-row items-baseline gap-1.5">
-          <Text className="text-[44px] leading-[1.05] font-semibold tracking-[-1.76px] text-foreground tabular-nums">
+          <Text className="android:-mr-[1.76px] text-[44px] leading-[1.05] font-semibold tracking-[-1.76px] text-foreground tabular-nums">
             {roundedOdometerKm === null ? '-' : roundedOdometerKm.toLocaleString('ko-KR')}
           </Text>
           <Text className="text-base font-normal text-[var(--muted)]">km</Text>
