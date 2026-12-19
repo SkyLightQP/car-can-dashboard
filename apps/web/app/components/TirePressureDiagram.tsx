@@ -1,5 +1,5 @@
-import { statusLabel } from '@/libs/status';
-import type { StatusLevel, TirePosition, TireReading } from '@/types/dashboard';
+import { statusLabel } from '@car-can-collector/domain/status';
+import type { StatusLevel, TirePosition, TireReading } from '@car-can-collector/domain/types/dashboard';
 
 const tireOrigin: Record<TirePosition, { x: number; y: number }> = {
   frontLeft: { x: 8, y: 44 },
@@ -34,7 +34,7 @@ function TireValue({ reading }: { reading: TireReading }) {
         {reading.label}
         <TireStatusText status={reading.status} />
       </span>
-      <span className="text-xl font-semibold tabular-nums sm:text-[26px]">
+      <span className="text-xl font-semibold whitespace-nowrap tabular-nums sm:text-[26px]">
         {reading.pressurePsi === null ? '-' : reading.pressurePsi.toFixed(1)}
         <span className="text-[11px] font-normal text-[var(--muted)] sm:text-xs"> psi</span>
       </span>

@@ -1,8 +1,13 @@
-import { Button, FieldError, Label, NumberField, Switch } from '@heroui/react';
+import { Button, FieldError, Label, NumberField, Spinner, Switch } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
-import { type MaintenanceActionResult, type MaintenanceIntent, maintenanceTypeLabels } from '@/libs/maintenance';
+import {
+  checkMaintenanceScheduleDraft,
+  type MaintenanceActionResult,
+  type MaintenanceIntent,
+  maintenanceTypeLabels,
+} from '@car-can-collector/domain/maintenance';
 import { cn } from '@/libs/utils';
 import type { MaintenanceScheduleView } from '@car-can-collector/trpc';
 
@@ -12,12 +17,9 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
   const result = fetcher.data;
   const label = maintenanceTypeLabels[schedule.type];
 
-  const isIntervalInvalid = Number.isNaN(draft.intervalKm) || draft.intervalKm < 1;
-  const isWarningInvalid = Number.isNaN(draft.warningKm) || draft.warningKm < 0 || draft.warningKm > draft.intervalKm;
-  const isChanged =
-    draft.intervalKm !== schedule.intervalKm ||
-    draft.warningKm !== schedule.warningKm ||
-    draft.enabled !== schedule.enabled;
+  const { invalid, changed: isChanged } = checkMaintenanceScheduleDraft(draft, schedule);
+  const isIntervalInvalid = invalid.intervalKm;
+  const isWarningInvalid = invalid.warningKm;
 
   const handleSave = () => {
     const payload: MaintenanceIntent = { intent: 'updateSchedule', schedule: draft };
@@ -76,7 +78,12 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
           onPress={handleSave}
           variant="outline"
         >
-          저장
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              저장
+            </>
+          )}
         </Button>
       </div>
       {result && !result.ok ? (

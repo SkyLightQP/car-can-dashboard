@@ -1,6 +1,6 @@
 import type { CollectorClient } from '@/libs/collector-client.server';
 import { toCollectorErrorMessage } from '@/libs/collector-error.server';
-import type { MaintenanceActionResult, MaintenanceIntent } from '@/libs/maintenance';
+import type { MaintenanceActionResult, MaintenanceIntent } from '@car-can-collector/domain/maintenance';
 
 async function sendIntent(collector: CollectorClient, payload: MaintenanceIntent): Promise<void> {
   switch (payload.intent) {

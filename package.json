@@ -5,10 +5,13 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:mobile": "pnpm --filter @car-can-collector/mobile run metro",
+    "android": "pnpm --filter @car-can-collector/mobile run android",
     "start": "turbo run start",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
+    "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "deploy": "turbo run deploy"

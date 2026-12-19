@@ -2,14 +2,32 @@ import type {
   CreateMaintenanceRecordInput,
   MaintenanceAlerts,
   MaintenanceRecordView,
+  MaintenanceScheduleView,
   MaintenanceType,
   UpdateMaintenanceRecordInput,
   UpdateMaintenanceScheduleInput,
 } from '@car-can-collector/trpc';
-import { formatMonthDay } from '@/libs/datetime';
-import type { MaintenanceAlert } from '@/types/dashboard';
+import { formatMonthDay, isIsoDate } from './datetime';
+import { compareByStatus } from './status';
+import type { MaintenanceAlert, StatusLevel } from './types/dashboard';
 
 type CollectorMaintenanceAlert = MaintenanceAlerts['alerts'][number];
+
+interface MaintenanceAlertChip {
+  color: 'danger' | 'warning' | 'default';
+  label: string;
+}
+
+export interface MaintenanceRecordDraft {
+  type: MaintenanceType | null;
+  item: string;
+  performedOn: string;
+  odometerKm: number;
+  costKrw: number;
+  note: string;
+}
+
+export const ALERT_PREVIEW_COUNT = 3;
 
 export type MaintenanceIntent =
   | { intent: 'createRecord'; record: CreateMaintenanceRecordInput }
@@ -91,4 +109,79 @@ export function toMaintenanceAlerts({ alerts }: MaintenanceAlerts): MaintenanceA
     usedShare: usedShareOfInterval(alert),
     status: alert.status,
   }));
+}
+
+export function hasCriticalMaintenance({ alerts }: MaintenanceAlerts): boolean {
+  return alerts.some((alert) => alert.status === 'critical');
+}
+
+export function mostUrgentAlerts(alerts: MaintenanceAlert[], limit: number): MaintenanceAlert[] {
+  return [...alerts].sort(compareByStatus).slice(0, limit);
+}
+
+export function urgentAlertOf(alerts: MaintenanceAlert[]): MaintenanceAlert | null {
+  return (
+    [...alerts].sort(compareByStatus).find((alert) => alert.status === 'critical' || alert.status === 'warning') ?? null
+  );
+}
+
+const alertChipByStatus: Record<StatusLevel, MaintenanceAlertChip> = {
+  critical: { color: 'danger', label: '점검 필요' },
+  warning: { color: 'warning', label: '임박' },
+  normal: { color: 'default', label: '정상' },
+};
+
+const unknownAlertChip: MaintenanceAlertChip = { color: 'default', label: '미수신' };
+
+export function maintenanceAlertChip(status: StatusLevel | null): MaintenanceAlertChip {
+  return status ? alertChipByStatus[status] : unknownAlertChip;
+}
+
+function defaultItemFor(type: MaintenanceType): string {
+  return type === 'other' ? '' : maintenanceTypeLabels[type];
+}
+
+export function withRecordType(draft: MaintenanceRecordDraft, type: MaintenanceType): MaintenanceRecordDraft {
+  return { ...draft, type, item: draft.item.trim() ? draft.item : defaultItemFor(type) };
+}
+
+export function checkMaintenanceRecordDraft(draft: MaintenanceRecordDraft): {
+  invalid: { type: boolean; item: boolean; performedOn: boolean; odometerKm: boolean };
+  fields: CreateMaintenanceRecordInput | null;
+} {
+  const invalid = {
+    type: !draft.type,
+    item: !draft.item.trim(),
+    performedOn: !isIsoDate(draft.performedOn.trim()),
+    odometerKm: Number.isNaN(draft.odometerKm),
+  };
+  if (!draft.type || invalid.item || invalid.performedOn || invalid.odometerKm) {
+    return { invalid, fields: null };
+  }
+
+  return {
+    invalid,
+    fields: {
+      type: draft.type,
+      item: draft.item.trim(),
+      performedOn: draft.performedOn.trim(),
+      odometerKm: draft.odometerKm,
+      costKrw: Number.isNaN(draft.costKrw) ? 0 : draft.costKrw,
+      note: draft.note.trim(),
+    },
+  };
+}
+
+export function checkMaintenanceScheduleDraft(
+  draft: MaintenanceScheduleView,
+  saved: MaintenanceScheduleView
+): { invalid: { intervalKm: boolean; warningKm: boolean }; changed: boolean } {
+  return {
+    invalid: {
+      intervalKm: Number.isNaN(draft.intervalKm) || draft.intervalKm < 1,
+      warningKm: Number.isNaN(draft.warningKm) || draft.warningKm < 0 || draft.warningKm > draft.intervalKm,
+    },
+    changed:
+      draft.intervalKm !== saved.intervalKm || draft.warningKm !== saved.warningKm || draft.enabled !== saved.enabled,
+  };
 }

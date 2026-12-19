@@ -6,7 +6,7 @@ import { MaintenanceRecordList } from '@/components/MaintenanceRecordList';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { PageHeader } from '@/components/PageHeader';
 import { collectorContext } from '@/libs/collector-client.server';
-import { type MaintenanceIntent, toMaintenanceAlerts } from '@/libs/maintenance';
+import { type MaintenanceIntent, toMaintenanceAlerts } from '@car-can-collector/domain/maintenance';
 import { runMaintenanceIntent } from '@/libs/maintenance-actions.server';
 
 import type { Route } from './+types/maintenance';

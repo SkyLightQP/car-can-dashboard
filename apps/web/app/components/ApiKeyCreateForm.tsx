@@ -1,9 +1,9 @@
-import { Button, FieldError, Input, Label, Modal, TextField } from '@heroui/react';
+import { Button, FieldError, Input, Label, Modal, Spinner, TextField } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
 import { ApiKeyReveal } from '@/components/ApiKeyReveal';
-import { API_KEY_NAME_MAX_LENGTH, type ApiKeyActionResult, type ApiKeyIntent } from '@/libs/api-key';
+import { API_KEY_NAME_MAX_LENGTH, type ApiKeyActionResult, type ApiKeyIntent } from '@car-can-collector/domain/api-key';
 
 export function ApiKeyCreateForm({ onDone }: { onDone: () => void }) {
   const fetcher = useFetcher<ApiKeyActionResult>();
@@ -51,7 +51,12 @@ export function ApiKeyCreateForm({ onDone }: { onDone: () => void }) {
           취소
         </Button>
         <Button isPending={fetcher.state !== 'idle'} onPress={handleSubmit} variant="primary">
-          생성
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              생성
+            </>
+          )}
         </Button>
       </Modal.Footer>
     </>

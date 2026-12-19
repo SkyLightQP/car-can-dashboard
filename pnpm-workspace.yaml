@@ -5,7 +5,14 @@ packages:
 catalog:
   '@trpc/client': ^11.19.0
   '@trpc/server': ^11.19.0
+  '@trpc/tanstack-react-query': ^11.19.0
 
 allowBuilds:
   esbuild: true
   workerd: true
+
+nodeLinker: hoisted
+
+overrides:
+  react: 19.3.0
+  react-dom: 19.3.0

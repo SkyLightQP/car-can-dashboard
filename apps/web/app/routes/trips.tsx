@@ -11,15 +11,22 @@ import { DriveReplay } from '@/components/DriveReplay';
 import { PageHeader } from '@/components/PageHeader';
 import { StatCard } from '@/components/StatCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatMonthDay, ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@/libs/datetime';
-import { summarizeRecentWeek, toDailyTripPoints, toWeeklyPoints } from '@/libs/trip-stats';
-import type { DailyTrip, WeeklyPoint } from '@/types/dashboard';
+import { formatMonthDay, ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
+import {
+  COMPARISON_DAYS,
+  formatOneDecimal,
+  RECENT_DAYS,
+  RECENT_WEEKS,
+  summarizeRecentDays,
+  summarizeRecentWeek,
+  toDailyTripPoints,
+  toWeeklyPoints,
+  weeklyTrendDistanceKm,
+} from '@car-can-collector/domain/trip-stats';
+import type { DailyTrip, WeeklyPoint } from '@car-can-collector/domain/types/dashboard';
 
 import type { Route } from './+types/trips';
 
-const COMPARISON_DAYS = 14;
-const RECENT_DAYS = 7;
-const RECENT_WEEKS = 6;
 const STAT_LABELS = ['7일 주행거리', '주행한 날', '최고 속도', '주간 평균 주행거리'];
 const CHART_HEIGHT_CLASS = 'h-[150px] sm:h-[180px]';
 
@@ -47,15 +54,8 @@ export function ErrorBoundary() {
   return <DataLoadError title="주행 기록" />;
 }
 
-function formatOneDecimal(value: number): string {
-  return value.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-}
-
 function RecentWeekStats({ dailyTrips }: { dailyTrips: DailyTrip[] }) {
-  const recentTrips = dailyTrips.slice(-RECENT_DAYS);
-  const totalDistanceKm = recentTrips.reduce((sum, trip) => sum + trip.distanceKm, 0);
-  const drivenDays = recentTrips.filter((trip) => trip.distanceKm > 0).length;
-  const peakSpeedKph = Math.max(0, ...recentTrips.map((trip) => trip.maxSpeedKph));
+  const { distanceKm: totalDistanceKm, drivenDays, peakSpeedKph } = summarizeRecentDays(dailyTrips);
   const weeklySummary = summarizeRecentWeek(dailyTrips);
 
   return (
@@ -83,7 +83,7 @@ function RecentWeekStatsSkeleton() {
 }
 
 function WeeklyTrendCard({ weeklyTrend }: { weeklyTrend: WeeklyPoint[] }) {
-  const weeklyTotalKm = weeklyTrend.reduce((sum, point) => sum + point.distanceKm, 0);
+  const weeklyTotalKm = weeklyTrendDistanceKm(weeklyTrend);
 
   return (
     <ChartCard

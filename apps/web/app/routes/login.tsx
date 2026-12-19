@@ -1,18 +1,12 @@
-import { Button, Card, FieldError, Form, Input, Label, TextField } from '@heroui/react';
+import { Button, Card, FieldError, Form, Input, Label, Spinner, TextField } from '@heroui/react';
 import type { SyntheticEvent } from 'react';
 import { redirect, useFetcher } from 'react-router';
 
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { hasSession, readToken, saveTokenCookie, signIn, type SignInResult } from '@/libs/auth.server';
+import { signInErrorMessages, validateEmail, validatePassword } from '@car-can-collector/domain/sign-in';
+import { hasSession, readToken, saveTokenCookie, signIn } from '@/libs/auth.server';
 
 import type { Route } from './+types/login';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const signInErrorMessages: Record<Extract<SignInResult, { ok: false }>['reason'], string> = {
-  invalid: '이메일 또는 비밀번호가 올바르지 않습니다.',
-  unavailable: '수집 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
-};
 
 export function meta(_: Route.MetaArgs) {
   return [{ title: '로그인 | 차량 대시보드' }];
@@ -30,16 +24,6 @@ export async function action({ request }: Route.ActionArgs) {
   const result = await signIn(String(form.get('email') ?? ''), String(form.get('password') ?? ''));
   if (!result.ok) return { error: signInErrorMessages[result.reason] };
   throw redirect('/', { headers: { 'Set-Cookie': await saveTokenCookie(result.token) } });
-}
-
-function validateEmail(value: string): string | null {
-  if (!value) return '이메일을 입력해 주세요.';
-  if (!EMAIL_PATTERN.test(value)) return '올바른 이메일 형식이 아닙니다.';
-  return null;
-}
-
-function validatePassword(value: string): string | null {
-  return value ? null : '비밀번호를 입력해 주세요.';
 }
 
 export default function Login() {
@@ -84,7 +68,12 @@ export default function Login() {
               </p>
             ) : null}
             <Button className="mt-2 w-full" isPending={fetcher.state !== 'idle'} type="submit" variant="primary">
-              로그인
+              {({ isPending }) => (
+                <>
+                  {isPending ? <Spinner color="current" size="sm" /> : null}
+                  로그인
+                </>
+              )}
             </Button>
           </Form>
         </Card.Content>

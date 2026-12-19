@@ -5,12 +5,16 @@ import { DataLoadError } from '@/components/DataLoadError';
 import { PageHeader } from '@/components/PageHeader';
 import { TireDeviationCard } from '@/components/TireDeviationCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { toBatteryHistoryPoints, toBatteryReading, toTireReadings } from '@/libs/vehicle-readings';
+import {
+  averageBatteryVoltage,
+  BATTERY_HISTORY_DAYS,
+  toBatteryHistoryPoints,
+  toBatteryReading,
+  toTireReadings,
+} from '@car-can-collector/domain/vehicle-readings';
 import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
 
 import type { Route } from './+types/vehicle';
-
-const BATTERY_HISTORY_DAYS = 7;
 
 export function meta(_: Route.MetaArgs) {
   return [{ title: '차량 상태 | 차량 대시보드' }];
@@ -36,10 +40,7 @@ export function ErrorBoundary() {
 
 export default function Vehicle({ loaderData }: Route.ComponentProps) {
   const { tireReadings, batteryReading, batteryHistory } = loaderData;
-  const receivedVoltages = batteryHistory.flatMap((point) => (point.voltage === null ? [] : [point.voltage]));
-  const averageVoltage = receivedVoltages.length
-    ? (receivedVoltages.reduce((sum, voltage) => sum + voltage, 0) / receivedVoltages.length).toFixed(2)
-    : '-';
+  const averageVoltage = averageBatteryVoltage(batteryHistory);
 
   return (
     <div className="flex flex-col gap-3 lg:gap-5">
@@ -53,7 +54,12 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <BatteryGauge reading={batteryReading} />
-        <ChartCard caption={`최근 ${BATTERY_HISTORY_DAYS}일 평균`} title="전압 추이" unit="V" value={averageVoltage}>
+        <ChartCard
+          caption={`최근 ${BATTERY_HISTORY_DAYS}일 평균`}
+          title="전압 추이"
+          unit="V"
+          value={averageVoltage === null ? '-' : averageVoltage.toFixed(2)}
+        >
           <BatteryTrendChart data={batteryHistory} />
         </ChartCard>
       </div>

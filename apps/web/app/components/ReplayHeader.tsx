@@ -2,7 +2,7 @@ import { Button } from '@heroui/react';
 import type { ReactNode } from 'react';
 
 import { PauseIcon, PlayIcon } from '@/components/Icons';
-import { REPLAY_SPEEDS, type ReplaySpeed } from '@/libs/drive-replay';
+import { REPLAY_SPEEDS, type ReplaySpeed } from '@car-can-collector/domain/drive-replay';
 import { cn } from '@/libs/utils';
 
 interface ReplayHeaderProps {

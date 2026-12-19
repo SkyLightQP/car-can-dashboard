@@ -1,4 +1,4 @@
-import type { StatusLevel } from '@/types/dashboard';
+import type { StatusLevel } from './types/dashboard';
 
 export function statusChipColor(status: StatusLevel): 'success' | 'warning' | 'danger' {
   if (status === 'critical') return 'danger';

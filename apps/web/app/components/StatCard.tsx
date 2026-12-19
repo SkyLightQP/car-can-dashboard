@@ -18,7 +18,7 @@ export function StatCard({ label, value, unit, changePct, note }: StatCardProps)
   return (
     <Card className="gap-0.5 p-4 sm:p-5">
       <span className="text-xs text-[var(--muted)] sm:text-[13px]">{label}</span>
-      <span className="text-[22px] font-semibold tracking-[-0.02em] tabular-nums sm:text-[28px]">
+      <span className="text-[22px] font-semibold tracking-[-0.02em] whitespace-nowrap tabular-nums sm:text-[28px]">
         {value}
         {unit ? (
           <span className="text-xs font-normal tracking-normal text-[var(--muted)] sm:text-[13px]"> {unit}</span>

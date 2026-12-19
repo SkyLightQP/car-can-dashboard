@@ -143,6 +143,8 @@ body {
 body {
   font-size: 0.875rem;
   line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 @layer base {

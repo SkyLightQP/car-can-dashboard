@@ -1,8 +1,8 @@
-import { AlertDialog, Button } from '@heroui/react';
+import { AlertDialog, Button, Spinner } from '@heroui/react';
 import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
-import type { MaintenanceActionResult, MaintenanceIntent } from '@/libs/maintenance';
+import type { MaintenanceActionResult, MaintenanceIntent } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
 export function MaintenanceRecordDeleteConfirm({
@@ -41,7 +41,12 @@ export function MaintenanceRecordDeleteConfirm({
           취소
         </Button>
         <Button isPending={fetcher.state !== 'idle'} onPress={handleDelete} variant="danger">
-          삭제
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              삭제
+            </>
+          )}
         </Button>
       </AlertDialog.Footer>
     </>

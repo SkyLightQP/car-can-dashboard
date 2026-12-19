@@ -1,16 +1,15 @@
 import { Fragment, type KeyboardEvent, type PointerEvent, useId, useMemo, useState } from 'react';
 
-import { formatKstTime } from '@/libs/datetime';
+import { formatKstTime } from '@car-can-collector/domain/datetime';
 import {
   formatGapLabel,
-  replayDurationMs,
-  replaySpeedCeilingKph,
+  playedRatioOf,
   replayTotalMs,
   sampleReplay,
   SPEED_PATH_HEIGHT,
   SPEED_PATH_WIDTH,
-  speedAreaPath,
-} from '@/libs/drive-replay';
+  toReplaySegments,
+} from '@car-can-collector/domain/drive-replay';
 import type { DriveReplay } from '@car-can-collector/trpc';
 
 const KEY_STEP_MS = 5000;
@@ -37,17 +36,7 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
   const totalMs = replayTotalMs(sessions);
   const { point } = sampleReplay(sessions, positionMs);
 
-  const segments = useMemo(() => {
-    const ceilingKph = replaySpeedCeilingKph(sessions);
-    const durations = sessions.map(replayDurationMs);
-
-    return sessions.map((session, index) => ({
-      session,
-      durationMs: durations[index],
-      offsetMs: durations.slice(0, index).reduce((sum, durationMs) => sum + durationMs, 0),
-      path: speedAreaPath(session, ceilingKph),
-    }));
-  }, [sessions]);
+  const segments = useMemo(() => toReplaySegments(sessions), [sessions]);
 
   const seekTo = (nextMs: number) => onSeek(Math.min(Math.max(nextMs, 0), totalMs));
 
@@ -81,7 +70,7 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
       tabIndex={0}
     >
       {segments.map(({ session, durationMs, offsetMs, path }, index) => {
-        const playedRatio = Math.min(Math.max((positionMs - offsetMs) / durationMs, 0), 1);
+        const playedRatio = playedRatioOf({ offsetMs, durationMs }, positionMs);
         const clipId = `${clipIdPrefix}-played-${index}`;
         const hoverRatio = hover?.segmentIndex === index ? hover.ratio : null;
 

@@ -10,19 +10,14 @@ import { StatCard } from '@/components/StatCard';
 import { TodayDriveCard } from '@/components/TodayDriveCard';
 import { VehicleSummaryCard } from '@/components/VehicleSummaryCard';
 import { collectorContext } from '@/libs/collector-client.server';
-import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@/libs/datetime';
-import { toMaintenanceAlerts } from '@/libs/maintenance';
-import { compareByStatus } from '@/libs/status';
-import { formatDrivingMinutes, summarizeRecentWeek, toDailyTripPoints } from '@/libs/trip-stats';
-import { toBatteryReading, toTireReadings } from '@/libs/vehicle-readings';
+import { toDashboardOverview } from '@car-can-collector/domain/dashboard-overview';
+import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
+import { ALERT_PREVIEW_COUNT, urgentAlertOf } from '@car-can-collector/domain/maintenance';
+import { COMPARISON_DAYS, formatDrivingMinutes, summarizeRecentDays } from '@car-can-collector/domain/trip-stats';
+import { batteryNote } from '@car-can-collector/domain/vehicle-readings';
 import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
-import type { BatteryReading } from '@/types/dashboard';
 
 import type { Route } from './+types/dashboard';
-
-const COMPARISON_DAYS = 14;
-const RECENT_DAYS = 7;
-const ALERT_PREVIEW_COUNT = 3;
 
 export function meta(_: Route.MetaArgs) {
   return [{ title: '개요 | 차량 대시보드' }];
@@ -36,29 +31,12 @@ export async function loader({ context }: Route.LoaderArgs) {
     collector.trips.last.query(),
     collector.maintenance.alerts.query(),
   ]);
-  const dailyTripPoints = toDailyTripPoints(dailyTrips);
-  const todayTrip = dailyTripPoints.at(-1);
 
-  return {
-    odometerKm: status?.odometerKm ?? null,
-    engineOn: status?.engineOn ?? null,
-    tireReadings: toTireReadings(status, readRecommendedTirePsi()),
-    battery: toBatteryReading(status),
-    dailyTrips: dailyTripPoints.slice(-RECENT_DAYS),
-    weeklySummary: summarizeRecentWeek(dailyTripPoints),
-    todayDrive: todayTrip && todayTrip.drivingMinutes > 0 ? todayTrip : null,
-    lastDrive,
-    maintenanceAlerts: toMaintenanceAlerts(maintenanceAlerts),
-  };
+  return toDashboardOverview({ status, dailyTrips, lastDrive, maintenanceAlerts }, readRecommendedTirePsi());
 }
 
 export function ErrorBoundary() {
   return <DataLoadError title="개요" />;
-}
-
-function batteryNote(battery: BatteryReading | null): string {
-  if (!battery) return '전압 미수신';
-  return battery.engineOn ? '시동 중 충전 전압' : '12.2V 미만이면 점검 권장';
 }
 
 export default function Dashboard({ loaderData }: Route.ComponentProps) {
@@ -73,12 +51,8 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
     lastDrive,
     maintenanceAlerts,
   } = loaderData;
-  const recentDistanceKm = dailyTrips.reduce((sum, trip) => sum + trip.distanceKm, 0);
-  const peakSpeedKph = Math.max(0, ...dailyTrips.map((trip) => trip.maxSpeedKph));
-  const urgentAlert =
-    [...maintenanceAlerts]
-      .sort(compareByStatus)
-      .find((alert) => alert.status === 'critical' || alert.status === 'warning') ?? null;
+  const { distanceKm: recentDistanceKm, peakSpeedKph } = summarizeRecentDays(dailyTrips);
+  const urgentAlert = urgentAlertOf(maintenanceAlerts);
 
   return (
     <div className="flex flex-col gap-3 lg:gap-5">

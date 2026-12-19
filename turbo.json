@@ -13,6 +13,9 @@
     "lint": {
       "outputs": []
     },
+    "test": {
+      "outputs": []
+    },
     "lint:fix": {
       "cache": false
     },

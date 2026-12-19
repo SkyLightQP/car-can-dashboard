@@ -16,7 +16,7 @@ export function ChartCard({ title, caption, value, unit, children }: ChartCardPr
     <Card className="gap-3 p-4 sm:gap-4 sm:p-5">
       <CardHeading
         aside={
-          <span className="shrink-0 text-lg font-semibold tabular-nums sm:text-[22px]">
+          <span className="shrink-0 text-lg font-semibold whitespace-nowrap tabular-nums sm:text-[22px]">
             {value}
             {unit ? <span className="text-xs font-normal text-[var(--muted)] sm:text-sm"> {unit}</span> : null}
           </span>

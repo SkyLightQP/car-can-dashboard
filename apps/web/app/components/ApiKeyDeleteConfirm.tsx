@@ -1,8 +1,8 @@
-import { AlertDialog, Button } from '@heroui/react';
+import { AlertDialog, Button, Spinner } from '@heroui/react';
 import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
-import type { ApiKeyActionResult, ApiKeyIntent } from '@/libs/api-key';
+import type { ApiKeyActionResult, ApiKeyIntent } from '@car-can-collector/domain/api-key';
 import type { ApiKeyView } from '@car-can-collector/trpc';
 
 export function ApiKeyDeleteConfirm({ apiKey, onDone }: { apiKey: ApiKeyView; onDone: () => void }) {
@@ -33,7 +33,12 @@ export function ApiKeyDeleteConfirm({ apiKey, onDone }: { apiKey: ApiKeyView; on
           취소
         </Button>
         <Button isPending={fetcher.state !== 'idle'} onPress={handleDelete} variant="danger">
-          삭제
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              삭제
+            </>
+          )}
         </Button>
       </AlertDialog.Footer>
     </>

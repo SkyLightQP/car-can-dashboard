@@ -1,9 +1,6 @@
+import { ACCEL_GAUGE_MAX_PCT, BRAKE_GAUGE_MAX_BAR, SPEED_GAUGE_MAX_KPH } from '@car-can-collector/domain/drive-replay';
 import { cn } from '@/libs/utils';
 import type { DriveReplayPoint } from '@car-can-collector/trpc';
-
-const SPEED_MAX_KPH = 160;
-const ACCEL_MAX_PCT = 100;
-const BRAKE_MAX_BAR = 80;
 
 interface GaugeBarProps {
   label: string;
@@ -20,7 +17,7 @@ function GaugeBar({ label, value, max, valueText, fillClass }: GaugeBarProps) {
     <div className="flex flex-col gap-[5px] sm:gap-1.5">
       <div className="flex justify-between text-xs text-[var(--muted)] sm:text-[13px]">
         <span>{label}</span>
-        <span className="font-semibold text-[var(--foreground)] tabular-nums">{valueText}</span>
+        <span className="font-semibold whitespace-nowrap text-[var(--foreground)] tabular-nums">{valueText}</span>
       </div>
       <div
         aria-label={label}
@@ -55,21 +52,21 @@ export function ReplayGauges({ point, clock }: { point: DriveReplayPoint; clock:
         <GaugeBar
           fillClass="bg-[var(--success)]"
           label="악셀"
-          max={ACCEL_MAX_PCT}
+          max={ACCEL_GAUGE_MAX_PCT}
           value={point.accelPct}
           valueText={`${point.accelPct.toFixed(0)}%`}
         />
         <GaugeBar
           fillClass="bg-[var(--danger)]"
           label="브레이크"
-          max={BRAKE_MAX_BAR}
+          max={BRAKE_GAUGE_MAX_BAR}
           value={point.brakeBar}
           valueText={`${point.brakeBar.toFixed(1)} bar`}
         />
         <GaugeBar
           fillClass="bg-[var(--accent)]"
-          label={`속도 (최대 ${SPEED_MAX_KPH})`}
-          max={SPEED_MAX_KPH}
+          label={`속도 (최대 ${SPEED_GAUGE_MAX_KPH})`}
+          max={SPEED_GAUGE_MAX_KPH}
           value={point.speedKph}
           valueText={`${speed} km/h`}
         />

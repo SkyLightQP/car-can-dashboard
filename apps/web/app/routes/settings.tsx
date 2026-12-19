@@ -7,12 +7,12 @@ import { MaintenanceScheduleSettings } from '@/components/MaintenanceScheduleSet
 import { OAuthConnectionSettings } from '@/components/OAuthConnectionSettings';
 import { PageHeader } from '@/components/PageHeader';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { type ApiKeyIntent, isApiKeyIntent } from '@/libs/api-key';
+import { type ApiKeyIntent, isApiKeyIntent } from '@car-can-collector/domain/api-key';
 import { runApiKeyIntent } from '@/libs/api-key-actions.server';
 import { collectorContext } from '@/libs/collector-client.server';
-import { type MaintenanceIntent, sortByMaintenanceType } from '@/libs/maintenance';
+import { type MaintenanceIntent, sortByMaintenanceType } from '@car-can-collector/domain/maintenance';
 import { runMaintenanceIntent } from '@/libs/maintenance-actions.server';
-import { isOAuthConnectionIntent, type OAuthConnectionIntent } from '@/libs/oauth-connection';
+import { isOAuthConnectionIntent, type OAuthConnectionIntent } from '@car-can-collector/domain/oauth-connection';
 import { runOAuthConnectionIntent } from '@/libs/oauth-connection-actions.server';
 
 import type { Route } from './+types/settings';
