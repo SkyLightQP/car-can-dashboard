@@ -3,11 +3,23 @@ export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-export function kstDateRangeEndingToday(days: number): { from: string; to: string } {
-  const todayKst = new Date(Date.now() + KST_OFFSET_MINUTES * 60_000);
-  const firstDayKst = new Date(todayKst.getTime() - (days - 1) * DAY_MS);
+export function isIsoDate(value: string): boolean {
+  if (!ISO_DATE_PATTERN.test(value)) return false;
+  const time = Date.parse(`${value}T00:00:00Z`);
+  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value;
+}
 
-  return { from: firstDayKst.toISOString().slice(0, 10), to: todayKst.toISOString().slice(0, 10) };
+export function kstToday(): string {
+  return new Date(Date.now() + KST_OFFSET_MINUTES * 60_000).toISOString().slice(0, 10);
+}
+
+export function dateRangeEndingOn(lastDate: string, days: number): { from: string; to: string } {
+  const firstDayTime = Date.parse(`${lastDate}T00:00:00Z`) - (days - 1) * DAY_MS;
+  return { from: new Date(firstDayTime).toISOString().slice(0, 10), to: lastDate };
+}
+
+export function kstDateRangeEndingToday(days: number): { from: string; to: string } {
+  return dateRangeEndingOn(kstToday(), days);
 }
 
 /**

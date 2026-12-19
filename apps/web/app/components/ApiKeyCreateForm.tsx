@@ -1,4 +1,4 @@
-import { Button, FieldError, Input, Label, Modal, TextField } from '@heroui/react';
+import { Button, FieldError, Input, Label, Modal, Spinner, TextField } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
@@ -51,7 +51,12 @@ export function ApiKeyCreateForm({ onDone }: { onDone: () => void }) {
           취소
         </Button>
         <Button isPending={fetcher.state !== 'idle'} onPress={handleSubmit} variant="primary">
-          생성
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              생성
+            </>
+          )}
         </Button>
       </Modal.Footer>
     </>

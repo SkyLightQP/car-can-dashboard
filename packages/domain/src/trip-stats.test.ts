@@ -155,6 +155,14 @@ describe('olderDailyTripRange', () => {
     expect(olderDailyTripRange('2025-01-01')).toBeNull();
   });
 
+  it('기준일이 올바른 날짜가 아니면 예외 없이 불러올 범위가 없다', () => {
+    todayInKst('2026-12-16');
+
+    expect(olderDailyTripRange('not-a-date')).toBeNull();
+    expect(olderDailyTripRange('2026-12-32')).toBeNull();
+    expect(olderDailyTripRange('')).toBeNull();
+  });
+
   it('365일 상한은 한국 시간 날짜를 기준으로 정한다', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-15T14:59:59.999Z'));

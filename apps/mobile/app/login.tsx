@@ -1,10 +1,11 @@
 import { signInErrorMessages, validateEmail, validatePassword } from '@car-can-collector/domain/sign-in';
 import { Redirect } from 'expo-router';
-import { Button, Card, cn, FieldError, Input, TextField } from 'heroui-native';
+import { Card, cn, FieldError, Input, TextField } from 'heroui-native';
 import { type ComponentPropsWithRef, useRef, useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, Text, type TextInputInstance, View } from 'react-native';
 
 import { useSession } from '@/auth/session';
+import { PendingButton } from '@/components/PendingButton';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 type FieldName = 'email' | 'password';
@@ -126,9 +127,14 @@ export default function LoginScreen() {
                     {submitError}
                   </Text>
                 ) : null}
-                <Button className="mt-2 w-full" isDisabled={isPending} onPress={() => void submit()} variant="primary">
+                <PendingButton
+                  className="mt-2 w-full"
+                  isPending={isPending}
+                  onPress={() => void submit()}
+                  variant="primary"
+                >
                   로그인
-                </Button>
+                </PendingButton>
               </View>
             </Card.Body>
           </Card>

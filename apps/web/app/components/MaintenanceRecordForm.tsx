@@ -7,6 +7,7 @@ import {
   Modal,
   NumberField,
   Select,
+  Spinner,
   TextArea,
   TextField,
 } from '@heroui/react';
@@ -168,7 +169,12 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, onDone }: Mai
           취소
         </Button>
         <Button isPending={isSubmitting} onPress={handleSubmit} variant="primary">
-          {record ? '저장' : '추가'}
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              {record ? '저장' : '추가'}
+            </>
+          )}
         </Button>
       </Modal.Footer>
     </>

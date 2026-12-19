@@ -1,4 +1,4 @@
-import { Button, Card, FieldError, Form, Input, Label, TextField } from '@heroui/react';
+import { Button, Card, FieldError, Form, Input, Label, Spinner, TextField } from '@heroui/react';
 import type { SyntheticEvent } from 'react';
 import { redirect, useFetcher } from 'react-router';
 
@@ -68,7 +68,12 @@ export default function Login() {
               </p>
             ) : null}
             <Button className="mt-2 w-full" isPending={fetcher.state !== 'idle'} type="submit" variant="primary">
-              로그인
+              {({ isPending }) => (
+                <>
+                  {isPending ? <Spinner color="current" size="sm" /> : null}
+                  로그인
+                </>
+              )}
             </Button>
           </Form>
         </Card.Content>

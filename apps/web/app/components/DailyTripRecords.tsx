@@ -39,7 +39,7 @@ function ReplayButton({ trip, isSelected, className, onReplay }: ReplayButtonPro
 const headingClass = 'px-4 pt-4 pb-1 text-[15px] font-semibold md:px-5 md:pt-5 md:pb-2';
 const headerCellClass = 'px-5 py-2.5 font-medium';
 const SKELETON_ROWS = 7;
-const bodyCellClass = 'px-5 py-2.5 tabular-nums';
+const bodyCellClass = 'px-5 py-2.5 whitespace-nowrap tabular-nums';
 
 export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecordsProps) {
   const fetcher = useFetcher<typeof loader>();
@@ -143,9 +143,9 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
               {hasDrive ? (
                 <>
                   <div className="flex shrink-0 flex-col items-end">
-                    <span className="text-[15px] font-semibold tabular-nums">{`${trip.distanceKm.toFixed(1)} km`}</span>
+                    <span className="text-[15px] font-semibold whitespace-nowrap tabular-nums">{`${trip.distanceKm.toFixed(1)} km`}</span>
                     {trip.fuelEconomyKmPerL === undefined ? null : (
-                      <span className="text-xs text-[var(--muted)] tabular-nums">{`${trip.fuelEconomyKmPerL.toFixed(1)} km/L`}</span>
+                      <span className="text-xs whitespace-nowrap text-[var(--muted)] tabular-nums">{`${trip.fuelEconomyKmPerL.toFixed(1)} km/L`}</span>
                     )}
                   </div>
                   <ReplayButton

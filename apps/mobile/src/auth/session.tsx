@@ -11,7 +11,7 @@ export type Session = { status: 'signedOut' } | { status: 'signedIn'; token: str
 interface SessionContextValue {
   session: Session;
   signIn: (email: string, password: string) => Promise<SignInFailureReason | null>;
-  signOut: () => Promise<void>;
+  signOut: () => void;
   expireSession: (token: string) => void;
 }
 
@@ -42,10 +42,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return null;
   }, []);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(() => {
     if (!signedInToken) return;
-    await requestSignOut(signedInToken);
     expireSession(signedInToken);
+    void requestSignOut(signedInToken);
   }, [signedInToken, expireSession]);
 
   useEffect(() => {

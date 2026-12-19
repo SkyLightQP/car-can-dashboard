@@ -1,4 +1,4 @@
-import { Button, FieldError, Label, NumberField, Switch } from '@heroui/react';
+import { Button, FieldError, Label, NumberField, Spinner, Switch } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
@@ -78,7 +78,12 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
           onPress={handleSave}
           variant="outline"
         >
-          저장
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              저장
+            </>
+          )}
         </Button>
       </div>
       {result && !result.ok ? (

@@ -1,4 +1,4 @@
-import { AlertDialog, Button } from '@heroui/react';
+import { AlertDialog, Button, Spinner } from '@heroui/react';
 import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
@@ -43,7 +43,12 @@ export function OAuthConnectionRevokeConfirm({
           닫기
         </Button>
         <Button isPending={fetcher.state !== 'idle'} onPress={handleRevoke} variant="danger">
-          권한 취소
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              권한 취소
+            </>
+          )}
         </Button>
       </AlertDialog.Footer>
     </>

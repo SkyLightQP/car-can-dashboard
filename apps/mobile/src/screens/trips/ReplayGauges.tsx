@@ -1,13 +1,13 @@
 import {
   ACCEL_GAUGE_MAX_PCT,
   BRAKE_GAUGE_MAX_BAR,
-  sampleReplay,
+  type ReplayFrame,
   SPEED_GAUGE_MAX_KPH,
 } from '@car-can-collector/domain/drive-replay';
-import type { DriveReplay, DriveReplayPoint } from '@car-can-collector/trpc';
+import type { DriveReplayPoint } from '@car-can-collector/trpc';
 import { cn } from 'heroui-native';
 import { Text, View } from 'react-native';
-import Animated, { type SharedValue, useAnimatedStyle, useDerivedValue } from 'react-native-reanimated';
+import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, G, Path } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
@@ -32,16 +32,16 @@ interface GaugeBarProps {
   label: string;
   metric: GaugeMetric;
   point: DriveReplayPoint;
-  livePoint: SharedValue<DriveReplayPoint>;
+  liveFrame: SharedValue<ReplayFrame | null>;
   max: number;
   valueText: string;
   fillClass: string;
 }
 
-function GaugeBar({ label, metric, point, livePoint, max, valueText, fillClass }: GaugeBarProps) {
+function GaugeBar({ label, metric, point, liveFrame, max, valueText, fillClass }: GaugeBarProps) {
   const meterValue = Math.min(Math.max(point[metric], 0), max);
   const fillStyle = useAnimatedStyle(() => ({
-    width: `${(Math.min(Math.max(livePoint.get()[metric], 0), max) / max) * 100}%`,
+    width: `${(Math.min(Math.max(liveFrame.get()?.point[metric] ?? 0, 0), max) / max) * 100}%`,
   }));
 
   return (
@@ -63,17 +63,17 @@ function GaugeBar({ label, metric, point, livePoint, max, valueText, fillClass }
 }
 
 interface ReplayGaugesProps {
-  sessions: DriveReplay;
-  playheadMs: SharedValue<number>;
+  liveFrame: SharedValue<ReplayFrame | null>;
   point: DriveReplayPoint;
   clock: string;
 }
 
-export function ReplayGauges({ sessions, playheadMs, point, clock }: ReplayGaugesProps) {
+export function ReplayGauges({ liveFrame, point, clock }: ReplayGaugesProps) {
   const [foreground, accent] = useCSSVariable(['--foreground', '--accent']).map(String);
   const readings = gaugeReadingsOf(point);
-  const livePoint = useDerivedValue(() => sampleReplay(sessions, playheadMs.get()).point);
-  const steeringStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${livePoint.get().steeringDeg}deg` }] }));
+  const steeringStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${liveFrame.get()?.point.steeringDeg ?? 0}deg` }],
+  }));
 
   return (
     <View className="flex-col gap-3.5 px-4 pt-5 pb-2">
@@ -117,7 +117,7 @@ export function ReplayGauges({ sessions, playheadMs, point, clock }: ReplayGauge
         <GaugeBar
           fillClass="bg-[var(--success)]"
           label="악셀"
-          livePoint={livePoint}
+          liveFrame={liveFrame}
           max={ACCEL_GAUGE_MAX_PCT}
           metric="accelPct"
           point={point}
@@ -126,7 +126,7 @@ export function ReplayGauges({ sessions, playheadMs, point, clock }: ReplayGauge
         <GaugeBar
           fillClass="bg-[var(--danger)]"
           label="브레이크"
-          livePoint={livePoint}
+          liveFrame={liveFrame}
           max={BRAKE_GAUGE_MAX_BAR}
           metric="brakeBar"
           point={point}
@@ -135,7 +135,7 @@ export function ReplayGauges({ sessions, playheadMs, point, clock }: ReplayGauge
         <GaugeBar
           fillClass="bg-[var(--accent)]"
           label={`속도 (최대 ${SPEED_GAUGE_MAX_KPH})`}
-          livePoint={livePoint}
+          liveFrame={liveFrame}
           max={SPEED_GAUGE_MAX_KPH}
           metric="speedKph"
           point={point}

@@ -17,7 +17,7 @@ function GaugeBar({ label, value, max, valueText, fillClass }: GaugeBarProps) {
     <div className="flex flex-col gap-[5px] sm:gap-1.5">
       <div className="flex justify-between text-xs text-[var(--muted)] sm:text-[13px]">
         <span>{label}</span>
-        <span className="font-semibold text-[var(--foreground)] tabular-nums">{valueText}</span>
+        <span className="font-semibold whitespace-nowrap text-[var(--foreground)] tabular-nums">{valueText}</span>
       </div>
       <div
         aria-label={label}

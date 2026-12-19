@@ -5,6 +5,7 @@ import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { DangerIcon } from '@/components/Icons';
+import { PendingButton } from '@/components/PendingButton';
 import { SettingsDialog } from '@/screens/settings/SettingsDialog';
 
 interface DangerConfirmDialogProps {
@@ -59,9 +60,9 @@ export function DangerConfirmDialog({
           <Button onPress={close} variant="tertiary">
             {cancelLabel}
           </Button>
-          <Button onPress={confirm} variant="danger">
+          <PendingButton isPending={confirmation.isPending} onPress={confirm} variant="danger">
             {actionLabel}
-          </Button>
+          </PendingButton>
         </View>
       </SettingsDialog>
     </>

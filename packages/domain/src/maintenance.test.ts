@@ -167,6 +167,15 @@ describe('checkMaintenanceRecordDraft', () => {
     expect(checkMaintenanceRecordDraft(recordDraft({ odometerKm: NaN })).fields).toBeNull();
   });
 
+  it('정비 일자가 연도-월-일 형식의 실제 날짜가 아니면 잘못된 것으로 표시하고 전송값이 없다', () => {
+    for (const performedOn of ['2026.12.20', '20261220', '2026-2-3', '2026-02-30']) {
+      const result = checkMaintenanceRecordDraft(recordDraft({ performedOn }));
+
+      expect(result.invalid.performedOn).toBe(true);
+      expect(result.fields).toBeNull();
+    }
+  });
+
   it('비어 있는 항목만 잘못된 것으로 표시한다', () => {
     const result = checkMaintenanceRecordDraft(recordDraft({ type: null, performedOn: '  ', odometerKm: NaN }));
 

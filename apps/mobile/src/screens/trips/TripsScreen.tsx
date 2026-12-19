@@ -1,4 +1,4 @@
-import { formatMonthDay, ISO_DATE_PATTERN, kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
+import { dateRangeEndingOn, formatMonthDay, ISO_DATE_PATTERN } from '@car-can-collector/domain/datetime';
 import {
   COMPARISON_DAYS,
   formatOneDecimal,
@@ -12,13 +12,13 @@ import {
 } from '@car-can-collector/domain/trip-stats';
 import type { DailyTrip, WeeklyPoint } from '@car-can-collector/domain/types/dashboard';
 import { useQuery } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { useIsFocused, useLocalSearchParams } from 'expo-router';
 import { Card, cn, Skeleton } from 'heroui-native';
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
 import { type ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTRPC } from '@/api/collector-query';
+import { useKstToday, useTRPC } from '@/api/collector-query';
 import { CardHeading } from '@/components/CardHeading';
 import { ChartCard } from '@/components/ChartCard';
 import { PeakBarChart } from '@/components/charts/PeakBarChart';
@@ -117,15 +117,21 @@ export function TripsScreen() {
   const replaySectionRef = useRef<ComponentRef<typeof View>>(null);
   const safeAreaInsets = useSafeAreaInsets();
   const { replay } = useLocalSearchParams<{ replay?: string }>();
-  const comparisonRange = kstDateRangeEndingToday(COMPARISON_DAYS);
-  const recentRange = kstDateRangeEndingToday(RECENT_DAYS);
-  const today = comparisonRange.to;
-  const initialReplayDate = replay && ISO_DATE_PATTERN.test(replay) ? replay : today;
+  const isFocused = useIsFocused();
+  const today = useKstToday();
+  const comparisonRange = dateRangeEndingOn(today, COMPARISON_DAYS);
+  const recentRange = dateRangeEndingOn(today, RECENT_DAYS);
+  const replayParam = replay && ISO_DATE_PATTERN.test(replay) ? replay : null;
+  const initialReplayDate = replayParam ?? today;
   const [replayDate, setReplayDate] = useState(initialReplayDate);
   const [syncedReplayDate, setSyncedReplayDate] = useState(initialReplayDate);
-  const scrolledReplayParam = useRef(initialReplayDate);
-  const dailyTrips = useQuery(trpc.trips.daily.queryOptions(comparisonRange, { select: toDailyTripPoints }));
-  const weeklyTrend = useQuery(trpc.trips.weekly.queryOptions({ weeks: RECENT_WEEKS }, { select: toWeeklyPoints }));
+  const scrolledReplayParam = useRef(replayParam);
+  const dailyTrips = useQuery(
+    trpc.trips.daily.queryOptions(comparisonRange, { select: toDailyTripPoints, enabled: isFocused })
+  );
+  const weeklyTrend = useQuery(
+    trpc.trips.weekly.queryOptions({ weeks: RECENT_WEEKS }, { select: toWeeklyPoints, enabled: isFocused })
+  );
 
   if (syncedReplayDate !== initialReplayDate) {
     setSyncedReplayDate(initialReplayDate);
@@ -141,10 +147,10 @@ export function TripsScreen() {
   }, [safeAreaInsets.top]);
 
   useEffect(() => {
-    if (scrolledReplayParam.current === initialReplayDate) return;
-    scrolledReplayParam.current = initialReplayDate;
-    scrollToReplay();
-  }, [initialReplayDate, scrollToReplay]);
+    if (scrolledReplayParam.current === replayParam) return;
+    scrolledReplayParam.current = replayParam;
+    if (replayParam) scrollToReplay();
+  }, [replayParam, scrollToReplay]);
 
   if (dailyTrips.isError || weeklyTrend.isError) {
     return (

@@ -1,5 +1,6 @@
 import { toMaintenanceAlerts } from '@car-can-collector/domain/maintenance';
 import { useQuery } from '@tanstack/react-query';
+import { useIsFocused } from 'expo-router';
 import { Button, Card, Skeleton } from 'heroui-native';
 import { Text, View } from 'react-native';
 
@@ -26,8 +27,9 @@ export function MaintenanceScreen() {
 
 function MaintenanceSections() {
   const trpc = useTRPC();
-  const alertsQuery = useQuery(trpc.maintenance.alerts.queryOptions());
-  const recordsQuery = useQuery(trpc.maintenance.records.list.queryOptions());
+  const isFocused = useIsFocused();
+  const alertsQuery = useQuery(trpc.maintenance.alerts.queryOptions(undefined, { enabled: isFocused }));
+  const recordsQuery = useQuery(trpc.maintenance.records.list.queryOptions(undefined, { enabled: isFocused }));
 
   if (!alertsQuery.data || !recordsQuery.data) {
     return alertsQuery.isError || recordsQuery.isError ? <DataLoadError /> : <MaintenanceSkeleton />;

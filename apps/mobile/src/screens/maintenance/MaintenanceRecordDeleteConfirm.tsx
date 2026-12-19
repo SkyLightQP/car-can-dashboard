@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { DangerIcon } from '@/components/Icons';
+import { PendingButton } from '@/components/PendingButton';
 import type { MaintenanceIntentMutation } from '@/screens/maintenance/maintenance-actions';
 
 interface MaintenanceRecordDeleteConfirmProps {
@@ -40,9 +41,9 @@ export function MaintenanceRecordDeleteConfirm({ record, deleteRecord, onDone }:
         <Button onPress={onDone} variant="tertiary">
           취소
         </Button>
-        <Button onPress={handleDelete} variant="danger">
+        <PendingButton isPending={deleteRecord.isPending} onPress={handleDelete} variant="danger">
           삭제
-        </Button>
+        </PendingButton>
       </View>
     </>
   );

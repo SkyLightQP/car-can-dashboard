@@ -7,7 +7,7 @@ import type {
   UpdateMaintenanceRecordInput,
   UpdateMaintenanceScheduleInput,
 } from '@car-can-collector/trpc';
-import { formatMonthDay } from './datetime';
+import { formatMonthDay, isIsoDate } from './datetime';
 import { compareByStatus } from './status';
 import type { MaintenanceAlert, StatusLevel } from './types/dashboard';
 
@@ -152,7 +152,7 @@ export function checkMaintenanceRecordDraft(draft: MaintenanceRecordDraft): {
   const invalid = {
     type: !draft.type,
     item: !draft.item.trim(),
-    performedOn: !draft.performedOn.trim(),
+    performedOn: !isIsoDate(draft.performedOn.trim()),
     odometerKm: Number.isNaN(draft.odometerKm),
   };
   if (!draft.type || invalid.item || invalid.performedOn || invalid.odometerKm) {

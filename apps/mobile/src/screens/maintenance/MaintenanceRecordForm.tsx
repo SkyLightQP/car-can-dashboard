@@ -1,4 +1,4 @@
-import { kstDateRangeEndingToday } from '@car-can-collector/domain/datetime';
+import { kstToday } from '@car-can-collector/domain/datetime';
 import {
   checkMaintenanceRecordDraft,
   type MaintenanceIntent,
@@ -14,6 +14,8 @@ import { ScrollView, Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
+import { NumberInput } from '@/components/NumberInput';
+import { PendingButton } from '@/components/PendingButton';
 import type { MaintenanceIntentMutation } from '@/screens/maintenance/maintenance-actions';
 
 interface MaintenanceRecordFormProps {
@@ -34,11 +36,17 @@ function initialForm(
   return {
     type: null,
     item: '',
-    performedOn: kstDateRangeEndingToday(1).to,
+    performedOn: kstToday(),
     odometerKm: defaultOdometerKm ?? NaN,
     costKrw: NaN,
     note: '',
   };
+}
+
+function performedOnErrorOf(performedOn: string): string {
+  return performedOn.trim()
+    ? '정비 일자를 연도-월-일(2026-01-31) 형식으로 입력해 주세요.'
+    : '정비 일자를 입력해 주세요.';
 }
 
 function fieldInputClassName(isInvalid: boolean, className: string): string {
@@ -131,7 +139,7 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, saveRecord, o
               value={form.item}
             />
           </FormField>
-          <FormField error={isDateInvalid ? '정비 일자를 입력해 주세요.' : null} isRequired label="정비 일자">
+          <FormField error={isDateInvalid ? performedOnErrorOf(form.performedOn) : null} isRequired label="정비 일자">
             <Input
               className={fieldInputClassName(isDateInvalid, 'h-10.5')}
               onChangeText={update('performedOn')}
@@ -145,16 +153,16 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, saveRecord, o
             label="주행거리 (km)"
           >
             <NumberInput
-              isInvalid={isOdometerInvalid}
-              onChange={updateNumber('odometerKm')}
+              className={fieldInputClassName(isOdometerInvalid, 'h-9')}
+              onChangeValue={updateNumber('odometerKm')}
               placeholder="48213"
               value={form.odometerKm}
             />
           </FormField>
           <FormField error={null} label="비용 (원)">
             <NumberInput
-              isInvalid={false}
-              onChange={updateNumber('costKrw')}
+              className={fieldInputClassName(false, 'h-9')}
+              onChangeValue={updateNumber('costKrw')}
               placeholder="92000"
               value={form.costKrw}
             />
@@ -178,9 +186,9 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, saveRecord, o
         <Button onPress={onDone} variant="tertiary">
           취소
         </Button>
-        <Button onPress={handleSubmit} variant="primary">
+        <PendingButton isPending={saveRecord.isPending} onPress={handleSubmit} variant="primary">
           {record ? '저장' : '추가'}
-        </Button>
+        </PendingButton>
       </View>
     </>
   );
@@ -207,41 +215,5 @@ function FormField({ label, isRequired, error, children }: FormFieldProps) {
         {error}
       </FieldError>
     </TextField>
-  );
-}
-
-interface NumberInputProps {
-  value: number;
-  onChange: (value: number) => void;
-  placeholder: string;
-  isInvalid: boolean;
-}
-
-function formatNumber(value: number): string {
-  return Number.isNaN(value) ? '' : value.toLocaleString('ko-KR');
-}
-
-function parseNumber(text: string): number {
-  const digits = text.replaceAll(',', '').trim();
-  return digits === '' ? NaN : Number(digits);
-}
-
-function NumberInput({ value, onChange, placeholder, isInvalid }: NumberInputProps) {
-  const [text, setText] = useState(() => formatNumber(value));
-
-  const changeText = (next: string) => {
-    setText(next);
-    onChange(parseNumber(next));
-  };
-
-  return (
-    <Input
-      className={fieldInputClassName(isInvalid, 'h-9')}
-      keyboardType="number-pad"
-      onBlur={() => setText(formatNumber(value))}
-      onChangeText={changeText}
-      placeholder={placeholder}
-      value={text}
-    />
   );
 }

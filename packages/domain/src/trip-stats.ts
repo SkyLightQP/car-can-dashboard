@@ -1,5 +1,5 @@
 import type { DailyTrips, WeeklyTrips } from '@car-can-collector/trpc';
-import { DAY_MS, kstDateRangeEndingToday } from './datetime';
+import { DAY_MS, isIsoDate, kstDateRangeEndingToday } from './datetime';
 import type { DailyTrip, WeeklyPoint, WeeklySummary } from './types/dashboard';
 
 const DAYS_PER_WEEK = 7;
@@ -95,6 +95,7 @@ export function uniqueNewestFirst(trips: DailyTrip[]): DailyTrip[] {
 }
 
 export function olderDailyTripRange(before: string): { from: string; to: string; hasMore: boolean } | null {
+  if (!isIsoDate(before)) return null;
   const oldestAllowedTime = Date.parse(`${kstDateRangeEndingToday(MAX_HISTORY_DAYS).from}T00:00:00Z`);
   const toTime = Date.parse(`${before}T00:00:00Z`) - DAY_MS;
   const fromTime = Math.max(toTime - (DAILY_TRIP_PAGE_DAYS - 1) * DAY_MS, oldestAllowedTime);

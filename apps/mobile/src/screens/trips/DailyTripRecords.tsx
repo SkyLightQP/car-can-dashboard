@@ -114,8 +114,9 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
             </Text>
           ) : null}
           <Button
-            accessibilityState={{ busy: isLoadingMore }}
-            className={cn('h-12 w-full gap-1.5 rounded-none rounded-b-2xl', isLoadingMore && 'pointer-events-none')}
+            accessibilityState={{ busy: isLoadingMore, disabled: isLoadingMore }}
+            className="h-12 w-full gap-1.5 rounded-none rounded-b-2xl"
+            isDisabled={isLoadingMore}
             onPress={() => olderTripsLoad.mutate(oldestShownDate)}
             variant="ghost"
           >

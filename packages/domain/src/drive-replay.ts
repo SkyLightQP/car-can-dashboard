@@ -4,6 +4,11 @@ export const REPLAY_SPEEDS = [1, 4, 16] as const;
 
 export type ReplaySpeed = (typeof REPLAY_SPEEDS)[number];
 
+export interface ReplayFrame {
+  sessionIndex: number;
+  point: DriveReplayPoint;
+}
+
 const MIN_SESSION_MS = 1000;
 const MINUTE_MS = 60_000;
 
@@ -21,10 +26,7 @@ export function replayTotalMs(sessions: DriveReplay): number {
   return sessions.reduce((sum, session) => sum + replayDurationMs(session), 0);
 }
 
-export function sampleReplay(
-  sessions: DriveReplay,
-  positionMs: number
-): { sessionIndex: number; point: DriveReplayPoint } {
+export function sampleReplay(sessions: DriveReplay, positionMs: number): ReplayFrame {
   'worklet';
   let remainingMs = Math.min(Math.max(positionMs, 0), replayTotalMs(sessions));
   let sessionIndex = 0;

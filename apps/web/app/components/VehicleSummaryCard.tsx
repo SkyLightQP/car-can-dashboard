@@ -47,7 +47,7 @@ export function VehicleSummaryCard({
         <div className="flex flex-col gap-0.5 lg:gap-1">
           <span className="text-xs tracking-[0.08em] text-[var(--muted)]">총 주행거리</span>
           <div className="flex items-baseline gap-1.5 lg:gap-2">
-            <span className="text-[44px] leading-[1.05] font-semibold tracking-[-0.04em] tabular-nums lg:text-[60px]">
+            <span className="text-[44px] leading-[1.05] font-semibold tracking-[-0.04em] whitespace-nowrap tabular-nums lg:text-[60px]">
               {roundedOdometerKm === null ? '-' : roundedOdometerKm.toLocaleString('ko-KR')}
             </span>
             <span className="text-base text-[var(--muted)] lg:text-lg">km</span>
@@ -79,7 +79,7 @@ export function VehicleSummaryCard({
         <StatusRow term="시동">{engineStateText(engineOn)}</StatusRow>
         <StatusRow term="배터리">
           {battery ? (
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               {battery.voltage.toFixed(1)} V
               <Chip color={statusChipColor(battery.status)} size="sm" variant="soft">
                 <Chip.Label>{statusLabel(battery.status)}</Chip.Label>

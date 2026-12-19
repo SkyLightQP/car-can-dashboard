@@ -13,7 +13,7 @@ export function TireDeviationCard({ tire }: { tire: TireReading }) {
         {tire.label}
         <TireStatusText status={tire.status} />
       </span>
-      <span className="text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] tabular-nums sm:text-4xl">
+      <span className="text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] whitespace-nowrap tabular-nums sm:text-4xl">
         {tire.pressurePsi === null ? '-' : tire.pressurePsi.toFixed(1)}
         <span className="text-xs font-normal tracking-normal text-[var(--muted)] sm:text-[13px]"> psi</span>
       </span>

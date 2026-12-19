@@ -4,13 +4,14 @@ import { KeyboardAvoidingView } from 'react-native';
 
 interface SettingsDialogProps {
   isOpen: boolean;
+  isDismissable?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
-export function SettingsDialog({ isOpen, onClose, children }: SettingsDialogProps) {
+export function SettingsDialog({ isOpen, isDismissable = true, onClose, children }: SettingsDialogProps) {
   const closeWhenDismissed = (open: boolean) => {
-    if (!open) onClose();
+    if (!open && isDismissable) onClose();
   };
 
   return (

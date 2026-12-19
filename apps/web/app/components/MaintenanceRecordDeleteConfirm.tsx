@@ -1,4 +1,4 @@
-import { AlertDialog, Button } from '@heroui/react';
+import { AlertDialog, Button, Spinner } from '@heroui/react';
 import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
@@ -41,7 +41,12 @@ export function MaintenanceRecordDeleteConfirm({
           취소
         </Button>
         <Button isPending={fetcher.state !== 'idle'} onPress={handleDelete} variant="danger">
-          삭제
+          {({ isPending }) => (
+            <>
+              {isPending ? <Spinner color="current" size="sm" /> : null}
+              삭제
+            </>
+          )}
         </Button>
       </AlertDialog.Footer>
     </>

@@ -8,6 +8,7 @@ import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { useTRPC } from '@/api/collector-query';
+import { PendingButton } from '@/components/PendingButton';
 import { SettingsDialog } from '@/screens/settings/SettingsDialog';
 
 export function ApiKeyCreateDialog() {
@@ -35,11 +36,16 @@ export function ApiKeyCreateDialog() {
       <Button className="h-10 px-3.5" onPress={() => setIsOpen(true)} variant="tertiary">
         <Button.Label className="text-[13px]">새 키 만들기</Button.Label>
       </Button>
-      <SettingsDialog isOpen={isOpen} onClose={close}>
+      <SettingsDialog isDismissable={!createApiKey.data} isOpen={isOpen} onClose={close}>
         {createApiKey.data ? (
           <ApiKeyReveal created={createApiKey.data} onDone={close} />
         ) : (
-          <ApiKeyCreateForm error={createApiKey.error} onCancel={close} onSubmit={submit} />
+          <ApiKeyCreateForm
+            error={createApiKey.error}
+            isPending={createApiKey.isPending}
+            onCancel={close}
+            onSubmit={submit}
+          />
         )}
       </SettingsDialog>
     </>
@@ -48,11 +54,12 @@ export function ApiKeyCreateDialog() {
 
 interface ApiKeyCreateFormProps {
   error: unknown;
+  isPending: boolean;
   onCancel: () => void;
   onSubmit: (name: string) => void;
 }
 
-function ApiKeyCreateForm({ error, onCancel, onSubmit }: ApiKeyCreateFormProps) {
+function ApiKeyCreateForm({ error, isPending, onCancel, onSubmit }: ApiKeyCreateFormProps) {
   const [name, setName] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const isNameInvalid = submitted && !name.trim();
@@ -94,9 +101,9 @@ function ApiKeyCreateForm({ error, onCancel, onSubmit }: ApiKeyCreateFormProps) 
         <Button onPress={onCancel} variant="tertiary">
           취소
         </Button>
-        <Button onPress={submit} variant="primary">
+        <PendingButton isPending={isPending} onPress={submit} variant="primary">
           생성
-        </Button>
+        </PendingButton>
       </View>
     </>
   );

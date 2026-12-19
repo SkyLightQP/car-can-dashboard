@@ -1,14 +1,14 @@
 import { checkMaintenanceScheduleDraft, maintenanceTypeLabels } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceScheduleView } from '@car-can-collector/trpc';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Button, cn, FieldError, Input, Switch, TextField } from 'heroui-native';
+import { cn, FieldError, Switch, TextField } from 'heroui-native';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { useTRPC } from '@/api/collector-query';
-
-const KM_INPUT_PATTERN = /^[\d,]*$/;
+import { NumberInput } from '@/components/NumberInput';
+import { PendingButton } from '@/components/PendingButton';
 
 export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceScheduleView }) {
   const trpc = useTRPC();
@@ -58,14 +58,15 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
       </View>
       {isChanged ? (
         <View className="flex-row justify-end">
-          <Button
+          <PendingButton
             className="min-h-11 px-4"
             isDisabled={invalid.intervalKm || invalid.warningKm}
+            isPending={saveSchedule.isPending}
             onPress={save}
             variant="outline"
           >
             저장
-          </Button>
+          </PendingButton>
         </View>
       ) : null}
       {saveSchedule.error ? (
@@ -84,35 +85,20 @@ interface KmFieldProps {
 }
 
 function KmField({ label, km, isInvalid, errorMessage, onChangeKm }: KmFieldProps) {
-  const [text, setText] = useState(formatKmInput(km));
-
-  const changeText = (nextText: string) => {
-    if (!KM_INPUT_PATTERN.test(nextText)) return;
-    setText(nextText);
-    const digits = nextText.replaceAll(',', '');
-    onChangeKm(digits ? Number(digits) : Number.NaN);
-  };
-
   return (
     <TextField className="min-w-0 flex-1 gap-1" isInvalid={isInvalid}>
       <Text className="text-xs font-medium text-[var(--muted)]">{label}</Text>
-      <Input
+      <NumberInput
         className={cn(
           'android:border android:[elevation:0] h-11 min-h-0 py-2 text-base text-field-foreground tabular-nums',
           !isInvalid && 'android:border-field-border'
         )}
-        keyboardType="number-pad"
-        onBlur={() => setText(formatKmInput(km))}
-        onChangeText={changeText}
-        value={text}
+        onChangeValue={onChangeKm}
+        value={km}
       />
       <FieldError className="px-1" classNames={{ text: 'text-xs font-normal' }}>
         {errorMessage}
       </FieldError>
     </TextField>
   );
-}
-
-function formatKmInput(km: number): string {
-  return Number.isNaN(km) ? '' : km.toLocaleString('ko-KR');
 }
