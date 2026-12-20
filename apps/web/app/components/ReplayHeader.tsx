@@ -1,7 +1,8 @@
 import { Button } from '@heroui/react';
 import type { ReactNode } from 'react';
 
-import { PauseIcon, PlayIcon } from '@/components/Icons';
+import { PauseIcon } from '@/components/icons/PauseIcon';
+import { PlayIcon } from '@/components/icons/PlayIcon';
 import { REPLAY_SPEEDS, type ReplaySpeed } from '@car-can-collector/domain/drive-replay';
 import { cn } from '@/libs/utils';
 

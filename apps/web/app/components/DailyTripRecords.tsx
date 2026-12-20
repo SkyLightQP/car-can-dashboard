@@ -1,8 +1,10 @@
-import { Button, Card, Skeleton, Spinner } from '@heroui/react';
+import { Button, Card, Spinner } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
-import { ChevronDownIcon, PlayIcon } from '@/components/Icons';
+import { headingClass } from '@/components/daily-trip-records-heading';
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
+import { ReplayButton } from '@/components/ReplayButton';
 import { formatDrivingMinutes, hasDrivingTime, uniqueNewestFirst } from '@car-can-collector/domain/trip-stats';
 import { cn } from '@/libs/utils';
 import type { loader } from '@/routes/trips.daily';
@@ -14,31 +16,7 @@ interface DailyTripRecordsProps {
   onReplay: (date: string) => void;
 }
 
-interface ReplayButtonProps {
-  trip: DailyTrip;
-  isSelected: boolean;
-  className: string;
-  onReplay: (date: string) => void;
-}
-
-function ReplayButton({ trip, isSelected, className, onReplay }: ReplayButtonProps) {
-  return (
-    <Button
-      aria-label={`${trip.date} 주행 재생`}
-      aria-pressed={isSelected}
-      className={cn('shrink-0 rounded-full', className)}
-      isIconOnly
-      onPress={() => onReplay(trip.date)}
-      variant={isSelected ? 'primary' : 'tertiary'}
-    >
-      <PlayIcon className="size-3.5" fill="currentColor" />
-    </Button>
-  );
-}
-
-const headingClass = 'px-4 pt-4 pb-1 text-[15px] font-semibold md:px-5 md:pt-5 md:pb-2';
 const headerCellClass = 'px-5 py-2.5 font-medium';
-const SKELETON_ROWS = 7;
 const bodyCellClass = 'px-5 py-2.5 whitespace-nowrap tabular-nums';
 
 export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecordsProps) {
@@ -184,26 +162,6 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
           최근 1년 기록을 모두 불러왔습니다
         </p>
       ) : null}
-    </Card>
-  );
-}
-
-export function DailyTripRecordsSkeleton() {
-  return (
-    <Card className="gap-0 p-0">
-      <h2 className={headingClass}>일별 기록</h2>
-      <ul aria-busy aria-label="일별 주행 기록 불러오는 중">
-        {Array.from({ length: SKELETON_ROWS }, (_, row) => (
-          <li
-            className="flex min-h-[52px] items-center gap-4 border-t border-[var(--separator)] px-4 md:px-5"
-            key={row}
-          >
-            <Skeleton className="h-4 w-20 rounded-md" />
-            <Skeleton className="h-4 flex-1 rounded-md" />
-            <Skeleton className="size-9 shrink-0 rounded-full" />
-          </li>
-        ))}
-      </ul>
     </Card>
   );
 }

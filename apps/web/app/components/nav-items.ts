@@ -1,6 +1,10 @@
 import type { ComponentType, SVGProps } from 'react';
 
-import { CarIcon, GridIcon, RouteIcon, SlidersIcon, WrenchIcon } from '@/components/Icons';
+import { CarIcon } from '@/components/icons/CarIcon';
+import { GridIcon } from '@/components/icons/GridIcon';
+import { RouteIcon } from '@/components/icons/RouteIcon';
+import { SlidersIcon } from '@/components/icons/SlidersIcon';
+import { WrenchIcon } from '@/components/icons/WrenchIcon';
 
 interface NavItem {
   to: string;

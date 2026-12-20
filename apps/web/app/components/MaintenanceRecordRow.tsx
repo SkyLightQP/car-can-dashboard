@@ -1,6 +1,6 @@
 import { Button } from '@heroui/react';
 
-import { PencilIcon } from '@/components/Icons';
+import { PencilIcon } from '@/components/icons/PencilIcon';
 import { MaintenanceRecordDeleteDialog } from '@/components/MaintenanceRecordDeleteDialog';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { formatMonthDay } from '@car-can-collector/domain/datetime';

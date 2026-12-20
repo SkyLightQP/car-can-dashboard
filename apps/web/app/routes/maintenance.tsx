@@ -1,7 +1,7 @@
 import { Button } from '@heroui/react';
 
 import { DataLoadError } from '@/components/DataLoadError';
-import { MaintenanceAlertCards } from '@/components/MaintenanceAlertList';
+import { MaintenanceAlertCards } from '@/components/MaintenanceAlertCards';
 import { MaintenanceRecordList } from '@/components/MaintenanceRecordList';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { PageHeader } from '@/components/PageHeader';

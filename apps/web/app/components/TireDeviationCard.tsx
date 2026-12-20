@@ -1,6 +1,7 @@
 import { Card } from '@heroui/react';
 
-import { TireStatusText, tireFillByStatus } from '@/components/TirePressureDiagram';
+import { tireFillByStatus } from '@/components/TirePressureDiagram';
+import { TireStatusText } from '@/components/TireStatusText';
 import type { TireReading } from '@car-can-collector/domain/types/dashboard';
 import { formatPsiDeviation, tireDeviationOf } from '@car-can-collector/domain/vehicle-readings';
 

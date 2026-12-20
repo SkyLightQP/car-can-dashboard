@@ -1,6 +1,6 @@
 import { AlertDialog, Button, useOverlayState } from '@heroui/react';
 
-import { TrashIcon } from '@/components/Icons';
+import { TrashIcon } from '@/components/icons/TrashIcon';
 import { MaintenanceRecordDeleteConfirm } from '@/components/MaintenanceRecordDeleteConfirm';
 import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 

@@ -5,7 +5,7 @@ import { CardHeading } from '@/components/CardHeading';
 import { ChartCard } from '@/components/ChartCard';
 import { PeakBarChart } from '@/components/charts/PeakBarChart';
 import { DataLoadError } from '@/components/DataLoadError';
-import { MaintenanceAlertRows } from '@/components/MaintenanceAlertList';
+import { MaintenanceAlertRows } from '@/components/MaintenanceAlertRows';
 import { StatCard } from '@/components/StatCard';
 import { TodayDriveCard } from '@/components/TodayDriveCard';
 import { VehicleSummaryCard } from '@/components/VehicleSummaryCard';

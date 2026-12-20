@@ -1,6 +1,7 @@
 import { Button, useIsHydrated, useTheme } from '@heroui/react';
 
-import { MoonIcon, SunIcon } from '@/components/Icons';
+import { MoonIcon } from '@/components/icons/MoonIcon';
+import { SunIcon } from '@/components/icons/SunIcon';
 import { themeColorByTheme } from '@/libs/theme-color';
 import { cn } from '@/libs/utils';
 
