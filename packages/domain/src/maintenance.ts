@@ -29,6 +29,8 @@ export interface MaintenanceRecordDraft {
 
 export const ALERT_PREVIEW_COUNT = 3;
 
+export const NO_MAINTENANCE_ALERTS_MESSAGE = '활성화된 정비 알림이 없습니다.';
+
 export type MaintenanceIntent =
   | { intent: 'createRecord'; record: CreateMaintenanceRecordInput }
   | { intent: 'updateRecord'; record: UpdateMaintenanceRecordInput }

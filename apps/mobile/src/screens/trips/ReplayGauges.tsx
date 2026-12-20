@@ -5,15 +5,14 @@ import {
   SPEED_GAUGE_MAX_KPH,
 } from '@car-can-collector/domain/drive-replay';
 import type { DriveReplayPoint } from '@car-can-collector/trpc';
-import { cn } from 'heroui-native';
 import { Text, View } from 'react-native';
 import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, G, Path } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
-const STEERING_WHEEL_SIZE = 84;
+import { GaugeBar } from '@/screens/trips/GaugeBar';
 
-type GaugeMetric = 'accelPct' | 'brakeBar' | 'speedKph';
+const STEERING_WHEEL_SIZE = 84;
 
 export function gaugeReadingsOf(point: DriveReplayPoint) {
   'worklet';
@@ -26,40 +25,6 @@ export function gaugeReadingsOf(point: DriveReplayPoint) {
     brake: `${point.brakeBar.toFixed(1)} bar`,
     speedGauge: `${speed} km/h`,
   };
-}
-
-interface GaugeBarProps {
-  label: string;
-  metric: GaugeMetric;
-  point: DriveReplayPoint;
-  liveFrame: SharedValue<ReplayFrame | null>;
-  max: number;
-  valueText: string;
-  fillClass: string;
-}
-
-function GaugeBar({ label, metric, point, liveFrame, max, valueText, fillClass }: GaugeBarProps) {
-  const meterValue = Math.min(Math.max(point[metric], 0), max);
-  const fillStyle = useAnimatedStyle(() => ({
-    width: `${(Math.min(Math.max(liveFrame.get()?.point[metric] ?? 0, 0), max) / max) * 100}%`,
-  }));
-
-  return (
-    <View className="flex-col gap-[5px]">
-      <View className="flex-row justify-between">
-        <Text className="text-xs font-normal text-[var(--muted)]">{label}</Text>
-        <Text className="text-xs font-semibold text-foreground tabular-nums">{valueText}</Text>
-      </View>
-      <View
-        accessibilityLabel={label}
-        accessibilityRole="progressbar"
-        accessibilityValue={{ min: 0, max, now: meterValue, text: valueText }}
-        className="h-2 overflow-hidden rounded-full bg-[var(--separator)]"
-      >
-        <Animated.View className={cn('h-full rounded-full', fillClass)} style={fillStyle} />
-      </View>
-    </View>
-  );
 }
 
 interface ReplayGaugesProps {

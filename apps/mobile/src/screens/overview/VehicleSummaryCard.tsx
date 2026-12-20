@@ -3,11 +3,11 @@ import type { BatteryReading, MaintenanceAlert, TireReading } from '@car-can-col
 import { engineStateText } from '@car-can-collector/domain/vehicle-readings';
 import { type Href, Link } from 'expo-router';
 import { Button, Card, cn } from 'heroui-native';
-import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import { StatusChip } from '@/components/StatusChip';
 import { MaintenanceRecordModal } from '@/screens/maintenance/MaintenanceRecordModal';
+import { StatusRow } from '@/screens/overview/StatusRow';
 import { TirePressureDiagram } from '@/screens/overview/TirePressureDiagram';
 
 interface VehicleSummaryCardProps {
@@ -20,15 +20,6 @@ interface VehicleSummaryCardProps {
 }
 
 const statusValueClassName = 'shrink text-right text-sm leading-normal font-medium text-foreground tabular-nums';
-
-function StatusRow({ term, children }: { term: string; children: ReactNode }) {
-  return (
-    <View className="flex-row items-center justify-between gap-3 border-t border-[var(--separator)] py-2.5">
-      <Text className="shrink-0 text-sm leading-normal font-normal text-[var(--muted)]">{term}</Text>
-      {children}
-    </View>
-  );
-}
 
 function replayHrefOf(lastDriveDate: string | null): Href {
   return lastDriveDate ? { pathname: '/trips', params: { replay: lastDriveDate } } : '/trips';

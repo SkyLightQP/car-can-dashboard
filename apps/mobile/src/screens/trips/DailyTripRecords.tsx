@@ -1,83 +1,21 @@
-import { formatDrivingMinutes, hasDrivingTime, uniqueNewestFirst } from '@car-can-collector/domain/trip-stats';
+import { uniqueNewestFirst } from '@car-can-collector/domain/trip-stats';
 import type { DailyTrip } from '@car-can-collector/domain/types/dashboard';
 import { useMutation } from '@tanstack/react-query';
-import { Button, Card, cn, Skeleton, Spinner } from 'heroui-native';
+import { Button, Card, Spinner } from 'heroui-native';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
+import { Icon } from '@/components/Icon';
 import { useTRPCClient } from '@/api/collector-query';
-import { ChevronDownIcon, PlayIcon } from '@/components/Icons';
+import { headingClass } from '@/screens/trips/daily-trip-records-heading';
+import { DailyTripRow } from '@/screens/trips/DailyTripRow';
 import { type DailyTripPage, fetchOlderDailyTrips } from '@/screens/trips/older-daily-trips';
 
 interface DailyTripRecordsProps {
   trips: DailyTrip[];
   replayDate: string;
   onReplay: (date: string) => void;
-}
-
-interface DailyTripRowProps {
-  trip: DailyTrip;
-  isSelected: boolean;
-  onReplay: (date: string) => void;
-}
-
-const headingClass = 'px-4 pt-4 pb-1 text-[15px] leading-normal font-semibold text-foreground';
-const SKELETON_ROWS = 7;
-
-function ReplayButton({ trip, isSelected, onReplay }: DailyTripRowProps) {
-  return (
-    <Button
-      accessibilityLabel={`${trip.date} 주행 재생`}
-      accessibilityState={{ selected: isSelected }}
-      className="size-11 shrink-0 rounded-full"
-      isIconOnly
-      onPress={() => onReplay(trip.date)}
-      variant={isSelected ? 'primary' : 'tertiary'}
-    >
-      <PlayIcon
-        className="size-3.5"
-        colorClassName={isSelected ? 'accent-[var(--accent-foreground)]' : 'accent-[var(--foreground)]'}
-        fill="currentColor"
-      />
-    </Button>
-  );
-}
-
-function DailyTripRow({ trip, isSelected, onReplay }: DailyTripRowProps) {
-  const hasDrive = hasDrivingTime(trip);
-
-  return (
-    <View className="min-h-[60px] flex-row items-center gap-3 border-t border-[var(--separator)] py-2 pr-3 pl-4">
-      <View className="min-w-0 flex-1 flex-col">
-        <Text
-          className={cn('text-sm leading-normal font-semibold', hasDrive ? 'text-foreground' : 'text-[var(--muted)]')}
-        >
-          {trip.label}
-        </Text>
-        <Text className="text-xs font-normal text-[var(--muted)] tabular-nums" numberOfLines={1}>
-          {hasDrive
-            ? `${formatDrivingMinutes(trip.drivingMinutes)} · 평균 ${trip.avgSpeedKph} · 최고 ${trip.maxSpeedKph} km/h`
-            : '주행 없음'}
-        </Text>
-      </View>
-      {hasDrive ? (
-        <>
-          <View className="shrink-0 flex-col items-end">
-            <Text className="text-[15px] leading-normal font-semibold text-foreground tabular-nums">
-              {`${trip.distanceKm.toFixed(1)} km`}
-            </Text>
-            {trip.fuelEconomyKmPerL === undefined ? null : (
-              <Text className="text-xs font-normal text-[var(--muted)] tabular-nums">
-                {`${trip.fuelEconomyKmPerL.toFixed(1)} km/L`}
-              </Text>
-            )}
-          </View>
-          <ReplayButton isSelected={isSelected} onReplay={onReplay} trip={trip} />
-        </>
-      ) : null}
-    </View>
-  );
 }
 
 export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecordsProps) {
@@ -123,7 +61,7 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
             {isLoadingMore ? (
               <Spinner color={muted} size="sm" />
             ) : (
-              <ChevronDownIcon className="size-4" colorClassName="accent-[var(--muted)]" />
+              <Icon name="chevronDown" className="size-4" colorClassName="accent-[var(--muted)]" />
             )}
             <Button.Label className="text-[13px] font-medium text-[var(--muted)]">더보기</Button.Label>
           </Button>
@@ -134,25 +72,6 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
           최근 1년 기록을 모두 불러왔습니다
         </Text>
       ) : null}
-    </Card>
-  );
-}
-
-export function DailyTripRecordsSkeleton() {
-  return (
-    <Card className="gap-0 rounded-2xl p-0">
-      <Text accessibilityRole="header" className={headingClass}>
-        일별 기록
-      </Text>
-      <View accessibilityLabel="일별 주행 기록 불러오는 중" accessibilityState={{ busy: true }}>
-        {Array.from({ length: SKELETON_ROWS }, (_, row) => (
-          <View className="min-h-[52px] flex-row items-center gap-4 border-t border-[var(--separator)] px-4" key={row}>
-            <Skeleton className="h-4 w-20 rounded-md" />
-            <Skeleton className="h-4 flex-1 rounded-md" />
-            <Skeleton className="size-9 shrink-0 rounded-full" />
-          </View>
-        ))}
-      </View>
     </Card>
   );
 }

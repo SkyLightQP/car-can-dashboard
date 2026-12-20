@@ -1,14 +1,14 @@
 import { checkMaintenanceScheduleDraft, maintenanceTypeLabels } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceScheduleView } from '@car-can-collector/trpc';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { cn, FieldError, Switch, TextField } from 'heroui-native';
+import { Switch } from 'heroui-native';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { useTRPC } from '@/api/collector-query';
-import { NumberInput } from '@/components/NumberInput';
 import { PendingButton } from '@/components/PendingButton';
+import { KmField } from '@/screens/settings/KmField';
 
 export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceScheduleView }) {
   const trpc = useTRPC();
@@ -73,32 +73,5 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
         <Text className="text-xs font-normal text-[var(--danger)]">{toCollectorErrorMessage(saveSchedule.error)}</Text>
       ) : null}
     </View>
-  );
-}
-
-interface KmFieldProps {
-  label: string;
-  km: number;
-  isInvalid: boolean;
-  errorMessage: string;
-  onChangeKm: (km: number) => void;
-}
-
-function KmField({ label, km, isInvalid, errorMessage, onChangeKm }: KmFieldProps) {
-  return (
-    <TextField className="min-w-0 flex-1 gap-1" isInvalid={isInvalid}>
-      <Text className="text-xs font-medium text-[var(--muted)]">{label}</Text>
-      <NumberInput
-        className={cn(
-          'android:border android:[elevation:0] h-11 min-h-0 py-2 text-base text-field-foreground tabular-nums',
-          !isInvalid && 'android:border-field-border'
-        )}
-        onChangeValue={onChangeKm}
-        value={km}
-      />
-      <FieldError className="px-1" classNames={{ text: 'text-xs font-normal' }}>
-        {errorMessage}
-      </FieldError>
-    </TextField>
   );
 }

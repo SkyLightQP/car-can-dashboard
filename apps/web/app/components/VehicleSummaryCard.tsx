@@ -1,8 +1,8 @@
 import { Button, Card, Chip } from '@heroui/react';
-import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
+import { StatusRow } from '@/components/StatusRow';
 import { TirePressureDiagram } from '@/components/TirePressureDiagram';
 import { statusChipColor, statusLabel } from '@car-can-collector/domain/status';
 import { cn } from '@/libs/utils';
@@ -16,15 +16,6 @@ interface VehicleSummaryCardProps {
   battery: BatteryReading | null;
   urgentAlert: MaintenanceAlert | null;
   lastDriveDate: string | null;
-}
-
-function StatusRow({ term, children }: { term: string; children: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-3 py-2.5 lg:py-3">
-      <dt className="shrink-0 text-[var(--muted)]">{term}</dt>
-      <dd className="text-right font-medium tabular-nums">{children}</dd>
-    </div>
-  );
 }
 
 export function VehicleSummaryCard({

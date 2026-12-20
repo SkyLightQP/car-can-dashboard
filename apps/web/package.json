@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@car-can-collector/domain": "workspace:*",
+    "@car-can-collector/icons": "workspace:*",
     "@car-can-collector/trpc": "workspace:*",
     "@heroui/react": "^3.2.4",
     "@heroui/styles": "^3.2.4",

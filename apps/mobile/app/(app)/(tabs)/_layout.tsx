@@ -7,7 +7,8 @@ import { View } from 'react-native';
 
 import { useTRPC } from '@/api/collector-query';
 import { navItems } from '@/components/nav-items';
-import { TabBar, TabButton } from '@/components/TabBar';
+import { TabBar } from '@/components/TabBar';
+import { TabButton } from '@/components/TabButton';
 
 export default function TabsLayout() {
   const trpc = useTRPC();

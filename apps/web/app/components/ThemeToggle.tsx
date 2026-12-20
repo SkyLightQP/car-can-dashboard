@@ -1,6 +1,6 @@
 import { Button, useIsHydrated, useTheme } from '@heroui/react';
 
-import { MoonIcon, SunIcon } from '@/components/Icons';
+import { Icon } from '@/components/Icon';
 import { themeColorByTheme } from '@/libs/theme-color';
 import { cn } from '@/libs/utils';
 
@@ -32,7 +32,7 @@ export function ThemeToggle({ variant }: ThemeToggleProps) {
         onPress={toggle}
         variant="tertiary"
       >
-        {isDark ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
+        {isDark ? <Icon name="sun" className="size-5" /> : <Icon name="moon" className="size-5" />}
       </Button>
     );
   }

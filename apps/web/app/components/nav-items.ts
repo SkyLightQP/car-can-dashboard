@@ -1,20 +1,18 @@
-import type { ComponentType, SVGProps } from 'react';
-
-import { CarIcon, GridIcon, RouteIcon, SlidersIcon, WrenchIcon } from '@/components/Icons';
+import type { IconName } from '@car-can-collector/icons';
 
 interface NavItem {
   to: string;
   label: string;
   tabLabel: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  icon: IconName;
 }
 
 export const navItems: NavItem[] = [
-  { to: '/', label: '개요', tabLabel: '개요', Icon: GridIcon },
-  { to: '/trips', label: '주행 기록', tabLabel: '주행', Icon: RouteIcon },
-  { to: '/vehicle', label: '차량 상태', tabLabel: '차량', Icon: CarIcon },
-  { to: '/maintenance', label: '정비', tabLabel: '정비', Icon: WrenchIcon },
-  { to: '/settings', label: '설정', tabLabel: '설정', Icon: SlidersIcon },
+  { to: '/', label: '개요', tabLabel: '개요', icon: 'grid' },
+  { to: '/trips', label: '주행 기록', tabLabel: '주행', icon: 'route' },
+  { to: '/vehicle', label: '차량 상태', tabLabel: '차량', icon: 'car' },
+  { to: '/maintenance', label: '정비', tabLabel: '정비', icon: 'wrench' },
+  { to: '/settings', label: '설정', tabLabel: '설정', icon: 'sliders' },
 ];
 
 export function navItemFor(pathname: string): NavItem | undefined {

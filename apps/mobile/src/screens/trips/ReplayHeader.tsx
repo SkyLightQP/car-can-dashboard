@@ -1,9 +1,8 @@
+import { Icon } from '@/components/Icon';
 import { REPLAY_SPEEDS, type ReplaySpeed } from '@car-can-collector/domain/drive-replay';
 import { Button, cn } from 'heroui-native';
 import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
-
-import { PauseIcon, PlayIcon } from '@/components/Icons';
 
 interface ReplayHeaderProps {
   subtitle: string;
@@ -36,9 +35,19 @@ export function ReplayHeader({
             variant="primary"
           >
             {isPlaying ? (
-              <PauseIcon className="size-4" colorClassName="accent-[var(--accent-foreground)]" strokeWidth={3} />
+              <Icon
+                name="pause"
+                className="size-4"
+                colorClassName="accent-[var(--accent-foreground)]"
+                strokeWidth={3}
+              />
             ) : (
-              <PlayIcon className="size-4" colorClassName="accent-[var(--accent-foreground)]" fill="currentColor" />
+              <Icon
+                name="play"
+                className="size-4"
+                colorClassName="accent-[var(--accent-foreground)]"
+                fill="currentColor"
+              />
             )}
           </Button>
         ) : null}
