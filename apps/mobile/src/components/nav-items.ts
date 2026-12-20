@@ -1,7 +1,12 @@
 import type { Href } from 'expo-router';
 import type { ComponentType } from 'react';
 
-import { CarIcon, GridIcon, type IconProps, RouteIcon, SlidersIcon, WrenchIcon } from '@/components/Icons';
+import { CarIcon } from '@/components/icons/CarIcon';
+import { GridIcon } from '@/components/icons/GridIcon';
+import { RouteIcon } from '@/components/icons/RouteIcon';
+import { SlidersIcon } from '@/components/icons/SlidersIcon';
+import { WrenchIcon } from '@/components/icons/WrenchIcon';
+import type { IconProps } from '@/components/icons/icon-base';
 
 export interface NavItem {
   routeName: string;

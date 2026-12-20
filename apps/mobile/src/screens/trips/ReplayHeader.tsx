@@ -3,7 +3,8 @@ import { Button, cn } from 'heroui-native';
 import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { PauseIcon, PlayIcon } from '@/components/Icons';
+import { PauseIcon } from '@/components/icons/PauseIcon';
+import { PlayIcon } from '@/components/icons/PlayIcon';
 
 interface ReplayHeaderProps {
   subtitle: string;

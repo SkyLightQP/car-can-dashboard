@@ -8,14 +8,15 @@ import {
   withRecordType,
 } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceRecordView, MaintenanceType } from '@car-can-collector/trpc';
-import { Button, cn, Dialog, FieldError, Input, Select, TextArea, TextField } from 'heroui-native';
-import { type ReactNode, useState } from 'react';
+import { Button, cn, Dialog, Input, Select, TextArea } from 'heroui-native';
+import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { NumberInput } from '@/components/NumberInput';
 import { PendingButton } from '@/components/PendingButton';
+import { FormField } from '@/screens/maintenance/FormField';
 import type { MaintenanceIntentMutation } from '@/screens/maintenance/maintenance-actions';
 
 interface MaintenanceRecordFormProps {
@@ -191,29 +192,5 @@ export function MaintenanceRecordForm({ record, defaultOdometerKm, saveRecord, o
         </PendingButton>
       </View>
     </>
-  );
-}
-
-interface FormFieldProps {
-  label: string;
-  isRequired?: boolean;
-  error: string | null;
-  children: ReactNode;
-}
-
-function FormField({ label, isRequired, error, children }: FormFieldProps) {
-  const isInvalid = error !== null;
-
-  return (
-    <TextField className="gap-1" isInvalid={isInvalid}>
-      <View className="flex-row">
-        <Text className={cn('text-sm font-medium', isInvalid ? 'text-danger' : 'text-foreground')}>{label}</Text>
-        {isRequired ? <Text className="ms-0.5 text-sm font-medium text-danger">*</Text> : null}
-      </View>
-      {children}
-      <FieldError className="px-1" classNames={{ text: 'text-xs' }}>
-        {error}
-      </FieldError>
-    </TextField>
   );
 }

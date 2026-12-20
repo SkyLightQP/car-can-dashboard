@@ -4,7 +4,7 @@ import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 import { Button } from 'heroui-native';
 import { Text, View } from 'react-native';
 
-import { PencilIcon } from '@/components/Icons';
+import { PencilIcon } from '@/components/icons/PencilIcon';
 import { MaintenanceRecordDeleteDialog } from '@/screens/maintenance/MaintenanceRecordDeleteDialog';
 import { MaintenanceRecordModal } from '@/screens/maintenance/MaintenanceRecordModal';
 

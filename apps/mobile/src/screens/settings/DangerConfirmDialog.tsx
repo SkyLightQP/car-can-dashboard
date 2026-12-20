@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
-import { DangerIcon } from '@/components/Icons';
+import { DangerIcon } from '@/components/icons/DangerIcon';
 import { PendingButton } from '@/components/PendingButton';
 import { SettingsDialog } from '@/screens/settings/SettingsDialog';
 

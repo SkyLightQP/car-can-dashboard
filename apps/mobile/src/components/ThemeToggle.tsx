@@ -1,7 +1,8 @@
 import { Button } from 'heroui-native';
 import { Pressable, Text } from 'react-native';
 
-import { MoonIcon, SunIcon } from '@/components/Icons';
+import { MoonIcon } from '@/components/icons/MoonIcon';
+import { SunIcon } from '@/components/icons/SunIcon';
 import { useThemeToggle } from '@/theme/theme-preference';
 
 export function ThemeToggle({ variant }: { variant: 'icon' | 'row' }) {

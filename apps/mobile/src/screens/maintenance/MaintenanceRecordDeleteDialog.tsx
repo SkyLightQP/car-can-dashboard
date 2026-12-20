@@ -2,7 +2,7 @@ import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 import { Button, Dialog } from 'heroui-native';
 import { useState } from 'react';
 
-import { TrashIcon } from '@/components/Icons';
+import { TrashIcon } from '@/components/icons/TrashIcon';
 import { BottomModalContent } from '@/screens/maintenance/BottomModal';
 import { useMaintenanceIntent } from '@/screens/maintenance/maintenance-actions';
 import { MaintenanceRecordDeleteConfirm } from '@/screens/maintenance/MaintenanceRecordDeleteConfirm';
