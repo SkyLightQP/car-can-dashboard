@@ -10,6 +10,7 @@ const MAX_HISTORY_DAYS = 365;
 export const RECENT_DAYS = DAYS_PER_WEEK;
 export const COMPARISON_DAYS = DAYS_PER_WEEK * 2;
 export const RECENT_WEEKS = 6;
+export const RECENT_WEEK_STAT_LABELS = ['7일 주행거리', '주행한 날', '최고 속도', '주간 평균 주행거리'];
 
 function shortDayLabel(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00Z`);

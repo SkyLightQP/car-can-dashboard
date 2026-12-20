@@ -1,8 +1,7 @@
 import { AlertChip } from '@/components/AlertChip';
 import { AlertTrack } from '@/components/AlertTrack';
-import { EMPTY_MESSAGE } from '@/components/maintenance-alert-empty-message';
 import { toneOf } from '@/components/maintenance-alert-tone';
-import { mostUrgentAlerts } from '@car-can-collector/domain/maintenance';
+import { mostUrgentAlerts, NO_MAINTENANCE_ALERTS_MESSAGE } from '@car-can-collector/domain/maintenance';
 import { cn } from '@/libs/utils';
 import type { MaintenanceAlert } from '@car-can-collector/domain/types/dashboard';
 
@@ -10,7 +9,11 @@ export function MaintenanceAlertRows({ alerts, limit }: { alerts: MaintenanceAle
   const mostUrgent = mostUrgentAlerts(alerts, limit);
 
   if (mostUrgent.length === 0) {
-    return <p className="border-t border-[var(--separator)] py-4 text-sm text-[var(--muted)]">{EMPTY_MESSAGE}</p>;
+    return (
+      <p className="border-t border-[var(--separator)] py-4 text-sm text-[var(--muted)]">
+        {NO_MAINTENANCE_ALERTS_MESSAGE}
+      </p>
+    );
   }
 
   return (

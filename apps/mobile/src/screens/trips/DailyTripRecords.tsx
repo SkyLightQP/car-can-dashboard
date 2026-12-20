@@ -8,7 +8,7 @@ import { useCSSVariable } from 'uniwind';
 
 import { Icon } from '@/components/Icon';
 import { useTRPCClient } from '@/api/collector-query';
-import { headingClass } from '@/screens/trips/daily-trip-heading';
+import { headingClass } from '@/screens/trips/daily-trip-records-heading';
 import { DailyTripRow } from '@/screens/trips/DailyTripRow';
 import { type DailyTripPage, fetchOlderDailyTrips } from '@/screens/trips/older-daily-trips';
 

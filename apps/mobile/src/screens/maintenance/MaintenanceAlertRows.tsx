@@ -1,10 +1,13 @@
-import { maintenanceAlertChip, mostUrgentAlerts } from '@car-can-collector/domain/maintenance';
+import {
+  maintenanceAlertChip,
+  mostUrgentAlerts,
+  NO_MAINTENANCE_ALERTS_MESSAGE,
+} from '@car-can-collector/domain/maintenance';
 import type { MaintenanceAlert } from '@car-can-collector/domain/types/dashboard';
 import { cn } from 'heroui-native';
 import { Text, View } from 'react-native';
 
 import { AlertTrack } from '@/screens/maintenance/AlertTrack';
-import { EMPTY_MESSAGE } from '@/screens/maintenance/maintenance-alert-empty-message';
 import { toneOf } from '@/screens/maintenance/maintenance-alert-tone';
 
 export function MaintenanceAlertRows({ alerts, limit }: { alerts: MaintenanceAlert[]; limit: number }) {
@@ -13,7 +16,7 @@ export function MaintenanceAlertRows({ alerts, limit }: { alerts: MaintenanceAle
   if (mostUrgent.length === 0) {
     return (
       <View className="border-t border-[var(--separator)] py-4">
-        <Text className="text-sm font-normal text-[var(--muted)]">{EMPTY_MESSAGE}</Text>
+        <Text className="text-sm font-normal text-[var(--muted)]">{NO_MAINTENANCE_ALERTS_MESSAGE}</Text>
       </View>
     );
   }

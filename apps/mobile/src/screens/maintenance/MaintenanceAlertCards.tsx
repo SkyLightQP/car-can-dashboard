@@ -1,18 +1,17 @@
-import { maintenanceAlertChip } from '@car-can-collector/domain/maintenance';
+import { maintenanceAlertChip, NO_MAINTENANCE_ALERTS_MESSAGE } from '@car-can-collector/domain/maintenance';
 import type { MaintenanceAlert } from '@car-can-collector/domain/types/dashboard';
 import { Card, cn } from 'heroui-native';
 import { Text, View } from 'react-native';
 
 import { StatusChip } from '@/components/StatusChip';
 import { AlertTrack } from '@/screens/maintenance/AlertTrack';
-import { EMPTY_MESSAGE } from '@/screens/maintenance/maintenance-alert-empty-message';
 import { toneOf } from '@/screens/maintenance/maintenance-alert-tone';
 
 export function MaintenanceAlertCards({ alerts }: { alerts: MaintenanceAlert[] }) {
   if (alerts.length === 0) {
     return (
       <Card className="rounded-2xl p-5">
-        <Text className="text-sm font-normal text-[var(--muted)]">{EMPTY_MESSAGE}</Text>
+        <Text className="text-sm font-normal text-[var(--muted)]">{NO_MAINTENANCE_ALERTS_MESSAGE}</Text>
       </Card>
     );
   }

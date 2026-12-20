@@ -1,15 +1,15 @@
 import { Card } from '@heroui/react';
 
+import { NO_MAINTENANCE_ALERTS_MESSAGE } from '@car-can-collector/domain/maintenance';
 import { AlertChip } from '@/components/AlertChip';
 import { AlertTrack } from '@/components/AlertTrack';
-import { EMPTY_MESSAGE } from '@/components/maintenance-alert-empty-message';
 import { toneOf } from '@/components/maintenance-alert-tone';
 import { cn } from '@/libs/utils';
 import type { MaintenanceAlert } from '@car-can-collector/domain/types/dashboard';
 
 export function MaintenanceAlertCards({ alerts }: { alerts: MaintenanceAlert[] }) {
   if (alerts.length === 0) {
-    return <Card className="p-5 text-sm text-[var(--muted)]">{EMPTY_MESSAGE}</Card>;
+    return <Card className="p-5 text-sm text-[var(--muted)]">{NO_MAINTENANCE_ALERTS_MESSAGE}</Card>;
   }
 
   return (

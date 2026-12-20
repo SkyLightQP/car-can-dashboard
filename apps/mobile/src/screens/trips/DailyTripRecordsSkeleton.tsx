@@ -1,7 +1,7 @@
 import { Card, Skeleton } from 'heroui-native';
 import { Text, View } from 'react-native';
 
-import { headingClass } from '@/screens/trips/daily-trip-heading';
+import { headingClass } from '@/screens/trips/daily-trip-records-heading';
 
 const SKELETON_ROWS = 7;
 
