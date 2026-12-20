@@ -1,4 +1,5 @@
 import { AlertDialog, Button, Spinner } from '@heroui/react';
+import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
 import type { MaintenanceActionResult, MaintenanceIntent } from '@car-can-collector/domain/maintenance';
@@ -13,6 +14,10 @@ export function MaintenanceRecordDeleteConfirm({
 }) {
   const fetcher = useFetcher<MaintenanceActionResult>();
   const result = fetcher.data;
+
+  useEffect(() => {
+    if (result?.ok) onDone();
+  }, [result, onDone]);
 
   const handleDelete = () => {
     const payload: MaintenanceIntent = { intent: 'deleteRecord', id: record.id };

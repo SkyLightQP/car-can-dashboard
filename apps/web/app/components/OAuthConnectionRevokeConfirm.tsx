@@ -1,4 +1,5 @@
 import { AlertDialog, Button, Spinner } from '@heroui/react';
+import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
 import {
@@ -17,6 +18,10 @@ export function OAuthConnectionRevokeConfirm({
 }) {
   const fetcher = useFetcher<OAuthConnectionActionResult>();
   const result = fetcher.data;
+
+  useEffect(() => {
+    if (result?.ok) onDone();
+  }, [result, onDone]);
 
   const handleRevoke = () => {
     const payload: OAuthConnectionIntent = { intent: 'revokeOAuthConnection', id: connection.id };
