@@ -34,7 +34,7 @@
           ]
         }
       ],
-      "./plugins/withCmakeObjectPathMax",
+      "./plugins/withCmakeVersion",
       "expo-secure-store"
     ]
   }
