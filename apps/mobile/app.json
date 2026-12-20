@@ -6,9 +6,14 @@
     "orientation": "portrait",
     "scheme": "car-can-dashboard",
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/images/icon.png",
     "platforms": ["android"],
     "android": {
       "package": "kr.skylightqp.carcandashboard",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#121212"
+      },
       "predictiveBackGestureEnabled": false,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
