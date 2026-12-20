@@ -4,7 +4,7 @@ import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 import { Button } from 'heroui-native';
 import { Text, View } from 'react-native';
 
-import { PencilIcon } from '@/components/icons/PencilIcon';
+import { Icon } from '@/components/Icon';
 import { MaintenanceRecordDeleteDialog } from '@/screens/maintenance/MaintenanceRecordDeleteDialog';
 import { MaintenanceRecordModal } from '@/screens/maintenance/MaintenanceRecordModal';
 
@@ -37,7 +37,7 @@ export function MaintenanceRecordRow({ record, defaultOdometerKm }: MaintenanceR
           record={record}
           trigger={
             <Button accessibilityLabel={`${record.item} 수정`} className="size-11" isIconOnly variant="ghost">
-              <PencilIcon className="size-4" colorClassName="accent-[var(--muted)]" />
+              <Icon name="pencil" className="size-4" colorClassName="accent-[var(--muted)]" />
             </Button>
           }
         />

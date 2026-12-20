@@ -1,8 +1,8 @@
 import { Path } from 'react-native-svg';
 
-import { UniwindSvg, type IconProps } from '@/components/icons/icon-base';
+import { UniwindSvg, type UniwindSvgProps } from '@/components/uniwind-svg';
 
-export function DangerIcon(props: IconProps) {
+export function DangerIcon(props: UniwindSvgProps) {
   return (
     <UniwindSvg aria-hidden fill="none" viewBox="0 0 16 16" {...props}>
       <Path

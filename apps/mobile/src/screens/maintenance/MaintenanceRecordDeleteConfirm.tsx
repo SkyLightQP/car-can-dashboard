@@ -3,7 +3,7 @@ import { Button, Dialog } from 'heroui-native';
 import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
-import { DangerIcon } from '@/components/icons/DangerIcon';
+import { DangerIcon } from '@/components/DangerIcon';
 import { PendingButton } from '@/components/PendingButton';
 import type { MaintenanceIntentMutation } from '@/screens/maintenance/maintenance-actions';
 

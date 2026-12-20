@@ -2,6 +2,7 @@ import type { TabTriggerSlotProps } from 'expo-router/ui';
 import { cn } from 'heroui-native';
 import { Pressable, Text, View } from 'react-native';
 
+import { Icon } from '@/components/Icon';
 import type { NavItem } from '@/components/nav-items';
 
 interface TabButtonProps extends TabTriggerSlotProps {
@@ -10,8 +11,6 @@ interface TabButtonProps extends TabTriggerSlotProps {
 }
 
 export function TabButton({ item, isAlerted, isFocused, onPress, onLongPress }: TabButtonProps) {
-  const { Icon } = item;
-
   return (
     <Pressable
       accessibilityRole="tab"
@@ -25,6 +24,7 @@ export function TabButton({ item, isAlerted, isFocused, onPress, onLongPress }: 
     >
       <Icon
         className="size-[22px]"
+        name={item.icon}
         colorClassName={isFocused ? 'accent-[var(--accent)]' : 'accent-[var(--default-foreground)]'}
       />
       <Text

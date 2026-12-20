@@ -1,6 +1,6 @@
 import { AlertDialog, Button, useOverlayState } from '@heroui/react';
 
-import { TrashIcon } from '@/components/icons/TrashIcon';
+import { Icon } from '@/components/Icon';
 import { MaintenanceRecordDeleteConfirm } from '@/components/MaintenanceRecordDeleteConfirm';
 import type { MaintenanceRecordView } from '@car-can-collector/trpc';
 
@@ -16,7 +16,7 @@ export function MaintenanceRecordDeleteDialog({ record }: { record: MaintenanceR
         onPress={state.open}
         variant="ghost"
       >
-        <TrashIcon className="size-4" />
+        <Icon name="trash" className="size-4" />
       </Button>
       <AlertDialog.Backdrop isOpen={state.isOpen} onOpenChange={state.setOpen}>
         <AlertDialog.Container>

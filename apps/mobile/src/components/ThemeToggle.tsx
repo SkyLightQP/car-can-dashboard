@@ -1,8 +1,7 @@
 import { Button } from 'heroui-native';
 import { Pressable, Text } from 'react-native';
 
-import { MoonIcon } from '@/components/icons/MoonIcon';
-import { SunIcon } from '@/components/icons/SunIcon';
+import { Icon } from '@/components/Icon';
 import { useThemeToggle } from '@/theme/theme-preference';
 
 export function ThemeToggle({ variant }: { variant: 'icon' | 'row' }) {
@@ -18,9 +17,9 @@ export function ThemeToggle({ variant }: { variant: 'icon' | 'row' }) {
         variant="tertiary"
       >
         {isDark ? (
-          <SunIcon className="size-5" colorClassName="accent-[var(--muted)]" />
+          <Icon name="sun" className="size-5" colorClassName="accent-[var(--muted)]" />
         ) : (
-          <MoonIcon className="size-5" colorClassName="accent-[var(--muted)]" />
+          <Icon name="moon" className="size-5" colorClassName="accent-[var(--muted)]" />
         )}
       </Button>
     );

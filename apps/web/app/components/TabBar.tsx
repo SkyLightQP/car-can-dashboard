@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 
+import { Icon } from '@/components/Icon';
 import { navItems } from '@/components/nav-items';
 import { cn } from '@/libs/utils';
 
@@ -9,7 +10,7 @@ export function TabBar({ alertedPath }: { alertedPath: string | null }) {
       aria-label="주요 메뉴"
       className="fixed right-[calc(16px+env(safe-area-inset-right))] bottom-[calc(24px+env(safe-area-inset-bottom))] left-[calc(16px+env(safe-area-inset-left))] z-30 grid h-16 grid-cols-5 gap-0.5 rounded-full border border-[var(--tab-bar-border)] bg-[var(--tab-bar-surface)] p-1 shadow-[var(--tab-bar-shadow)] backdrop-blur-[24px] backdrop-saturate-[1.8] lg:hidden"
     >
-      {navItems.map(({ to, tabLabel, Icon }) => (
+      {navItems.map(({ to, tabLabel, icon }) => (
         <NavLink
           className={({ isActive }) =>
             cn(
@@ -21,7 +22,7 @@ export function TabBar({ alertedPath }: { alertedPath: string | null }) {
           key={to}
           to={to}
         >
-          <Icon className="size-[22px]" />
+          <Icon className="size-[22px]" name={icon} />
           {tabLabel}
           {to === alertedPath ? (
             <>

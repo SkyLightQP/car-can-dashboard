@@ -1,6 +1,6 @@
 import { Button } from 'heroui-native';
 
-import { PlayIcon } from '@/components/icons/PlayIcon';
+import { Icon } from '@/components/Icon';
 import type { DailyTripRowProps } from '@/screens/trips/daily-trip-row-props';
 
 export function ReplayButton({ trip, isSelected, onReplay }: DailyTripRowProps) {
@@ -13,7 +13,8 @@ export function ReplayButton({ trip, isSelected, onReplay }: DailyTripRowProps) 
       onPress={() => onReplay(trip.date)}
       variant={isSelected ? 'primary' : 'tertiary'}
     >
-      <PlayIcon
+      <Icon
+        name="play"
         className="size-3.5"
         colorClassName={isSelected ? 'accent-[var(--accent-foreground)]' : 'accent-[var(--foreground)]'}
         fill="currentColor"

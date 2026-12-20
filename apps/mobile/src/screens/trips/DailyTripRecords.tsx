@@ -6,8 +6,8 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
+import { Icon } from '@/components/Icon';
 import { useTRPCClient } from '@/api/collector-query';
-import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { headingClass } from '@/screens/trips/daily-trip-heading';
 import { DailyTripRow } from '@/screens/trips/DailyTripRow';
 import { type DailyTripPage, fetchOlderDailyTrips } from '@/screens/trips/older-daily-trips';
@@ -61,7 +61,7 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
             {isLoadingMore ? (
               <Spinner color={muted} size="sm" />
             ) : (
-              <ChevronDownIcon className="size-4" colorClassName="accent-[var(--muted)]" />
+              <Icon name="chevronDown" className="size-4" colorClassName="accent-[var(--muted)]" />
             )}
             <Button.Label className="text-[13px] font-medium text-[var(--muted)]">더보기</Button.Label>
           </Button>

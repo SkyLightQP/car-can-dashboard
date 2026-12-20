@@ -1,6 +1,6 @@
 import { Button } from '@heroui/react';
 
-import { PencilIcon } from '@/components/icons/PencilIcon';
+import { Icon } from '@/components/Icon';
 import { MaintenanceRecordDeleteDialog } from '@/components/MaintenanceRecordDeleteDialog';
 import { MaintenanceRecordModal } from '@/components/MaintenanceRecordModal';
 import { formatMonthDay } from '@car-can-collector/domain/datetime';
@@ -44,7 +44,7 @@ export function MaintenanceRecordRow({ record, defaultOdometerKm }: MaintenanceR
               isIconOnly
               variant="ghost"
             >
-              <PencilIcon className="size-4" />
+              <Icon name="pencil" className="size-4" />
             </Button>
           }
         />

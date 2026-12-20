@@ -2,8 +2,8 @@ import { Button, Card, Spinner } from '@heroui/react';
 import { useState } from 'react';
 import { useFetcher } from 'react-router';
 
+import { Icon } from '@/components/Icon';
 import { headingClass } from '@/components/daily-trip-records-heading';
-import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { ReplayButton } from '@/components/ReplayButton';
 import { formatDrivingMinutes, hasDrivingTime, uniqueNewestFirst } from '@car-can-collector/domain/trip-stats';
 import { cn } from '@/libs/utils';
@@ -152,7 +152,7 @@ export function DailyTripRecords({ trips, replayDate, onReplay }: DailyTripRecor
             onPress={() => void fetcher.load(`/trips/daily?before=${oldestShownDate}`)}
             variant="ghost"
           >
-            {isLoadingMore ? <Spinner color="current" size="sm" /> : <ChevronDownIcon className="size-4" />}
+            {isLoadingMore ? <Spinner color="current" size="sm" /> : <Icon name="chevronDown" className="size-4" />}
             더보기
           </Button>
         </div>

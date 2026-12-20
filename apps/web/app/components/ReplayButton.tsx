@@ -1,6 +1,6 @@
 import { Button } from '@heroui/react';
 
-import { PlayIcon } from '@/components/icons/PlayIcon';
+import { Icon } from '@/components/Icon';
 import { cn } from '@/libs/utils';
 import type { DailyTrip } from '@car-can-collector/domain/types/dashboard';
 
@@ -21,7 +21,7 @@ export function ReplayButton({ trip, isSelected, className, onReplay }: ReplayBu
       onPress={() => onReplay(trip.date)}
       variant={isSelected ? 'primary' : 'tertiary'}
     >
-      <PlayIcon className="size-3.5" fill="currentColor" />
+      <Icon name="play" className="size-3.5" fill="currentColor" />
     </Button>
   );
 }
