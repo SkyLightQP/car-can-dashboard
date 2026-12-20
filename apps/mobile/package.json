@@ -5,6 +5,7 @@
   "scripts": {
     "metro": "expo start",
     "android": "expo run:android",
+    "android:prod": "expo run:android --variant=release",
     "typecheck": "tsc",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
