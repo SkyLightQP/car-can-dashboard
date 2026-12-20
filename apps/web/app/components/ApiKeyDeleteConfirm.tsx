@@ -1,5 +1,4 @@
 import { AlertDialog, Button, Spinner } from '@heroui/react';
-import { useEffect } from 'react';
 import { useFetcher } from 'react-router';
 
 import type { ApiKeyActionResult, ApiKeyIntent } from '@car-can-collector/domain/api-key';
@@ -8,10 +7,6 @@ import type { ApiKeyView } from '@car-can-collector/trpc';
 export function ApiKeyDeleteConfirm({ apiKey, onDone }: { apiKey: ApiKeyView; onDone: () => void }) {
   const fetcher = useFetcher<ApiKeyActionResult>();
   const result = fetcher.data;
-
-  useEffect(() => {
-    if (result?.ok) onDone();
-  }, [result, onDone]);
 
   const handleDelete = () => {
     const payload: ApiKeyIntent = { intent: 'deleteApiKey', id: apiKey.id };
