@@ -36,7 +36,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
           value={draft.model}
         >
           <Label className="text-xs text-[var(--muted)]">차량 이름</Label>
-          <Input className="h-11 sm:h-10" placeholder="예: 아반떼 CN7" />
+          <Input className="h-11 sm:h-10" placeholder="예: 아반떼" />
         </TextField>
         <div className="grid grid-cols-2 gap-2 sm:contents">
           <TextField

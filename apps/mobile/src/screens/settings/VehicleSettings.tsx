@@ -44,7 +44,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
             className={TEXT_INPUT_CLASS_NAME}
             maxLength={VEHICLE_SETTINGS_TEXT_MAX_LENGTH}
             onChangeText={(model) => setDraft((previous) => ({ ...previous, model }))}
-            placeholder="예: 아반떼 CN7"
+            placeholder="예: 아반떼"
             value={draft.model}
           />
         </TextField>
