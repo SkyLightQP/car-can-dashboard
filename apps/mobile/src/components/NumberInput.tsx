@@ -12,12 +12,13 @@ interface NumberInputProps {
   allowsDecimal?: boolean;
 }
 
-function formatNumber(value: number): string {
-  return Number.isNaN(value) ? '' : value.toLocaleString('ko-KR');
+function formatNumber(value: number, allowsDecimal: boolean): string {
+  if (Number.isNaN(value)) return '';
+  return value.toLocaleString('ko-KR', allowsDecimal ? { maximumFractionDigits: 20 } : undefined);
 }
 
 export function NumberInput({ value, onChangeValue, className, placeholder, allowsDecimal = false }: NumberInputProps) {
-  const [text, setText] = useState(() => formatNumber(value));
+  const [text, setText] = useState(() => formatNumber(value, allowsDecimal));
   const inputPattern = allowsDecimal ? DECIMAL_INPUT_PATTERN : INTEGER_INPUT_PATTERN;
 
   const changeText = (nextText: string) => {
@@ -31,7 +32,7 @@ export function NumberInput({ value, onChangeValue, className, placeholder, allo
     <Input
       className={className}
       keyboardType={allowsDecimal ? 'decimal-pad' : 'number-pad'}
-      onBlur={() => setText(formatNumber(value))}
+      onBlur={() => setText(formatNumber(value, allowsDecimal))}
       onChangeText={changeText}
       placeholder={placeholder}
       value={text}
