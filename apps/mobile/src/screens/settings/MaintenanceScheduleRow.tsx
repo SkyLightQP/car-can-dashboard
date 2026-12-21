@@ -8,7 +8,7 @@ import { Text, View } from 'react-native';
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { useTRPC } from '@/api/collector-query';
 import { PendingButton } from '@/components/PendingButton';
-import { KmField } from '@/screens/settings/KmField';
+import { NumberSettingField } from '@/screens/settings/NumberSettingField';
 
 export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceScheduleView }) {
   const trpc = useTRPC();
@@ -41,19 +41,19 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
         </Switch>
       </View>
       <View className="flex-row gap-2">
-        <KmField
+        <NumberSettingField
           errorMessage="1km 이상으로 입력해 주세요."
           isInvalid={invalid.intervalKm}
-          km={draft.intervalKm}
           label="정비 주기 (km)"
-          onChangeKm={(intervalKm) => setDraft((previous) => ({ ...previous, intervalKm }))}
+          onChangeValue={(intervalKm) => setDraft((previous) => ({ ...previous, intervalKm }))}
+          value={draft.intervalKm}
         />
-        <KmField
+        <NumberSettingField
           errorMessage="0 이상, 정비 주기 이하로 입력해 주세요."
           isInvalid={invalid.warningKm}
-          km={draft.warningKm}
           label="임박 구간 (남은 km)"
-          onChangeKm={(warningKm) => setDraft((previous) => ({ ...previous, warningKm }))}
+          onChangeValue={(warningKm) => setDraft((previous) => ({ ...previous, warningKm }))}
+          value={draft.warningKm}
         />
       </View>
       {isChanged ? (

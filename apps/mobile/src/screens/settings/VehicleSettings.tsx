@@ -5,14 +5,14 @@ import {
 } from '@car-can-collector/domain/vehicle-settings';
 import type { VehicleSettingsView } from '@car-can-collector/trpc';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { cn, FieldError, Input, TextField } from 'heroui-native';
+import { Input, TextField } from 'heroui-native';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { useTRPC } from '@/api/collector-query';
-import { NumberInput } from '@/components/NumberInput';
 import { PendingButton } from '@/components/PendingButton';
+import { NumberSettingField } from '@/screens/settings/NumberSettingField';
 import { SettingsCard } from '@/screens/settings/SettingsCard';
 
 const TEXT_INPUT_CLASS_NAME =
@@ -59,21 +59,14 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
               value={draft.plateNumber}
             />
           </TextField>
-          <TextField className="min-w-0 flex-1 gap-1" isInvalid={isPsiInvalid}>
-            <Text className="text-xs font-medium text-[var(--muted)]">권장 타이어 공기압 (psi)</Text>
-            <NumberInput
-              allowsDecimal
-              className={cn(
-                'android:border android:[elevation:0] h-11 min-h-0 py-2 text-base text-field-foreground tabular-nums',
-                !isPsiInvalid && 'android:border-field-border'
-              )}
-              onChangeValue={(recommendedTirePsi) => setDraft((previous) => ({ ...previous, recommendedTirePsi }))}
-              value={draft.recommendedTirePsi}
-            />
-            <FieldError className="px-1" classNames={{ text: 'text-xs font-normal' }}>
-              {`0보다 크고 ${RECOMMENDED_TIRE_PSI_MAX} 이하로 입력해 주세요.`}
-            </FieldError>
-          </TextField>
+          <NumberSettingField
+            allowsDecimal
+            errorMessage={`0보다 크고 ${RECOMMENDED_TIRE_PSI_MAX} 이하로 입력해 주세요.`}
+            isInvalid={isPsiInvalid}
+            label="권장 타이어 공기압 (psi)"
+            onChangeValue={(recommendedTirePsi) => setDraft((previous) => ({ ...previous, recommendedTirePsi }))}
+            value={draft.recommendedTirePsi}
+          />
         </View>
         {isChanged ? (
           <View className="flex-row justify-end">
