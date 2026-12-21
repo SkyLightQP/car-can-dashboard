@@ -10,6 +10,7 @@ interface NumberSettingFieldProps {
   errorMessage: string;
   onChangeValue: (value: number) => void;
   allowsDecimal?: boolean;
+  isDisabled?: boolean;
 }
 
 export function NumberSettingField({
@@ -19,9 +20,10 @@ export function NumberSettingField({
   errorMessage,
   onChangeValue,
   allowsDecimal = false,
+  isDisabled = false,
 }: NumberSettingFieldProps) {
   return (
-    <TextField className="min-w-0 flex-1 gap-1" isInvalid={isInvalid}>
+    <TextField className="min-w-0 flex-1 gap-1" isDisabled={isDisabled} isInvalid={isInvalid}>
       <Text className="text-xs font-medium text-[var(--muted)]">{label}</Text>
       <NumberInput
         allowsDecimal={allowsDecimal}

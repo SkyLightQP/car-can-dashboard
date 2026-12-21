@@ -38,7 +38,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
   return (
     <SettingsCard title="차량 정보">
       <View className="flex-col gap-2.5 border-t border-[var(--separator)] px-4 py-3.5">
-        <TextField className="gap-1">
+        <TextField className="gap-1" isDisabled={saveSettings.isPending}>
           <Text className="text-xs font-medium text-[var(--muted)]">차량 이름</Text>
           <Input
             className={TEXT_INPUT_CLASS_NAME}
@@ -49,7 +49,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
           />
         </TextField>
         <View className="flex-row gap-2">
-          <TextField className="min-w-0 flex-1 gap-1">
+          <TextField className="min-w-0 flex-1 gap-1" isDisabled={saveSettings.isPending}>
             <Text className="text-xs font-medium text-[var(--muted)]">차량번호</Text>
             <Input
               className={TEXT_INPUT_CLASS_NAME}
@@ -62,6 +62,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
           <NumberSettingField
             allowsDecimal
             errorMessage={`0보다 크고 ${RECOMMENDED_TIRE_PSI_MAX} 이하로 입력해 주세요.`}
+            isDisabled={saveSettings.isPending}
             isInvalid={isPsiInvalid}
             label="권장 타이어 공기압 (psi)"
             onChangeValue={(recommendedTirePsi) => setDraft((previous) => ({ ...previous, recommendedTirePsi }))}

@@ -17,6 +17,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
   const fetcher = useFetcher<VehicleSettingsActionResult>();
   const [draft, setDraft] = useState(settings);
   const result = fetcher.data;
+  const isSaving = fetcher.state !== 'idle';
 
   const { invalid, changed: isChanged } = checkVehicleSettingsDraft(draft, settings);
   const isPsiInvalid = invalid.recommendedTirePsi;
@@ -31,6 +32,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
       <div className="flex flex-col gap-2.5 border-t border-[var(--separator)] px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:px-5">
         <TextField
           className="min-w-0 sm:flex-[1_1_180px]"
+          isDisabled={isSaving}
           maxLength={VEHICLE_SETTINGS_TEXT_MAX_LENGTH}
           onChange={(model) => setDraft((previous) => ({ ...previous, model }))}
           value={draft.model}
@@ -41,6 +43,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
         <div className="grid grid-cols-2 gap-2 sm:contents">
           <TextField
             className="min-w-0 sm:flex-[1_1_140px]"
+            isDisabled={isSaving}
             maxLength={VEHICLE_SETTINGS_TEXT_MAX_LENGTH}
             onChange={(plateNumber) => setDraft((previous) => ({ ...previous, plateNumber }))}
             value={draft.plateNumber}
@@ -50,6 +53,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
           </TextField>
           <NumberField
             className="min-w-0 sm:flex-[1_1_140px]"
+            isDisabled={isSaving}
             isInvalid={isPsiInvalid}
             minValue={0}
             onChange={(recommendedTirePsi) => setDraft((previous) => ({ ...previous, recommendedTirePsi }))}
@@ -66,7 +70,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
           <Button
             className="min-h-11 px-4 sm:min-h-10"
             isDisabled={!isChanged || isPsiInvalid}
-            isPending={fetcher.state !== 'idle'}
+            isPending={isSaving}
             onPress={handleSave}
             variant="outline"
           >
