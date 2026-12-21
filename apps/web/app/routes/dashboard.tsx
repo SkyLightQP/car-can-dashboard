@@ -15,7 +15,6 @@ import { formatKstShortDateTime, kstDateOf, kstDateRangeEndingToday } from '@car
 import { ALERT_PREVIEW_COUNT, urgentAlertOf } from '@car-can-collector/domain/maintenance';
 import { COMPARISON_DAYS, formatDrivingMinutes, summarizeRecentDays } from '@car-can-collector/domain/trip-stats';
 import { batteryNote } from '@car-can-collector/domain/vehicle-readings';
-import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
 
 import type { Route } from './+types/dashboard';
 
@@ -25,14 +24,15 @@ export function meta(_: Route.MetaArgs) {
 
 export async function loader({ context }: Route.LoaderArgs) {
   const collector = context.get(collectorContext);
-  const [status, dailyTrips, lastDrive, maintenanceAlerts] = await Promise.all([
+  const [status, dailyTrips, lastDrive, maintenanceAlerts, vehicleSettings] = await Promise.all([
     collector.vehicle.status.query(),
     collector.trips.daily.query(kstDateRangeEndingToday(COMPARISON_DAYS)),
     collector.trips.last.query(),
     collector.maintenance.alerts.query(),
+    collector.settings.vehicle.get.query(),
   ]);
 
-  return toDashboardOverview({ status, dailyTrips, lastDrive, maintenanceAlerts }, readRecommendedTirePsi());
+  return toDashboardOverview({ status, dailyTrips, lastDrive, maintenanceAlerts }, vehicleSettings.recommendedTirePsi);
 }
 
 export function ErrorBoundary() {

@@ -13,7 +13,6 @@ import { useTRPC } from '@/api/collector-query';
 import { ChartCard } from '@/components/ChartCard';
 import { DataLoadError } from '@/components/DataLoadError';
 import { TabScreen } from '@/components/TabScreen';
-import { env } from '@/env';
 import { BatteryGauge } from '@/screens/vehicle/BatteryGauge';
 import { BatteryTrendChart } from '@/screens/vehicle/BatteryTrendChart';
 import { TireDeviationCard } from '@/screens/vehicle/TireDeviationCard';
@@ -26,15 +25,16 @@ export function VehicleScreen() {
   const historyQuery = useQuery(
     trpc.vehicle.batteryHistory.queryOptions({ days: BATTERY_HISTORY_DAYS }, { enabled: isFocused })
   );
+  const settingsQuery = useQuery(trpc.settings.vehicle.get.queryOptions(undefined, { enabled: isFocused }));
 
-  if (statusQuery.isError || historyQuery.isError) {
+  if (statusQuery.isError || historyQuery.isError || settingsQuery.isError) {
     return (
       <TabScreen>
         <DataLoadError />
       </TabScreen>
     );
   }
-  if (statusQuery.isPending || historyQuery.isPending) {
+  if (statusQuery.isPending || historyQuery.isPending || settingsQuery.isPending) {
     return (
       <TabScreen>
         <VehicleSkeleton />
@@ -42,7 +42,7 @@ export function VehicleScreen() {
     );
   }
 
-  const tireReadings = toTireReadings(statusQuery.data, env.recommendedTirePsi);
+  const tireReadings = toTireReadings(statusQuery.data, settingsQuery.data.recommendedTirePsi);
   const batteryReading = toBatteryReading(statusQuery.data);
   const batteryHistory = toBatteryHistoryPoints(historyQuery.data);
   const averageVoltage = averageBatteryVoltage(batteryHistory);

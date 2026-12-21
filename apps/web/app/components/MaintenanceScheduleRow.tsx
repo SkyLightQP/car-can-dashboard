@@ -27,8 +27,8 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
   };
 
   return (
-    <div className="flex flex-col gap-2.5 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:px-5">
-      <div className="flex min-h-11 items-center justify-between gap-3 sm:flex-[1_1_180px] sm:flex-row-reverse sm:justify-end sm:self-center">
+    <div className="flex flex-col gap-2.5 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-start sm:gap-3 sm:px-5">
+      <div className="flex min-h-11 items-center justify-between gap-3 sm:mt-2 sm:flex-[1_1_180px] sm:flex-row-reverse sm:justify-end sm:self-start">
         <span className="font-semibold">{label}</span>
         <Switch
           aria-label={`${label} 알림`}
@@ -70,7 +70,7 @@ export function MaintenanceScheduleRow({ schedule }: { schedule: MaintenanceSche
           <FieldError>0 이상, 정비 주기 이하로 입력해 주세요.</FieldError>
         </NumberField>
       </div>
-      <div className={cn('flex justify-end', !isChanged && 'max-sm:hidden')}>
+      <div className={cn('flex justify-end sm:pt-5', !isChanged && 'max-sm:hidden')}>
         <Button
           className="min-h-11 px-4 sm:min-h-10"
           isDisabled={!isChanged || isIntervalInvalid || isWarningInvalid}

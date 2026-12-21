@@ -23,7 +23,6 @@ export interface BatteryHistoryPoint {
 }
 
 export interface VehicleProfile {
-  name: string;
   model: string;
   plateNumber: string;
 }

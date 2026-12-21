@@ -12,7 +12,6 @@ import {
   toBatteryReading,
   toTireReadings,
 } from '@car-can-collector/domain/vehicle-readings';
-import { readRecommendedTirePsi } from '@/libs/vehicle-profile.server';
 
 import type { Route } from './+types/vehicle';
 
@@ -22,13 +21,14 @@ export function meta(_: Route.MetaArgs) {
 
 export async function loader({ context }: Route.LoaderArgs) {
   const collector = context.get(collectorContext);
-  const [status, batteryHistory] = await Promise.all([
+  const [status, batteryHistory, vehicleSettings] = await Promise.all([
     collector.vehicle.status.query(),
     collector.vehicle.batteryHistory.query({ days: BATTERY_HISTORY_DAYS }),
+    collector.settings.vehicle.get.query(),
   ]);
 
   return {
-    tireReadings: toTireReadings(status, readRecommendedTirePsi()),
+    tireReadings: toTireReadings(status, vehicleSettings.recommendedTirePsi),
     batteryReading: toBatteryReading(status),
     batteryHistory: toBatteryHistoryPoints(batteryHistory),
   };

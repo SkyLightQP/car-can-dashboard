@@ -17,16 +17,15 @@ This repository is a pnpm monorepo managed with Turborepo. Run every command fro
 
 Copy `apps/web/.env.example` to `apps/web/.env`, then fill in the values.
 
-| Variable                       | Description                                                                                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `COLLECTOR_TRPC_URL`           | The collector tRPC URL. Default: `http://localhost:3000/trpc`                                                                                                |
-| `COLLECTOR_AUTH_URL`           | The collector login API URL. Default: `http://localhost:3000/auth`                                                                                           |
-| `DASHBOARD_ORIGIN`             | The URL you use to open this dashboard. Login works only when the collector `.env` has the same value in `TRUSTED_ORIGINS`. Default: `http://localhost:5173` |
-| `VEHICLE_MODEL`                | The vehicle model name to show on screen                                                                                                                     |
-| `VEHICLE_PLATE_NUMBER`         | The license plate number to show on screen                                                                                                                   |
-| `VEHICLE_RECOMMENDED_TIRE_PSI` | The recommended tire pressure in psi. Default: 35                                                                                                            |
+| Variable             | Description                                                                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `COLLECTOR_TRPC_URL` | The collector tRPC URL. Default: `http://localhost:3000/trpc`                                                                                                |
+| `COLLECTOR_AUTH_URL` | The collector login API URL. Default: `http://localhost:3000/auth`                                                                                           |
+| `DASHBOARD_ORIGIN`   | The URL you use to open this dashboard. Login works only when the collector `.env` has the same value in `TRUSTED_ORIGINS`. Default: `http://localhost:5173` |
 
 `DASHBOARD_ORIGIN` must have the same origin as `DASHBOARD_URL` in the collector `.env`. It must also be in the collector `TRUSTED_ORIGINS`. Otherwise the MCP OAuth login and consent pages do not work.
+
+The vehicle model name, license plate number, and recommended tire pressure are not environment variables. Set them in **차량 정보** on the settings page of the web or the Android app. The collector stores them, and the recommended tire pressure defaults to 35 psi until you change it.
 
 ## Getting started
 
@@ -62,14 +61,11 @@ If the collector `sync:types` script still copies to the old path `app/types/col
 
 Copy `apps/mobile/.env.example` to `apps/mobile/.env`, then fill in the values. The values are built into the JavaScript bundle, so restart Metro after you change them.
 
-| Variable                                   | Description                                                                                             |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `EXPO_PUBLIC_COLLECTOR_TRPC_URL`           | The collector tRPC URL. Required                                                                        |
-| `EXPO_PUBLIC_COLLECTOR_AUTH_URL`           | The collector login API URL. Required                                                                   |
-| `EXPO_PUBLIC_APP_ORIGIN`                   | The origin the app sends with login requests. The collector `TRUSTED_ORIGINS` must include it. Required |
-| `EXPO_PUBLIC_VEHICLE_MODEL`                | The vehicle model name to show on screen                                                                |
-| `EXPO_PUBLIC_VEHICLE_PLATE_NUMBER`         | The license plate number to show on screen                                                              |
-| `EXPO_PUBLIC_VEHICLE_RECOMMENDED_TIRE_PSI` | The recommended tire pressure in psi. Default: 35. The app stops at startup if the value is not above 0 |
+| Variable                         | Description                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_COLLECTOR_TRPC_URL` | The collector tRPC URL. Required                                                                        |
+| `EXPO_PUBLIC_COLLECTOR_AUTH_URL` | The collector login API URL. Required                                                                   |
+| `EXPO_PUBLIC_APP_ORIGIN`         | The origin the app sends with login requests. The collector `TRUSTED_ORIGINS` must include it. Required |
 
 To log in from the app, add `car-can-dashboard://` (the `EXPO_PUBLIC_APP_ORIGIN` value in `.env.example`) to `TRUSTED_ORIGINS` in the collector `.env`.
 
