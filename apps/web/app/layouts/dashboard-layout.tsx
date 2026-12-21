@@ -8,22 +8,22 @@ import { TabBar } from '@/components/TabBar';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { requireCollectorSession } from '@/libs/auth.server';
 import { collectorContext } from '@/libs/collector-client.server';
-import { readVehicleProfile } from '@/libs/vehicle-profile.server';
 import { hasCriticalMaintenance } from '@car-can-collector/domain/maintenance';
+import { vehicleProfileOf } from '@car-can-collector/domain/vehicle-profile';
 
 import type { Route } from './+types/dashboard-layout';
 
 export const middleware: Route.MiddlewareFunction[] = [requireCollectorSession];
 
-export function loader({ context }: Route.LoaderArgs) {
-  return {
-    vehicleProfile: readVehicleProfile(),
-    hasCriticalMaintenance: context
-      .get(collectorContext)
-      .maintenance.alerts.query(undefined, { context: { skipBatch: true } })
-      .then(hasCriticalMaintenance)
-      .catch(() => false),
-  };
+export async function loader({ context }: Route.LoaderArgs) {
+  const collector = context.get(collectorContext);
+  const isMaintenanceCritical = collector.maintenance.alerts
+    .query(undefined, { context: { skipBatch: true } })
+    .then(hasCriticalMaintenance)
+    .catch(() => false);
+  const vehicleSettings = await collector.settings.vehicle.get.query();
+
+  return { vehicleProfile: vehicleProfileOf(vehicleSettings), hasCriticalMaintenance: isMaintenanceCritical };
 }
 
 export function shouldRevalidate({ formMethod, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) {
