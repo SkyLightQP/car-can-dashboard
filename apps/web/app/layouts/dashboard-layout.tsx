@@ -21,7 +21,7 @@ export async function loader({ context }: Route.LoaderArgs) {
     .query(undefined, { context: { skipBatch: true } })
     .then(hasCriticalMaintenance)
     .catch(() => false);
-  const vehicleSettings = await collector.settings.vehicle.get.query();
+  const vehicleSettings = await collector.settings.vehicle.get.query().catch(() => ({ model: '', plateNumber: '' }));
 
   return { vehicleProfile: vehicleProfileOf(vehicleSettings), hasCriticalMaintenance: isMaintenanceCritical };
 }
