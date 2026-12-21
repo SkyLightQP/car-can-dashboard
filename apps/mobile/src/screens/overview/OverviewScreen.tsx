@@ -7,7 +7,6 @@ import { useIsFocused } from 'expo-router';
 import { useKstToday, useTRPC } from '@/api/collector-query';
 import { DataLoadError } from '@/components/DataLoadError';
 import { TabScreen } from '@/components/TabScreen';
-import { env } from '@/env';
 import { OverviewCards } from '@/screens/overview/OverviewCards';
 import { OverviewSkeleton } from '@/screens/overview/OverviewSkeleton';
 
@@ -21,13 +20,15 @@ function useDashboardOverview(): { overview: DashboardOverview | null; isError: 
   );
   const lastDrive = useQuery(trpc.trips.last.queryOptions(undefined, { enabled: isFocused }));
   const maintenanceAlerts = useQuery(trpc.maintenance.alerts.queryOptions(undefined, { enabled: isFocused }));
-  const isError = [status, dailyTrips, lastDrive, maintenanceAlerts].some((query) => query.isError);
+  const vehicleSettings = useQuery(trpc.settings.vehicle.get.queryOptions(undefined, { enabled: isFocused }));
+  const isError = [status, dailyTrips, lastDrive, maintenanceAlerts, vehicleSettings].some((query) => query.isError);
 
   if (
     status.data === undefined ||
     dailyTrips.data === undefined ||
     lastDrive.data === undefined ||
-    maintenanceAlerts.data === undefined
+    maintenanceAlerts.data === undefined ||
+    vehicleSettings.data === undefined
   ) {
     return { overview: null, isError };
   }
@@ -38,7 +39,7 @@ function useDashboardOverview(): { overview: DashboardOverview | null; isError: 
     lastDrive: lastDrive.data,
     maintenanceAlerts: maintenanceAlerts.data,
   };
-  return { overview: toDashboardOverview(sources, env.recommendedTirePsi), isError };
+  return { overview: toDashboardOverview(sources, vehicleSettings.data.recommendedTirePsi), isError };
 }
 
 export function OverviewScreen() {
