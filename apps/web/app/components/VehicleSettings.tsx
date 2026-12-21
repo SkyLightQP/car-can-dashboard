@@ -29,7 +29,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
 
   return (
     <SettingsCard title="차량 정보">
-      <div className="flex flex-col gap-2.5 border-t border-[var(--separator)] px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:px-5">
+      <div className="flex flex-col gap-2.5 border-t border-[var(--separator)] px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-start sm:gap-3 sm:px-5">
         <TextField
           className="min-w-0 sm:flex-[1_1_180px]"
           isDisabled={isSaving}
@@ -66,7 +66,7 @@ export function VehicleSettings({ settings }: { settings: VehicleSettingsView })
             <FieldError>{`0보다 크고 ${RECOMMENDED_TIRE_PSI_MAX} 이하로 입력해 주세요.`}</FieldError>
           </NumberField>
         </div>
-        <div className={cn('flex justify-end', !isChanged && 'max-sm:hidden')}>
+        <div className={cn('flex justify-end sm:pt-5', !isChanged && 'max-sm:hidden')}>
           <Button
             className="min-h-11 px-4 sm:min-h-10"
             isDisabled={!isChanged || isPsiInvalid}
