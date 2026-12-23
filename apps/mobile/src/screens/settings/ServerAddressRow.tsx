@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { useSession } from '@/auth/session';
 import { Icon } from '@/components/Icon';
-import { ServerAddressDialog } from '@/screens/settings/ServerAddressDialog';
+import { ServerAddressDialog } from '@/components/ServerAddressDialog';
 
 export function ServerAddressRow() {
   const { session } = useSession();

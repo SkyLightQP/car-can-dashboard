@@ -6,7 +6,7 @@ import { Text, View } from 'react-native';
 import { toCollectorErrorMessage } from '@/api/collector-error';
 import { DangerIcon } from '@/components/DangerIcon';
 import { PendingButton } from '@/components/PendingButton';
-import { SettingsDialog } from '@/screens/settings/SettingsDialog';
+import { SettingsDialog } from '@/components/SettingsDialog';
 
 interface DangerConfirmDialogProps {
   actionLabel: string;

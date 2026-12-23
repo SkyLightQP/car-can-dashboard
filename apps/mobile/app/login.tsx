@@ -8,7 +8,7 @@ import { useSession } from '@/auth/session';
 import { AuthCardScreen } from '@/components/AuthCardScreen';
 import { PendingButton } from '@/components/PendingButton';
 import { RequiredTextField } from '@/components/RequiredTextField';
-import { ServerAddressDialog } from '@/screens/settings/ServerAddressDialog';
+import { ServerAddressDialog } from '@/components/ServerAddressDialog';
 
 type FieldName = 'email' | 'password';
 
@@ -124,7 +124,7 @@ export default function LoginScreen() {
         <PendingButton className="mt-2 w-full" isPending={isPending} onPress={() => void submit()} variant="primary">
           로그인
         </PendingButton>
-        <Button className="w-full" onPress={() => setIsServerDialogOpen(true)} variant="ghost">
+        <Button className="w-full" isDisabled={isPending} onPress={() => setIsServerDialogOpen(true)} variant="ghost">
           서버 주소 변경
         </Button>
       </View>

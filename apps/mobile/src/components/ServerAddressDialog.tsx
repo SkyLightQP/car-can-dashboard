@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { useSession } from '@/auth/session';
 import { ServerAddressForm } from '@/components/ServerAddressForm';
-import { SettingsDialog } from '@/screens/settings/SettingsDialog';
+import { SettingsDialog } from '@/components/SettingsDialog';
 
 interface ServerAddressDialogProps {
   isOpen: boolean;
