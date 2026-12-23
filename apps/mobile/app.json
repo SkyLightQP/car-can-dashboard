@@ -3,6 +3,17 @@
     "name": "CCC",
     "slug": "car-can-dashboard",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://car-can-dashboard-updates.daegyeomha.workers.dev/manifest",
+      "codeSigningCertificate": "./certs/certificate.pem",
+      "codeSigningMetadata": {
+        "keyid": "main",
+        "alg": "rsa-v1_5-sha256"
+      }
+    },
     "orientation": "portrait",
     "scheme": "car-can-dashboard",
     "userInterfaceStyle": "automatic",
@@ -35,6 +46,7 @@
         }
       ],
       "./plugins/withCmakeVersion",
+      "./plugins/withUnsignedDebugManifest",
       "expo-secure-store"
     ]
   }

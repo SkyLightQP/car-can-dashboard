@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useTRPC } from '@/api/collector-query';
 import { ApiKeyCreateForm } from '@/screens/settings/ApiKeyCreateForm';
 import { ApiKeyReveal } from '@/screens/settings/ApiKeyReveal';
-import { SettingsDialog } from '@/screens/settings/SettingsDialog';
+import { SettingsDialog } from '@/components/SettingsDialog';
 
 export function ApiKeyCreateDialog() {
   const trpc = useTRPC();

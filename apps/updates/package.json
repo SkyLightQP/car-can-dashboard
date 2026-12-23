@@ -1,0 +1,24 @@
+{
+  "name": "@car-can-collector/updates",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "wrangler types && tsc",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "update:mobile": "node scripts/update-mobile.ts",
+    "deploy:worker": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@expo/code-signing-certificates": "^0.0.7",
+    "@types/node": "^22",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}

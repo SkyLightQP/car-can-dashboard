@@ -1,7 +1,6 @@
 import { Skeleton } from 'heroui-native';
 import { View } from 'react-native';
 
-import { AppPreferencesCard } from '@/screens/settings/AppPreferencesCard';
 import { SettingsCard } from '@/screens/settings/SettingsCard';
 import { SettingsListRowSkeleton } from '@/screens/settings/SettingsListRowSkeleton';
 
@@ -39,7 +38,6 @@ export function SettingsSkeleton() {
       <SettingsCard title="연결된 앱">
         <SettingsListRowSkeleton />
       </SettingsCard>
-      <AppPreferencesCard />
     </View>
   );
 }

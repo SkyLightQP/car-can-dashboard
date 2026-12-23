@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "car-can-dashboard-updates",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "r2_buckets": [
+    {
+      "binding": "UPDATES",
+      "bucket_name": "car-can-dashboard-updates",
+    },
+  ],
+}
