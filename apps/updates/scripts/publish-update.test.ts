@@ -50,8 +50,12 @@ function assetPath(content: string) {
   return `car-can-dashboard-updates/assets/${sha256(content, 'hex')}`;
 }
 
-function writeAppConfig({ version = '1.0.0', server = LOCAL_SERVER } = {}) {
-  const updates = { url: `${server}/manifest`, codeSigningCertificate: './certs/certificate.pem' };
+function writeAppConfig({ version = '1.0.0', server = LOCAL_SERVER, keyid = 'main' } = {}) {
+  const updates = {
+    url: `${server}/manifest`,
+    codeSigningCertificate: './certs/certificate.pem',
+    codeSigningMetadata: { keyid, alg: 'rsa-v1_5-sha256' },
+  };
   return writeFile(join(root, 'mobile app/app.json'), JSON.stringify({ expo: { version, updates } }));
 }
 
@@ -193,6 +197,14 @@ describe('모바일 업데이트 배포', () => {
     expect(isSignedFor(manifest, appCertificate)).toBe(true);
     expect(isSignedFor(`${manifest} `, appCertificate)).toBe(false);
     expect(isSignedFor(manifest, otherCertificate)).toBe(false);
+  });
+
+  it('서명에 앱 설정의 keyid를 쓴다', async () => {
+    await writeAppConfig({ keyid: 'rotated' });
+
+    await publish();
+
+    expect((await readSignedManifest()).signature).toContain('keyid="rotated"');
   });
 
   it('다시 배포하면 바뀐 파일만 올리고 새 id를 쓴다', async () => {

@@ -13,7 +13,13 @@ type PublishOptions = {
   wranglerCli: string;
   local: boolean;
 };
-type AppConfig = { expo: { version: string; updates: { url: string; codeSigningCertificate: string } } };
+type CodeSigningMetadata = { keyid: string; alg: string };
+type AppConfig = {
+  expo: {
+    version: string;
+    updates: { url: string; codeSigningCertificate: string; codeSigningMetadata: CodeSigningMetadata };
+  };
+};
 type ExportMetadata = {
   fileMetadata: { android: { bundle: string; assets: { path: string; ext: string }[] } };
 };
@@ -61,14 +67,19 @@ async function readExport(exportDir: string) {
   };
 }
 
-function signManifest(manifest: string, privateKey: KeyObject, certificate: X509Certificate): SignedManifest {
+function signManifest(
+  manifest: string,
+  privateKey: KeyObject,
+  certificate: X509Certificate,
+  { keyid, alg }: CodeSigningMetadata
+): SignedManifest {
   const body = Buffer.from(manifest);
   const signature = sign('sha256', body, privateKey);
   if (!verify('sha256', body, certificate.publicKey, signature)) {
     throw new Error('manifest 서명이 앱에 넣은 인증서로 검증되지 않습니다.');
   }
 
-  return { manifest, signature: `sig="${signature.toString('base64')}", keyid="main", alg="rsa-v1_5-sha256"` };
+  return { manifest, signature: `sig="${signature.toString('base64')}", keyid="${keyid}", alg="${alg}"` };
 }
 
 async function isStored(assetUrl: URL) {
@@ -136,7 +147,10 @@ export async function publishUpdate({ mobileDir, privateKeyFile, expoCli, wrangl
       extra: { expoClient },
     });
     const signedManifestFile = join(workDir, 'signed-manifest.json');
-    await writeFile(signedManifestFile, JSON.stringify(signManifest(manifest, privateKey, certificate)));
+    await writeFile(
+      signedManifestFile,
+      JSON.stringify(signManifest(manifest, privateKey, certificate, expo.updates.codeSigningMetadata))
+    );
 
     const files = [bundle, ...assets];
     let uploadedCount = 0;

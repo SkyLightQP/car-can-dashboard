@@ -29,7 +29,9 @@ async function respondWithAsset(request: Request, updates: R2Bucket, sha256: str
     return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
   }
 
-  const stored = await updates.get(assetKey(sha256));
+  const key = assetKey(sha256);
+  const stored: (R2Object & { body?: ReadableStream }) | null =
+    request.method === 'HEAD' ? await updates.head(key) : await updates.get(key);
   if (!stored) return new Response(null, { status: 404 });
 
   return new Response(stored.body, {
