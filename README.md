@@ -14,7 +14,7 @@ This repository is a pnpm monorepo managed with Turborepo. Run every command fro
 | `packages/domain` | `@car-can-collector/domain`  | Screen logic that the web and the Android app share. No build step.                                                 |
 | `packages/trpc`   | `@car-can-collector/trpc`    | The collector tRPC types. Type-only, with no build.                                                                 |
 
-## Environment variables
+## Environment variables (Web)
 
 Copy `apps/web/.env.example` to `apps/web/.env`, then fill in the values.
 
@@ -25,8 +25,6 @@ Copy `apps/web/.env.example` to `apps/web/.env`, then fill in the values.
 | `DASHBOARD_ORIGIN`   | The URL you use to open this dashboard. Login works only when the collector `.env` has the same value in `TRUSTED_ORIGINS`. Default: `http://localhost:5173` |
 
 `DASHBOARD_ORIGIN` must have the same origin as `DASHBOARD_URL` in the collector `.env`. It must also be in the collector `TRUSTED_ORIGINS`. Otherwise the MCP OAuth login and consent pages do not work.
-
-The vehicle model name, license plate number, and recommended tire pressure are not environment variables. Set them in **차량 정보** on the settings page of the web or the Android app. The collector stores them, and the recommended tire pressure defaults to 35 psi until you change it.
 
 ## Getting started
 
@@ -60,13 +58,7 @@ If the collector `sync:types` script still copies to the old path `app/types/col
 
 ### Collector server address
 
-The app has no environment variables. It asks for the collector server address the first time you open it, for example `https://collector.example.com`. The app adds `/auth` and `/trpc` to this address, so enter it without them. If the collector runs under a path, include the path.
-
-The app saves the address on the device only after the collector answers. To change it later, use **서버 주소** on the settings tab or **서버 주소 변경** on the login screen. Changing the address logs you out.
-
-The release app accepts only `https://` addresses. The debug app also accepts `http://`.
-
-To log in from the app, add `car-can-dashboard://` to `TRUSTED_ORIGINS` in the collector `.env`.
+To log in from the app, add `car-can-dashboard://` to `TRUSTED_ORIGINS` in the car-can-collector backend `.env`.
 
 ### Build and run
 
