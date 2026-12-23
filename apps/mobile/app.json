@@ -46,6 +46,7 @@
         }
       ],
       "./plugins/withCmakeVersion",
+      "./plugins/withUnsignedDebugManifest",
       "expo-secure-store"
     ]
   }

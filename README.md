@@ -92,7 +92,13 @@ To roll back, check out the earlier commit, run `pnpm install`, and run `pnpm ru
 
 The app accepts an update only if its signature matches `apps/mobile/certs/certificate.pem`. The private key is `~/.car-can-dashboard/update-signing/private-key.pem`, outside this repository. Git ignores the certificate too, so keep a copy of it next to the private key. Back up both files, and never commit them.
 
-On a new clone, copy the certificate to `apps/mobile/certs/certificate.pem` before you build the release app or publish an update. If you lose the private key, you must create a new key and certificate and reinstall the app.
+On a new clone, copy the certificate to `apps/mobile/certs/certificate.pem` before you run `pnpm run android` for the first time. The build fails without it, even for the debug app.
+
+If you do not have the private key, create a new key and certificate with the command below. Move the files to the paths above, then reinstall the app.
+
+```bash
+pnpm --filter @car-can-collector/mobile exec expo-updates codesigning:generate --key-output-directory ~/car-can-keys/key --certificate-output-directory ~/car-can-keys/certificate --certificate-validity-duration-years 20 --certificate-common-name car-can-dashboard
+```
 
 #### Update server
 
