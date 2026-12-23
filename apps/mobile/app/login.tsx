@@ -1,13 +1,14 @@
 import { signInErrorMessages, validateEmail, validatePassword } from '@car-can-collector/domain/sign-in';
 import { Redirect } from 'expo-router';
-import { Card } from 'heroui-native';
+import { Button } from 'heroui-native';
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, ScrollView, Text, type TextInputInstance, View } from 'react-native';
+import { Text, type TextInputInstance, View } from 'react-native';
 
 import { useSession } from '@/auth/session';
+import { AuthCardScreen } from '@/components/AuthCardScreen';
 import { PendingButton } from '@/components/PendingButton';
 import { RequiredTextField } from '@/components/RequiredTextField';
-import { ThemeToggle } from '@/components/ThemeToggle';
+import { ServerAddressDialog } from '@/screens/settings/ServerAddressDialog';
 
 type FieldName = 'email' | 'password';
 
@@ -38,9 +39,11 @@ export default function LoginScreen() {
   const [fields, setFields] = useState(emptyFields);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  const [isServerDialogOpen, setIsServerDialogOpen] = useState(false);
   const emailInput = useRef<TextInputInstance>(null);
   const passwordInput = useRef<TextInputInstance>(null);
 
+  if (session.status === 'noServer') return <Redirect href="/server" />;
   if (session.status === 'signedIn') return <Redirect href="/" />;
 
   const changeField = (name: FieldName, value: string) => {
@@ -69,78 +72,63 @@ export default function LoginScreen() {
 
     setIsPending(true);
     const failure = await signIn(email.value, password.value);
-    if (!failure) return;
     setIsPending(false);
-    setSubmitError(signInErrorMessages[failure]);
+    setSubmitError(failure && signInErrorMessages[failure]);
+  };
+
+  const closeServerDialog = () => {
+    setIsServerDialogOpen(false);
+    setSubmitError(null);
   };
 
   return (
-    <View className="pt-safe pb-safe flex-1 bg-background">
-      <KeyboardAvoidingView behavior="padding" className="flex-1">
-        <ScrollView
-          contentContainerClassName="relative grow items-center justify-center px-4 py-10"
-          keyboardShouldPersistTaps="handled"
-        >
-          <View className="absolute top-4 right-4">
-            <ThemeToggle variant="icon" />
-          </View>
-          <Card className="w-full max-w-sm gap-3 rounded-2xl p-6">
-            <Card.Header className="mb-6 flex flex-col gap-1">
-              <Card.Title className="text-xl leading-6 font-semibold">로그인</Card.Title>
-              <Card.Description className="text-sm text-[var(--muted)]">계정 정보를 입력해 주세요.</Card.Description>
-            </Card.Header>
-            <Card.Body>
-              <View className="flex flex-col gap-4">
-                <RequiredTextField
-                  ref={emailInput}
-                  autoCapitalize="none"
-                  autoComplete="email"
-                  autoCorrect={false}
-                  error={fields.email.error}
-                  inputMode="email"
-                  keyboardType="email-address"
-                  label="이메일"
-                  onBlur={() => commitField('email')}
-                  onChangeText={(value) => changeField('email', value)}
-                  onSubmitEditing={() => passwordInput.current?.focus()}
-                  returnKeyType="next"
-                  submitBehavior="submit"
-                  textContentType="emailAddress"
-                  value={fields.email.value}
-                />
-                <RequiredTextField
-                  ref={passwordInput}
-                  autoCapitalize="none"
-                  autoComplete="current-password"
-                  autoCorrect={false}
-                  error={fields.password.error}
-                  label="비밀번호"
-                  onBlur={() => commitField('password')}
-                  onChangeText={(value) => changeField('password', value)}
-                  onSubmitEditing={() => void submit()}
-                  returnKeyType="go"
-                  secureTextEntry
-                  textContentType="password"
-                  value={fields.password.value}
-                />
-                {submitError ? (
-                  <Text accessibilityLiveRegion="polite" className="text-sm text-[var(--danger)]" role="alert">
-                    {submitError}
-                  </Text>
-                ) : null}
-                <PendingButton
-                  className="mt-2 w-full"
-                  isPending={isPending}
-                  onPress={() => void submit()}
-                  variant="primary"
-                >
-                  로그인
-                </PendingButton>
-              </View>
-            </Card.Body>
-          </Card>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </View>
+    <AuthCardScreen description="계정 정보를 입력해 주세요." title="로그인">
+      <View className="flex flex-col gap-4">
+        <RequiredTextField
+          ref={emailInput}
+          autoCapitalize="none"
+          autoComplete="email"
+          autoCorrect={false}
+          error={fields.email.error}
+          inputMode="email"
+          keyboardType="email-address"
+          label="이메일"
+          onBlur={() => commitField('email')}
+          onChangeText={(value) => changeField('email', value)}
+          onSubmitEditing={() => passwordInput.current?.focus()}
+          returnKeyType="next"
+          submitBehavior="submit"
+          textContentType="emailAddress"
+          value={fields.email.value}
+        />
+        <RequiredTextField
+          ref={passwordInput}
+          autoCapitalize="none"
+          autoComplete="current-password"
+          autoCorrect={false}
+          error={fields.password.error}
+          label="비밀번호"
+          onBlur={() => commitField('password')}
+          onChangeText={(value) => changeField('password', value)}
+          onSubmitEditing={() => void submit()}
+          returnKeyType="go"
+          secureTextEntry
+          textContentType="password"
+          value={fields.password.value}
+        />
+        {submitError ? (
+          <Text accessibilityLiveRegion="polite" className="text-sm text-[var(--danger)]" role="alert">
+            {submitError}
+          </Text>
+        ) : null}
+        <PendingButton className="mt-2 w-full" isPending={isPending} onPress={() => void submit()} variant="primary">
+          로그인
+        </PendingButton>
+        <Button className="w-full" onPress={() => setIsServerDialogOpen(true)} variant="ghost">
+          서버 주소 변경
+        </Button>
+      </View>
+      <ServerAddressDialog isOpen={isServerDialogOpen} onClose={closeServerDialog} />
+    </AuthCardScreen>
   );
 }

@@ -1,6 +1,5 @@
 import 'react-native-url-polyfill/auto';
 import '@/global.css';
-import '@/env';
 
 import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';

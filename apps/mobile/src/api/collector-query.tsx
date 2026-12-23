@@ -1,4 +1,5 @@
 import { kstToday } from '@car-can-collector/domain/datetime';
+import type { ServerAddress } from '@car-can-collector/domain/server-address';
 import type { AppRouter } from '@car-can-collector/trpc';
 import {
   focusManager,
@@ -56,14 +57,15 @@ function createSessionQueryClient(onUnauthorized: () => void): QueryClient {
 }
 
 interface CollectorQueryProviderProps {
+  server: ServerAddress;
   token: string;
   onUnauthorized: () => void;
   children: ReactNode;
 }
 
-export function CollectorQueryProvider({ token, onUnauthorized, children }: CollectorQueryProviderProps) {
+export function CollectorQueryProvider({ server, token, onUnauthorized, children }: CollectorQueryProviderProps) {
   const [queryClient] = useState(() => createSessionQueryClient(onUnauthorized));
-  const [trpcClient] = useState(() => createCollectorClient(token));
+  const [trpcClient] = useState(() => createCollectorClient(server, token));
 
   return (
     <QueryClientProvider client={queryClient}>

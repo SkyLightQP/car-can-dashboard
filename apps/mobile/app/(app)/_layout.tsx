@@ -5,12 +5,13 @@ import { useSession } from '@/auth/session';
 
 export default function SignedInLayout() {
   const { session, expireSession } = useSession();
-  if (session.status !== 'signedIn') return <Redirect href="/login" />;
+  if (session.status === 'noServer') return <Redirect href="/server" />;
+  if (session.status === 'signedOut') return <Redirect href="/login" />;
 
-  const { token } = session;
+  const { server, token } = session;
 
   return (
-    <CollectorQueryProvider key={token} onUnauthorized={() => expireSession(token)} token={token}>
+    <CollectorQueryProvider key={token} onUnauthorized={() => expireSession(token)} server={server} token={token}>
       <Stack screenOptions={{ headerShown: false }} />
     </CollectorQueryProvider>
   );

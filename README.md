@@ -57,17 +57,15 @@ If the collector `sync:types` script still copies to the old path `app/types/col
 
 ## Android app
 
-### Environment variables
+### Collector server address
 
-Copy `apps/mobile/.env.example` to `apps/mobile/.env`, then fill in the values. The values are built into the JavaScript bundle, so restart Metro after you change them.
+The app has no environment variables. It asks for the collector server address the first time you open it, for example `https://collector.example.com`. The app adds `/auth` and `/trpc` to this address, so enter it without them. If the collector runs under a path, include the path.
 
-| Variable                         | Description                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `EXPO_PUBLIC_COLLECTOR_TRPC_URL` | The collector tRPC URL. Required                                                                        |
-| `EXPO_PUBLIC_COLLECTOR_AUTH_URL` | The collector login API URL. Required                                                                   |
-| `EXPO_PUBLIC_APP_ORIGIN`         | The origin the app sends with login requests. The collector `TRUSTED_ORIGINS` must include it. Required |
+The app saves the address on the device only after the collector answers. To change it later, use **서버 주소** on the settings tab or **서버 주소 변경** on the login screen. Changing the address logs you out.
 
-To log in from the app, add `car-can-dashboard://` (the `EXPO_PUBLIC_APP_ORIGIN` value in `.env.example`) to `TRUSTED_ORIGINS` in the collector `.env`.
+The release app accepts only `https://` addresses. The debug app also accepts `http://`.
+
+To log in from the app, add `car-can-dashboard://` to `TRUSTED_ORIGINS` in the collector `.env`.
 
 ### Build and run
 
