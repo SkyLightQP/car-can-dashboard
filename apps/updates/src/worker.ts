@@ -1,7 +1,6 @@
-import { assetKey, manifestKey, type SignedManifest } from './update-storage';
+import { assetKey, manifestKey, RUNTIME_VERSION, type SignedManifest } from './update-storage';
 
 const ASSET_PATH = /^\/assets\/([0-9a-f]{64})$/;
-const RUNTIME_VERSION = /^[A-Za-z0-9][A-Za-z0-9._+()-]{0,254}$/;
 
 async function respondWithManifest(request: Request, updates: R2Bucket) {
   if (request.method !== 'GET') return new Response(null, { status: 405, headers: { allow: 'GET' } });

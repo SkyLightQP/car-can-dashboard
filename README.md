@@ -6,12 +6,13 @@ A web dashboard that shows the vehicle data collected by [car-can-collector](htt
 
 This repository is a pnpm monorepo managed with Turborepo. Run every command from the repository root.
 
-| Path              | Package                     | Description                                                         |
-| ----------------- | --------------------------- | ------------------------------------------------------------------- |
-| `apps/web`        | `@car-can-collector/web`    | The dashboard app. Deployed to Cloudflare Workers.                  |
-| `apps/mobile`     | `@car-can-collector/mobile` | The Android app, built with Expo. See [Android app](#android-app).  |
-| `packages/domain` | `@car-can-collector/domain` | Screen logic that the web and the Android app share. No build step. |
-| `packages/trpc`   | `@car-can-collector/trpc`   | The collector tRPC types. Type-only, with no build.                 |
+| Path              | Package                      | Description                                                                                                         |
+| ----------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`        | `@car-can-collector/web`     | The dashboard app. Deployed to Cloudflare Workers.                                                                  |
+| `apps/mobile`     | `@car-can-collector/mobile`  | The Android app, built with Expo. See [Android app](#android-app).                                                  |
+| `apps/updates`    | `@car-can-collector/updates` | The Cloudflare Worker that serves app updates, and the script that publishes them. See [App updates](#app-updates). |
+| `packages/domain` | `@car-can-collector/domain`  | Screen logic that the web and the Android app share. No build step.                                                 |
+| `packages/trpc`   | `@car-can-collector/trpc`    | The collector tRPC types. Type-only, with no build.                                                                 |
 
 ## Environment variables
 
@@ -75,3 +76,42 @@ pnpm run dev:mobile      # start Metro only, when the app is already installed
 ```
 
 `pnpm run android` creates `apps/mobile/android` on the first run. The folder is generated and is not committed. It is not created again while it exists, so delete it and run `pnpm run android` again after you add a native package or change `apps/mobile/app.json`.
+
+### App updates
+
+The release app downloads new JavaScript from the `apps/updates` Worker, so most changes reach the phone without a reinstall. Check out the commit that you want to publish, then run the command below.
+
+```bash
+pnpm run update:mobile   # bundle the app, sign the update, and upload it
+```
+
+The app checks for an update when you open it after a full close. It downloads the update in the background and applies it on the next launch, so a published change appears on the second launch. If the update server does not respond, the app opens with the code it already has. The debug app does not use updates. It loads its code from Metro.
+
+| Change                                                                                                     | How it reaches the phone                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screens, styles, logic, JavaScript-only packages, and images that the code imports                         | `pnpm run update:mobile`                                                                                                                                          |
+| Native packages, the Expo SDK, the app icon, fonts, permissions, and other `apps/mobile/app.json` settings | Raise `version` in `apps/mobile/app.json`, delete `apps/mobile/android`, then run `pnpm --filter @car-can-collector/mobile run android:prod` to reinstall the app |
+
+Raise `version` every time you make a change from the second row. An update reaches only the apps that have the same `version`. If you keep the old `version`, the installed app can receive JavaScript that calls native code it does not have.
+
+To roll back, check out the earlier commit, run `pnpm install`, and run `pnpm run update:mobile` again. Do not restore an old manifest in the bucket. The app ignores an update that is older than the one it has.
+
+#### Signing key
+
+The app accepts an update only if its signature matches `apps/mobile/certs/certificate.pem`. The private key is `~/.car-can-dashboard/update-signing/private-key.pem`, outside this repository. Git ignores the certificate too, so keep a copy of it next to the private key. Back up both files, and never commit them.
+
+On a new clone, copy the certificate to `apps/mobile/certs/certificate.pem` before you build the release app or publish an update. If you lose the private key, you must create a new key and certificate and reinstall the app.
+
+#### Update server
+
+Set up the Worker and its R2 bucket once.
+
+```bash
+pnpm --filter @car-can-collector/updates exec wrangler login
+pnpm --filter @car-can-collector/updates exec wrangler r2 bucket create car-can-dashboard-updates
+pnpm --filter @car-can-collector/updates run deploy:worker
+```
+
+Then set `updates.url` in `apps/mobile/app.json` to the Worker address followed by `/manifest`. The address is built into the app, so a new address needs a reinstall.
+
+`pnpm run deploy` deploys only the web dashboard. After you change `apps/updates/src`, run `deploy:worker` again.

@@ -19,6 +19,9 @@ build
 .env.development.local
 .env.test.local
 .env.production.local
+private-key.pem
+apps/mobile/certs/*
+!apps/mobile/certs/.gitkeep
 
 npm-debug.log*
 yarn-debug.log*

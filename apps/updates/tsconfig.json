@@ -1,10 +1,12 @@
 {
-  "include": ["src/**/*", "worker-configuration.d.ts"],
+  "include": ["src/**/*", "scripts/**/*.ts", "worker-configuration.d.ts"],
   "compilerOptions": {
     "lib": ["ES2022"],
     "target": "ES2022",
     "module": "ES2022",
     "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "skipLibCheck": true,
