@@ -7,7 +7,7 @@
       "policy": "appVersion"
     },
     "updates": {
-      "url": "http://localhost:8787/manifest",
+      "url": "https://car-can-dashboard-updates.daegyeomha.workers.dev/manifest",
       "codeSigningCertificate": "./certs/certificate.pem",
       "codeSigningMetadata": {
         "keyid": "main",
