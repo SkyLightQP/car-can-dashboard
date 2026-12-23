@@ -32,12 +32,18 @@ function eraseStoredToken() {
   if (SecureStore.getItem(TOKEN_KEY)) SecureStore.setItem(TOKEN_KEY, '');
 }
 
+function tryStorageUpdate(update: () => void): boolean {
+  try {
+    update();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function storedSession(): Session {
   const stored = parseServerAddress(SecureStore.getItem(SERVER_KEY) ?? '', { allowsHttp: __DEV__ });
-  if (!stored.ok) {
-    eraseStoredToken();
-    return { status: 'noServer' };
-  }
+  if (!stored.ok) return { status: 'noServer' };
 
   const server = stored.address;
   const token = SecureStore.getItem(TOKEN_KEY);
@@ -62,8 +68,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (!isCollector || signal.aborted) return false;
 
       const { current: previous } = latestSession;
-      eraseStoredToken();
-      SecureStore.setItem(SERVER_KEY, address);
+      const isSaved = tryStorageUpdate(() => {
+        eraseStoredToken();
+        SecureStore.setItem(SERVER_KEY, address);
+      });
+      if (!isSaved) return false;
+
       changeSession({ status: 'signedOut', server: address });
       if (previous.status === 'signedIn') void requestSignOut(previous.server, previous.token);
       return true;
@@ -94,8 +104,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     (token: string) => {
       const { current } = latestSession;
       if (current.status !== 'signedIn' || current.token !== token) return;
-      eraseStoredToken();
       changeSession({ status: 'signedOut', server: current.server });
+      tryStorageUpdate(eraseStoredToken);
     },
     [changeSession]
   );
