@@ -24,11 +24,17 @@ interface ReplayZoomTimelineProps {
   sessions: DriveReplay;
   positionMs: number;
   playheadMs: SharedValue<number>;
-  onSeek: (positionMs: number) => void;
+  playbackHeld: SharedValue<boolean>;
   onScrub: (positionMs: number) => void;
 }
 
-export function ReplayZoomTimeline({ sessions, positionMs, playheadMs, onSeek, onScrub }: ReplayZoomTimelineProps) {
+export function ReplayZoomTimeline({
+  sessions,
+  positionMs,
+  playheadMs,
+  playbackHeld,
+  onScrub,
+}: ReplayZoomTimelineProps) {
   const [graphWidth, setGraphWidth] = useState(0);
   const dragStartMs = useSharedValue(0);
   const totalMs = replayTotalMs(sessions);
@@ -45,6 +51,7 @@ export function ReplayZoomTimeline({ sessions, positionMs, playheadMs, onSeek, o
       failOffsetY: [-DRAG_SLOP, DRAG_SLOP],
       onActivate: () => {
         'worklet';
+        playbackHeld.set(true);
         dragStartMs.set(playheadMs.get());
         scheduleOnRN(onScrub, playheadMs.get());
       },
@@ -58,15 +65,20 @@ export function ReplayZoomTimeline({ sessions, positionMs, playheadMs, onSeek, o
         scheduleOnRN(onScrub, playheadMs.get());
       },
     }),
-    [dragStartMs, playheadMs, graphWidth, totalMs, onScrub]
+    [dragStartMs, playheadMs, playbackHeld, graphWidth, totalMs, onScrub]
   );
   const drag = usePanGesture(dragConfig);
 
-  const clampPosition = (nextMs: number) => Math.min(Math.max(nextMs, 0), totalMs);
+  const stepTo = (nextMs: number) => {
+    const steppedMs = Math.min(Math.max(nextMs, 0), totalMs);
+    playbackHeld.set(true);
+    playheadMs.set(steppedMs);
+    onScrub(steppedMs);
+  };
 
   const stepPosition = ({ nativeEvent }: AccessibilityActionEvent) => {
-    if (nativeEvent.actionName === 'increment') onSeek(clampPosition(positionMs + ACCESSIBILITY_STEP_MS));
-    if (nativeEvent.actionName === 'decrement') onSeek(clampPosition(positionMs - ACCESSIBILITY_STEP_MS));
+    if (nativeEvent.actionName === 'increment') stepTo(positionMs + ACCESSIBILITY_STEP_MS);
+    if (nativeEvent.actionName === 'decrement') stepTo(positionMs - ACCESSIBILITY_STEP_MS);
   };
 
   return (

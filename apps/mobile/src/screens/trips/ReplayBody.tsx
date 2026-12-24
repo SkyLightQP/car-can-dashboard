@@ -19,6 +19,7 @@ interface ReplayBodyProps {
   point: DriveReplayPoint | null;
   positionMs: number;
   playheadMs: SharedValue<number>;
+  playbackHeld: SharedValue<boolean>;
   liveFrame: SharedValue<ReplayFrame | null>;
   isToday: boolean;
   onSeek: (positionMs: number) => void;
@@ -31,6 +32,7 @@ export function ReplayBody({
   point,
   positionMs,
   playheadMs,
+  playbackHeld,
   liveFrame,
   isToday,
   onSeek,
@@ -76,7 +78,7 @@ export function ReplayBody({
         </View>
         <ReplayZoomTimeline
           onScrub={onScrub}
-          onSeek={onSeek}
+          playbackHeld={playbackHeld}
           playheadMs={playheadMs}
           positionMs={positionMs}
           sessions={sessions}

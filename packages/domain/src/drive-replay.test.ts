@@ -231,6 +231,16 @@ describe('toZoomStrip', () => {
     ]);
   });
 
+  it('빠진 눈금이 아니라 남긴 눈금과의 간격으로 다음 눈금을 고른다', () => {
+    const sessions = [
+      session('2026-12-16T00:00:00Z', '2026-12-16T00:00:01Z'),
+      session('2026-12-16T00:00:06Z', '2026-12-16T00:00:16Z'),
+      session('2026-12-16T00:00:21Z', '2026-12-16T00:00:31Z'),
+    ];
+
+    expect(tickSecondsOf(toZoomStrip(sessions, 60, 0).ticks)).toEqual([90, 110]);
+  });
+
   it('영역은 범위 안의 점과 양쪽 바깥의 점 하나씩만 쓴다', () => {
     const drive = sessionWithSpeeds(
       '2026-12-16T00:00:00Z',

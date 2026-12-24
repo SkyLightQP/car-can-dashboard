@@ -48,6 +48,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
   const [playing, setPlaying] = useState(false);
   const [positionMs, setPositionMs] = useState(0);
   const playheadMs = useSharedValue(0);
+  const playbackHeld = useSharedValue(false);
 
   const sessions = replay.data ?? [];
   const totalMs = replayTotalMs(sessions);
@@ -57,21 +58,23 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
   const advancePlayhead = useCallback(
     ({ timeSincePreviousFrame }: FrameInfo) => {
       'worklet';
+      if (playbackHeld.get()) return;
       const elapsedMs = Math.min(Math.max(timeSincePreviousFrame ?? 0, 0), MAX_FRAME_MS);
       playheadMs.set(Math.min(playheadMs.get() + elapsedMs * speed, totalMs));
     },
-    [playheadMs, speed, totalMs]
+    [playheadMs, playbackHeld, speed, totalMs]
   );
   const playback = useFrameCallback(advancePlayhead, false);
   const liveFrame = useDerivedValue(() => (sessions.length > 0 ? sampleReplay(sessions, playheadMs.get()) : null));
 
   useEffect(() => {
+    if (isPlaying) playbackHeld.set(false);
     playback.setActive(isPlaying);
     if (isPlaying) return;
     scheduleOnUI(() => {
       scheduleOnRN(setPositionMs, playheadMs.get());
     });
-  }, [playback, isPlaying, playheadMs]);
+  }, [playback, isPlaying, playheadMs, playbackHeld]);
 
   useAnimatedReaction(
     () => {
@@ -129,6 +132,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
         liveFrame={liveFrame}
         onScrub={scrub}
         onSeek={seek}
+        playbackHeld={playbackHeld}
         playheadMs={playheadMs}
         point={frame?.point ?? null}
         positionMs={positionMs}

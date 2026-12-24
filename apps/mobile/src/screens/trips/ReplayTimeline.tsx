@@ -98,7 +98,7 @@ export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: Rep
       className="flex-row items-end gap-1 rounded-md"
       onAccessibilityAction={stepPosition}
     >
-      {segments.map(({ session, durationMs, offsetMs, path }, index) => {
+      {segments.map(({ session, durationMs, offsetMs, parkedMs, path }, index) => {
         const scrubRatio = scrub?.segmentIndex === index ? scrub.ratio : null;
 
         return (
@@ -108,7 +108,7 @@ export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: Rep
                 className="min-w-0 shrink self-center px-1 text-[11px] leading-normal font-normal text-[var(--muted)]"
                 numberOfLines={1}
               >
-                ⋯ {formatGapLabel(Date.parse(session.startedAt) - Date.parse(sessions[index - 1].endedAt))} ⋯
+                ⋯ {formatGapLabel(parkedMs)} ⋯
               </Text>
             ) : null}
             <View

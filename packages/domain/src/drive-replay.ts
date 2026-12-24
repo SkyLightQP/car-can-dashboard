@@ -216,9 +216,11 @@ export function toZoomStrip(sessions: DriveReplay, ceilingKph: number, anchorMs:
         return { positionMs: placed.offsetMs + time - sessionStart, label: formatKstTime(time) };
       });
     })
-    .filter(
-      (tick, index, allTicks) => index === 0 || tick.positionMs - allTicks[index - 1].positionMs >= MIN_TICK_GAP_MS
-    )
+    .reduce<{ positionMs: number; label: string }[]>((spacedTicks, tick) => {
+      const previous = spacedTicks.at(-1);
+      const isCrowded = previous !== undefined && tick.positionMs - previous.positionMs < MIN_TICK_GAP_MS;
+      return isCrowded ? spacedTicks : [...spacedTicks, tick];
+    }, [])
     .map(({ positionMs, label }) => ({ ratio: toRatio(positionMs), label }));
 
   const breaks = nearbySessions

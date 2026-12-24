@@ -18,16 +18,15 @@ const KEY_STEP_MS = 1000;
 interface ReplayZoomTimelineProps {
   sessions: DriveReplay;
   positionMs: number;
-  onSeek: (positionMs: number) => void;
   onScrub: (positionMs: number) => void;
 }
 
 interface DragStart {
   clientX: number;
-  positionMs: number;
+  positionMs: number | null;
 }
 
-export function ReplayZoomTimeline({ sessions, positionMs, onSeek, onScrub }: ReplayZoomTimelineProps) {
+export function ReplayZoomTimeline({ sessions, positionMs, onScrub }: ReplayZoomTimelineProps) {
   const dragStart = useRef<DragStart | null>(null);
   const totalMs = replayTotalMs(sessions);
   const { point } = sampleReplay(sessions, positionMs);
@@ -42,23 +41,28 @@ export function ReplayZoomTimeline({ sessions, positionMs, onSeek, onScrub }: Re
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      onSeek(clampPosition(positionMs - KEY_STEP_MS));
+      onScrub(clampPosition(positionMs - KEY_STEP_MS));
     }
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      onSeek(clampPosition(positionMs + KEY_STEP_MS));
+      onScrub(clampPosition(positionMs + KEY_STEP_MS));
     }
   };
 
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (!event.isPrimary || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-    if (!dragStart.current) {
-      dragStart.current = { clientX: event.clientX, positionMs };
-      return;
-    }
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragStart.current = { clientX: event.clientX, positionMs: null };
+  };
 
-    const draggedRatio = (event.clientX - dragStart.current.clientX) / event.currentTarget.clientWidth;
-    onScrub(clampPosition(dragStart.current.positionMs - draggedRatio * ZOOM_SPAN_MS));
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const start = dragStart.current;
+    if (!event.isPrimary || !start) return;
+    if (start.positionMs === null && event.clientX === start.clientX) return;
+
+    start.positionMs ??= positionMs;
+    const draggedRatio = (event.clientX - start.clientX) / event.currentTarget.clientWidth;
+    onScrub(clampPosition(start.positionMs - draggedRatio * ZOOM_SPAN_MS));
   };
 
   return (
@@ -75,7 +79,7 @@ export function ReplayZoomTimeline({ sessions, positionMs, onSeek, onScrub }: Re
         onLostPointerCapture={() => {
           dragStart.current = null;
         }}
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+        onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         role="slider"
         tabIndex={0}

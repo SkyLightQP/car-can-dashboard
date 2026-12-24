@@ -70,7 +70,7 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
       role="slider"
       tabIndex={0}
     >
-      {segments.map(({ session, durationMs, offsetMs, path }, index) => {
+      {segments.map(({ session, durationMs, offsetMs, parkedMs, path }, index) => {
         const playedRatio = playedRatioOf({ offsetMs, durationMs }, positionMs);
         const windowStart = playedRatioOf({ offsetMs, durationMs }, positionMs - ZOOM_SPAN_MS / 2);
         const windowEnd = playedRatioOf({ offsetMs, durationMs }, positionMs + ZOOM_SPAN_MS / 2);
@@ -81,7 +81,7 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
           <Fragment key={session.startedAt}>
             {index > 0 ? (
               <span className="min-w-0 self-center truncate px-1 text-[11px] whitespace-nowrap text-[var(--muted)]">
-                ⋯ {formatGapLabel(Date.parse(session.startedAt) - Date.parse(sessions[index - 1].endedAt))} ⋯
+                ⋯ {formatGapLabel(parkedMs)} ⋯
               </span>
             ) : null}
             <div

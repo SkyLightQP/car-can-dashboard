@@ -110,7 +110,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
               <span>{`${sessions.length}개 주행 · ${formatDrivingMinutes(Math.round(totalMs / MINUTE_MS))}`}</span>
               <span>{formatKstHourMinute(sessions[sessions.length - 1].endedAt)}</span>
             </div>
-            <ReplayZoomTimeline onScrub={scrub} onSeek={seek} positionMs={positionMs} sessions={sessions} />
+            <ReplayZoomTimeline onScrub={scrub} positionMs={positionMs} sessions={sessions} />
           </div>
         </>
       )}
