@@ -129,6 +129,7 @@ export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: Rep
                 offsetMs={offsetMs}
                 path={path}
                 playheadMs={playheadMs}
+                segmentWidth={segmentFrames[index]?.width ?? 0}
               />
               {segmentFrames[index] ? (
                 <ZoomWindowMarker
