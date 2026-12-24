@@ -14,6 +14,7 @@ import { useCSSVariable } from 'uniwind';
 
 import { PlayedSpeedArea } from '@/screens/trips/PlayedSpeedArea';
 import { ScrubTooltip } from '@/screens/trips/ScrubTooltip';
+import { ZoomWindowMarker } from '@/screens/trips/ZoomWindowMarker';
 
 const ACCESSIBILITY_STEP_MS = 5000;
 
@@ -97,7 +98,7 @@ export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: Rep
       className="flex-row items-end gap-1 rounded-md"
       onAccessibilityAction={stepPosition}
     >
-      {segments.map(({ session, durationMs, offsetMs, path }, index) => {
+      {segments.map(({ session, durationMs, offsetMs, parkedMs, path }, index) => {
         const scrubRatio = scrub?.segmentIndex === index ? scrub.ratio : null;
 
         return (
@@ -107,7 +108,7 @@ export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: Rep
                 className="min-w-0 shrink self-center px-1 text-[11px] leading-normal font-normal text-[var(--muted)]"
                 numberOfLines={1}
               >
-                ⋯ {formatGapLabel(Date.parse(session.startedAt) - Date.parse(sessions[index - 1].endedAt))} ⋯
+                ⋯ {formatGapLabel(parkedMs)} ⋯
               </Text>
             ) : null}
             <View
@@ -128,7 +129,16 @@ export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: Rep
                 offsetMs={offsetMs}
                 path={path}
                 playheadMs={playheadMs}
+                segmentWidth={segmentFrames[index]?.width ?? 0}
               />
+              {segmentFrames[index] ? (
+                <ZoomWindowMarker
+                  durationMs={durationMs}
+                  offsetMs={offsetMs}
+                  playheadMs={playheadMs}
+                  segmentWidth={segmentFrames[index].width}
+                />
+              ) : null}
               {scrubRatio === null ? null : (
                 <View
                   className="pointer-events-none absolute inset-y-0 w-px bg-[var(--foreground)] opacity-40"

@@ -9,6 +9,7 @@ import {
   SPEED_PATH_HEIGHT,
   SPEED_PATH_WIDTH,
   toReplaySegments,
+  ZOOM_SPAN_MS,
 } from '@car-can-collector/domain/drive-replay';
 import type { DriveReplay } from '@car-can-collector/trpc';
 
@@ -69,8 +70,10 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
       role="slider"
       tabIndex={0}
     >
-      {segments.map(({ session, durationMs, offsetMs, path }, index) => {
+      {segments.map(({ session, durationMs, offsetMs, parkedMs, path }, index) => {
         const playedRatio = playedRatioOf({ offsetMs, durationMs }, positionMs);
+        const windowStart = playedRatioOf({ offsetMs, durationMs }, positionMs - ZOOM_SPAN_MS / 2);
+        const windowEnd = playedRatioOf({ offsetMs, durationMs }, positionMs + ZOOM_SPAN_MS / 2);
         const clipId = `${clipIdPrefix}-played-${index}`;
         const hoverRatio = hover?.segmentIndex === index ? hover.ratio : null;
 
@@ -78,7 +81,7 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
           <Fragment key={session.startedAt}>
             {index > 0 ? (
               <span className="min-w-0 self-center truncate px-1 text-[11px] whitespace-nowrap text-[var(--muted)]">
-                ⋯ {formatGapLabel(Date.parse(session.startedAt) - Date.parse(sessions[index - 1].endedAt))} ⋯
+                ⋯ {formatGapLabel(parkedMs)} ⋯
               </span>
             ) : null}
             <div
@@ -121,6 +124,15 @@ export function ReplayTimeline({ sessions, positionMs, onSeek }: ReplayTimelineP
                   <div className="h-full bg-[var(--accent)]" style={{ width: `${playedRatio * 100}%` }} />
                 </div>
               </div>
+              {windowEnd > windowStart ? (
+                <div
+                  className="pointer-events-none absolute inset-y-0 min-w-[3px] rounded-[3px] bg-[var(--foreground)] opacity-30"
+                  style={{
+                    left: `min(${windowStart * 100}%, 100% - 3px)`,
+                    width: `${(windowEnd - windowStart) * 100}%`,
+                  }}
+                />
+              ) : null}
               {hoverRatio !== null && hoverPoint ? (
                 <>
                   <div

@@ -5,6 +5,7 @@ import { useFetcher } from 'react-router';
 import { ReplayGauges } from '@/components/ReplayGauges';
 import { ReplayHeader } from '@/components/ReplayHeader';
 import { ReplayTimeline } from '@/components/ReplayTimeline';
+import { ReplayZoomTimeline } from '@/components/ReplayZoomTimeline';
 import { formatKstHourMinute, formatKstTime, formatMonthDay } from '@car-can-collector/domain/datetime';
 import { type ReplaySpeed, replayTotalMs, sampleReplay } from '@car-can-collector/domain/drive-replay';
 import { formatDrivingMinutes } from '@car-can-collector/domain/trip-stats';
@@ -65,6 +66,11 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
     setPositionMs(nextMs);
   };
 
+  const scrub = (nextMs: number) => {
+    setPlaying(false);
+    setPositionMs(nextMs);
+  };
+
   return (
     <section aria-label="주행 재생" className="overflow-hidden rounded-2xl bg-[var(--surface)]">
       <ReplayHeader
@@ -104,6 +110,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
               <span>{`${sessions.length}개 주행 · ${formatDrivingMinutes(Math.round(totalMs / MINUTE_MS))}`}</span>
               <span>{formatKstHourMinute(sessions[sessions.length - 1].endedAt)}</span>
             </div>
+            <ReplayZoomTimeline onScrub={scrub} positionMs={positionMs} sessions={sessions} />
           </div>
         </>
       )}
