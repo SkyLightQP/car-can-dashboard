@@ -14,6 +14,7 @@ import { useCSSVariable } from 'uniwind';
 
 import { PlayedSpeedArea } from '@/screens/trips/PlayedSpeedArea';
 import { ScrubTooltip } from '@/screens/trips/ScrubTooltip';
+import { ZoomWindowMarker } from '@/screens/trips/ZoomWindowMarker';
 
 const ACCESSIBILITY_STEP_MS = 5000;
 
@@ -129,6 +130,14 @@ export function ReplayTimeline({ sessions, positionMs, playheadMs, onSeek }: Rep
                 path={path}
                 playheadMs={playheadMs}
               />
+              {segmentFrames[index] ? (
+                <ZoomWindowMarker
+                  durationMs={durationMs}
+                  offsetMs={offsetMs}
+                  playheadMs={playheadMs}
+                  segmentWidth={segmentFrames[index].width}
+                />
+              ) : null}
               {scrubRatio === null ? null : (
                 <View
                   className="pointer-events-none absolute inset-y-0 w-px bg-[var(--foreground)] opacity-40"

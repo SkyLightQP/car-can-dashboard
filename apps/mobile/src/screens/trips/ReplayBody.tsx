@@ -9,6 +9,7 @@ import type { SharedValue } from 'react-native-reanimated';
 
 import { ReplayGauges } from '@/screens/trips/ReplayGauges';
 import { ReplayTimeline } from '@/screens/trips/ReplayTimeline';
+import { ReplayZoomTimeline } from '@/screens/trips/ReplayZoomTimeline';
 
 const MINUTE_MS = 60_000;
 
@@ -21,6 +22,7 @@ interface ReplayBodyProps {
   liveFrame: SharedValue<ReplayFrame | null>;
   isToday: boolean;
   onSeek: (positionMs: number) => void;
+  onScrub: (positionMs: number) => void;
 }
 
 export function ReplayBody({
@@ -32,6 +34,7 @@ export function ReplayBody({
   liveFrame,
   isToday,
   onSeek,
+  onScrub,
 }: ReplayBodyProps) {
   if (status === 'pending') {
     return (
@@ -71,6 +74,13 @@ export function ReplayBody({
             {formatKstHourMinute(sessions[sessions.length - 1].endedAt)}
           </Text>
         </View>
+        <ReplayZoomTimeline
+          onScrub={onScrub}
+          onSeek={onSeek}
+          playheadMs={playheadMs}
+          positionMs={positionMs}
+          sessions={sessions}
+        />
       </View>
     </>
   );

@@ -100,6 +100,11 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
     setPositionMs(nextMs);
   };
 
+  const scrub = useCallback((nextMs: number) => {
+    setPlaying(false);
+    setPositionMs(nextMs);
+  }, []);
+
   return (
     <View accessibilityLabel="주행 재생" className="overflow-hidden rounded-2xl bg-[var(--surface)]">
       <ReplayHeader
@@ -122,6 +127,7 @@ export function DriveReplay({ date, isToday, onShowToday }: DriveReplayProps) {
       <ReplayBody
         isToday={isToday}
         liveFrame={liveFrame}
+        onScrub={scrub}
         onSeek={seek}
         playheadMs={playheadMs}
         point={frame?.point ?? null}
