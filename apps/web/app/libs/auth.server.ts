@@ -1,3 +1,4 @@
+import type { SignInFailureReason } from '@car-can-collector/domain/sign-in';
 import { createCookie, type MiddlewareFunction, redirect } from 'react-router';
 
 import { collectorContext, createCollectorClient } from '@/libs/collector-client.server';
@@ -14,7 +15,7 @@ const tokenCookie = createCookie('collector_token', {
   secure: process.env.NODE_ENV === 'production',
 });
 
-export type SignInResult = { ok: true; token: string } | { ok: false; reason: 'invalid' | 'unavailable' };
+export type SignInResult = { ok: true; token: string } | { ok: false; reason: SignInFailureReason };
 
 const authRequestHeaders = { 'content-type': 'application/json', origin: DASHBOARD_ORIGIN };
 
@@ -45,6 +46,7 @@ export async function signIn(email: string, password: string): Promise<SignInRes
   const token = response?.headers.get('set-auth-token');
   if (response?.ok && token) return { ok: true, token };
   if (response?.status === 401) return { ok: false, reason: 'invalid' };
+  if (response?.status === 429) return { ok: false, reason: 'locked' };
   return { ok: false, reason: 'unavailable' };
 }
 

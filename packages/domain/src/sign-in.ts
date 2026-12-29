@@ -1,9 +1,10 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export type SignInFailureReason = 'invalid' | 'unavailable';
+export type SignInFailureReason = 'invalid' | 'locked' | 'unavailable';
 
 export const signInErrorMessages: Record<SignInFailureReason, string> = {
   invalid: '이메일 또는 비밀번호가 올바르지 않습니다.',
+  locked: '지금은 로그인할 수 없습니다. 잠시 후 다시 시도해 주세요.',
   unavailable: '수집 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
 };
 
