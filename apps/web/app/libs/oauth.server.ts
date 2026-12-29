@@ -1,13 +1,16 @@
+import { signInErrorMessages } from '@car-can-collector/domain/sign-in';
+
 const COLLECTOR_AUTH_URL = process.env.COLLECTOR_AUTH_URL ?? 'http://localhost:3000/auth';
 const DASHBOARD_ORIGIN = process.env.DASHBOARD_ORIGIN ?? 'http://localhost:5173';
 const SIGNATURE_QUERY_KEYS = ['sig', 'exp', 'ba_iat', 'ba_param', 'ba_pl'];
 
-export type OAuthFailure = 'expired' | 'invalid' | 'unavailable';
+export type OAuthFailure = 'expired' | 'invalid' | 'locked' | 'unavailable';
 export type OAuthRedirect = { ok: true; url: string } | { ok: false; reason: OAuthFailure };
 
 export const oauthFailureMessages: Record<OAuthFailure, string> = {
   expired: '연결 요청이 만료되었습니다. AI 앱에서 다시 연결해 주세요.',
   invalid: '이메일 또는 비밀번호가 올바르지 않습니다.',
+  locked: signInErrorMessages.locked,
   unavailable: '수집 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.',
 };
 
@@ -34,6 +37,7 @@ async function classifyFailure(response: Response | null): Promise<OAuthFailure>
   const message = typeof body.message === 'string' ? body.message : '';
   if (error === 'invalid_signature' || /서명|만료|signature|expired/i.test(message)) return 'expired';
   if (response.status === 401) return 'invalid';
+  if (response.status === 429) return 'locked';
   return 'unavailable';
 }
 

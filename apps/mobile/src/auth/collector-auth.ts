@@ -47,6 +47,7 @@ export async function signIn(server: ServerAddress, email: string, password: str
   const token = answer?.response.headers.get('set-auth-token');
   if (answer?.response.ok && token) return { ok: true, token };
   if (answer?.response.status === 401) return { ok: false, reason: 'invalid' };
+  if (answer?.response.status === 429) return { ok: false, reason: 'locked' };
   return { ok: false, reason: 'unavailable' };
 }
 
